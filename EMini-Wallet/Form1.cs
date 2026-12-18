@@ -11,5 +11,10 @@ namespace EMini_Wallet
         {
             Console.WriteLine("Form1_Load event triggered.");
         }
+
+        private void uiPanel1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
