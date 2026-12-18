@@ -41,17 +41,20 @@
             ((System.ComponentModel.ISupportInitialize)uiImageButton1).BeginInit();
             SuspendLayout();
             // 
-            // label1
+            // uiPanel1
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(219, 81);
-            label1.Margin = new Padding(2, 0, 2, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(86, 15);
-            label1.TabIndex = 0;
-            label1.Text = "Hello Everyone";
+            uiPanel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            uiPanel1.Font = new Font("Microsoft Sans Serif", 12F);
+            uiPanel1.Location = new Point(-2, 1);
+            uiPanel1.Margin = new Padding(4, 5, 4, 5);
+            uiPanel1.MinimumSize = new Size(1, 1);
+            uiPanel1.Name = "uiPanel1";
+            uiPanel1.Size = new Size(312, 1392);
+            uiPanel1.TabIndex = 1;
+            uiPanel1.Text = "uiPanel1";
+            uiPanel1.TextAlignment = ContentAlignment.MiddleCenter;
             // 
-            // roundedPanel1
+            // uiPanel2
             // 
             roundedPanel1.BackColor = SystemColors.ButtonHighlight;
             roundedPanel1.BackgroundImage = (Image)resources.GetObject("roundedPanel1.BackgroundImage");
@@ -134,7 +137,7 @@
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(741, 409);
             Controls.Add(uiImageButton1);
@@ -147,12 +150,12 @@
             MinimizeBox = false;
             Name = "Form1";
             Text = "Form1";
+            WindowState = FormWindowState.Maximized;
             Load += Form1_Load;
             roundedPanel1.ResumeLayout(false);
             uiPanel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)uiImageButton1).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion

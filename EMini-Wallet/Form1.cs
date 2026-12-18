@@ -16,5 +16,10 @@ namespace EMini_Wallet
         {
 
         }
+
+        private void uiPanel2_Click(object sender, EventArgs e)
+        {
+
+        }
+    } 
     }
-}
