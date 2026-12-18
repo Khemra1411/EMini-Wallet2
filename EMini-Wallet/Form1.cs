@@ -6,5 +6,10 @@ namespace EMini_Wallet
         {
             InitializeComponent();
         }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            Console.WriteLine("Form1_Load event triggered.");
+        }
     }
 }
