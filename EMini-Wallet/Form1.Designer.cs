@@ -28,46 +28,54 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
-            roundedPanel1 = new EMini_Wallet.Customcontrol.RoundedPanel();
+            uiPanel1 = new Sunny.UI.UIPanel();
+            uiPanel2 = new Sunny.UI.UIPanel();
             SuspendLayout();
             // 
-            // label1
+            // uiPanel1
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(219, 81);
-            label1.Margin = new Padding(2, 0, 2, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(86, 15);
-            label1.TabIndex = 0;
-            label1.Text = "Hello Everyone";
+            uiPanel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            uiPanel1.Font = new Font("Microsoft Sans Serif", 12F);
+            uiPanel1.Location = new Point(-2, 1);
+            uiPanel1.Margin = new Padding(4, 5, 4, 5);
+            uiPanel1.MinimumSize = new Size(1, 1);
+            uiPanel1.Name = "uiPanel1";
+            uiPanel1.Size = new Size(312, 1392);
+            uiPanel1.TabIndex = 1;
+            uiPanel1.Text = "uiPanel1";
+            uiPanel1.TextAlignment = ContentAlignment.MiddleCenter;
             // 
-            // roundedPanel1
+            // uiPanel2
             // 
-            roundedPanel1.BackColor = SystemColors.ButtonHighlight;
-            roundedPanel1.Location = new Point(365, 54);
-            roundedPanel1.Name = "roundedPanel1";
-            roundedPanel1.Size = new Size(258, 128);
-            roundedPanel1.TabIndex = 1;
+            uiPanel2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            uiPanel2.Font = new Font("Microsoft Sans Serif", 12F);
+            uiPanel2.Location = new Point(310, 0);
+            uiPanel2.Margin = new Padding(4, 5, 4, 5);
+            uiPanel2.MinimumSize = new Size(1, 1);
+            uiPanel2.Name = "uiPanel2";
+            uiPanel2.Size = new Size(1464, 1393);
+            uiPanel2.TabIndex = 2;
+            uiPanel2.Text = "uiPanel2";
+            uiPanel2.TextAlignment = ContentAlignment.MiddleCenter;
+            uiPanel2.Click += uiPanel2_Click;
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(741, 270);
-            Controls.Add(roundedPanel1);
-            Controls.Add(label1);
-            Margin = new Padding(2, 2, 2, 2);
+            ClientSize = new Size(1779, 1185);
+            Controls.Add(uiPanel2);
+            Controls.Add(uiPanel1);
             Name = "Form1";
             Text = "Form1";
+            WindowState = FormWindowState.Maximized;
             Load += Form1_Load;
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
-        private Label label1;
-        private Customcontrol.RoundedPanel roundedPanel1;
+        private Sunny.UI.UIPanel uiPanel1;
+        private Sunny.UI.UIPanel uiPanel2;
     }
 }
