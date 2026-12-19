@@ -14,5 +14,28 @@ namespace EMini_Wallet
         {
             InitializeComponent();
         }
+        private void NewCardFrm_Load(object sender, EventArgs e)
+        {
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pnlVirtualCard_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void pnlMain_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void uiTextBox2_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

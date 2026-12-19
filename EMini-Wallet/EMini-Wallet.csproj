@@ -10,6 +10,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Bootstrap.Switch" Version="3.3.4" />
+    <PackageReference Include="ReaLTaiizor" Version="3.8.2.1" />
     <PackageReference Include="SunnyUI" Version="3.9.9" />
   </ItemGroup>
 
