@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace EMini_Wallet
 {
-    public partial class My : Form
+    public partial class MyWalletFrm : Form
     {
-        public My()
+        public MyWalletFrm()
         {
             InitializeComponent();
         }
