@@ -10,6 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="ReaLTaiizor" Version="3.8.2.1" />
     <PackageReference Include="SunnyUI" Version="3.9.9" />
   </ItemGroup>
 

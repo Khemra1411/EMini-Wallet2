@@ -21,5 +21,10 @@ namespace EMini_Wallet
         {
 
         }
-    } 
+
+        private void uiFlowLayoutPanel1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
+}
