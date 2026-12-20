@@ -19,5 +19,14 @@ namespace EMini_Wallet
         {
 
         }
+
+        private void LinkedWallet_cbo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LinkedWallet_cbo.Items.Clear();
+            LinkedWallet_cbo.Items.Add("Main wallet");
+            LinkedWallet_cbo.Items.Add("Savings wallet");
+            LinkedWallet_cbo.SelectedIndex = 0;
+
+        }
     }
 }

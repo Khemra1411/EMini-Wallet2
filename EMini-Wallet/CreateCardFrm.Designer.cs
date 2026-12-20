@@ -32,6 +32,8 @@
             bigLabel1 = new ReaLTaiizor.Controls.BigLabel();
             label1 = new Label();
             CardLabel_txt = new Sunny.UI.UITextBox();
+            jkld = new Label();
+            LinkedWallet_cbo = new Sunny.UI.UIComboBox();
             SuspendLayout();
             // 
             // label2
@@ -81,20 +83,56 @@
             CardLabel_txt.Padding = new Padding(5);
             CardLabel_txt.Radius = 20;
             CardLabel_txt.RectColor = Color.Gray;
-            CardLabel_txt.ScrollBarStyleInherited = false;
             CardLabel_txt.ShowText = false;
-            CardLabel_txt.Size = new Size(448, 61);
+            CardLabel_txt.Size = new Size(610, 61);
             CardLabel_txt.TabIndex = 4;
             CardLabel_txt.Text = "   e.g. Online Subscriptions";
             CardLabel_txt.TextAlignment = ContentAlignment.MiddleLeft;
             CardLabel_txt.Watermark = "";
             // 
+            // jkld
+            // 
+            jkld.AutoSize = true;
+            jkld.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            jkld.ForeColor = Color.FromArgb(124, 135, 150);
+            jkld.Location = new Point(93, 340);
+            jkld.Name = "jkld";
+            jkld.Size = new Size(138, 30);
+            jkld.TabIndex = 3;
+            jkld.Text = "Linked wallet";
+            jkld.Click += label2_Click;
+            // 
+            // LinkedWallet_cbo
+            // 
+            LinkedWallet_cbo.DataSource = null;
+            LinkedWallet_cbo.FillColor = Color.White;
+            LinkedWallet_cbo.Font = new Font("Microsoft Sans Serif", 12F);
+            LinkedWallet_cbo.ForeColor = Color.Gray;
+            LinkedWallet_cbo.ItemHoverColor = Color.FromArgb(155, 200, 255);
+            LinkedWallet_cbo.ItemSelectForeColor = Color.FromArgb(235, 243, 255);
+            LinkedWallet_cbo.Location = new Point(105, 390);
+            LinkedWallet_cbo.Margin = new Padding(4, 5, 4, 5);
+            LinkedWallet_cbo.MinimumSize = new Size(63, 0);
+            LinkedWallet_cbo.Name = "LinkedWallet_cbo";
+            LinkedWallet_cbo.Padding = new Padding(0, 0, 30, 2);
+            LinkedWallet_cbo.Radius = 20;
+            LinkedWallet_cbo.RectColor = Color.Gray;
+            LinkedWallet_cbo.Size = new Size(610, 61);
+            LinkedWallet_cbo.SymbolSize = 24;
+            LinkedWallet_cbo.TabIndex = 5;
+            LinkedWallet_cbo.Text = "     Main Wallet (USD)\n";
+            LinkedWallet_cbo.TextAlignment = ContentAlignment.MiddleLeft;
+            LinkedWallet_cbo.Watermark = "";
+            LinkedWallet_cbo.SelectedIndexChanged += uiComboBox1_SelectedIndexChanged;
+            // 
             // CreateCardFrm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1214, 1007);
+            ClientSize = new Size(832, 728);
+            Controls.Add(LinkedWallet_cbo);
             Controls.Add(CardLabel_txt);
+            Controls.Add(jkld);
             Controls.Add(label1);
             Controls.Add(label2);
             Controls.Add(bigLabel1);
@@ -110,5 +148,7 @@
         private ReaLTaiizor.Controls.BigLabel bigLabel1;
         private Label label1;
         private Sunny.UI.UITextBox CardLabel_txt;
+        private Label jkld;
+        private Sunny.UI.UIComboBox LinkedWallet_cbo;
     }
 }
