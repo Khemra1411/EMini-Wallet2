@@ -1,6 +1,6 @@
 ﻿namespace EMini_Wallet
 {
-    partial class NewCardFrm
+    partial class CardFrm
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(NewCardFrm));
+            components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CardFrm));
             SidePanel = new Sunny.UI.UIPanel();
             pictureBox2 = new PictureBox();
             logoutbtn = new Sunny.UI.UIButton();
@@ -40,6 +41,7 @@
             bigLabel1 = new ReaLTaiizor.Controls.BigLabel();
             label2 = new Label();
             pnlMain = new Panel();
+            button1 = new Button();
             roundedPanel1 = new EMini_Wallet.Customcontrol.RoundedPanel();
             Showdetail_btn = new Sunny.UI.UIButton();
             FreezeCardBtn = new Sunny.UI.UIButton();
@@ -53,16 +55,17 @@
             label14 = new Label();
             label15 = new Label();
             CardPanel = new EMini_Wallet.Customcontrol.RoundedPanel();
+            uiTextBox2 = new Sunny.UI.UITextBox();
+            uiTextBox1 = new Sunny.UI.UITextBox();
             linkLabelEdit2 = new ReaLTaiizor.Controls.LinkLabelEdit();
             uiLabel1 = new Sunny.UI.UILabel();
             label16 = new Label();
             label17 = new Label();
+            label5 = new Label();
+            label4 = new Label();
             label18 = new Label();
             CreateCardBtn = new Sunny.UI.UIButton();
-            label4 = new Label();
-            label5 = new Label();
-            uiTextBox1 = new Sunny.UI.UITextBox();
-            uiTextBox2 = new Sunny.UI.UITextBox();
+            uiContextMenuStrip1 = new Sunny.UI.UIContextMenuStrip(components);
             SidePanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             pnlMain.SuspendLayout();
@@ -286,6 +289,7 @@
             // 
             pnlMain.BackColor = Color.FromArgb(247, 249, 252);
             pnlMain.BorderStyle = BorderStyle.Fixed3D;
+            pnlMain.Controls.Add(button1);
             pnlMain.Controls.Add(roundedPanel1);
             pnlMain.Controls.Add(CreateCardBtn);
             pnlMain.Controls.Add(label2);
@@ -296,6 +300,17 @@
             pnlMain.Size = new Size(1772, 1764);
             pnlMain.TabIndex = 2;
             pnlMain.Paint += pnlMain_Paint;
+            // 
+            // button1
+            // 
+            button1.BackColor = Color.Blue;
+            button1.Location = new Point(1423, 227);
+            button1.Name = "button1";
+            button1.Size = new Size(247, 264);
+            button1.TabIndex = 24;
+            button1.Text = "button1";
+            button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
             // 
             // roundedPanel1
             // 
@@ -519,6 +534,42 @@
             CardPanel.Size = new Size(605, 319);
             CardPanel.TabIndex = 13;
             // 
+            // uiTextBox2
+            // 
+            uiTextBox2.FillColor = Color.FromArgb(24, 57, 86);
+            uiTextBox2.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiTextBox2.ForeColor = Color.White;
+            uiTextBox2.Location = new Point(517, 264);
+            uiTextBox2.Margin = new Padding(4, 5, 4, 5);
+            uiTextBox2.MinimumSize = new Size(1, 16);
+            uiTextBox2.Name = "uiTextBox2";
+            uiTextBox2.Padding = new Padding(5);
+            uiTextBox2.RectColor = Color.FromArgb(28, 53, 94);
+            uiTextBox2.ShowText = false;
+            uiTextBox2.Size = new Size(51, 30);
+            uiTextBox2.TabIndex = 26;
+            uiTextBox2.Text = "***";
+            uiTextBox2.TextAlignment = ContentAlignment.MiddleLeft;
+            uiTextBox2.Watermark = "";
+            // 
+            // uiTextBox1
+            // 
+            uiTextBox1.FillColor = Color.FromArgb(24, 57, 86);
+            uiTextBox1.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiTextBox1.ForeColor = Color.White;
+            uiTextBox1.Location = new Point(419, 264);
+            uiTextBox1.Margin = new Padding(4, 5, 4, 5);
+            uiTextBox1.MinimumSize = new Size(1, 16);
+            uiTextBox1.Name = "uiTextBox1";
+            uiTextBox1.Padding = new Padding(5);
+            uiTextBox1.RectColor = Color.FromArgb(28, 53, 94);
+            uiTextBox1.ShowText = false;
+            uiTextBox1.Size = new Size(83, 30);
+            uiTextBox1.TabIndex = 25;
+            uiTextBox1.Text = "08 / 29";
+            uiTextBox1.TextAlignment = ContentAlignment.MiddleLeft;
+            uiTextBox1.Watermark = "";
+            // 
             // linkLabelEdit2
             // 
             linkLabelEdit2.ActiveLinkColor = Color.FromArgb(153, 34, 34);
@@ -569,6 +620,28 @@
             label17.TabIndex = 3;
             label17.Text = "Everyday Virtual";
             // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.ForeColor = Color.LightGray;
+            label5.Location = new Point(517, 239);
+            label5.Name = "label5";
+            label5.Size = new Size(47, 25);
+            label5.TabIndex = 3;
+            label5.Text = "CVV";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.ForeColor = Color.LightGray;
+            label4.Location = new Point(419, 239);
+            label4.Name = "label4";
+            label4.Size = new Size(83, 25);
+            label4.TabIndex = 3;
+            label4.Text = "EXPIRES";
+            // 
             // label18
             // 
             label18.AutoSize = true;
@@ -601,67 +674,17 @@
             CreateCardBtn.TabIndex = 23;
             CreateCardBtn.Text = "Create Card";
             CreateCardBtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            CreateCardBtn.Click += btnCreateCard_Click;
             // 
-            // label4
+            // uiContextMenuStrip1
             // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.ForeColor = Color.LightGray;
-            label4.Location = new Point(419, 239);
-            label4.Name = "label4";
-            label4.Size = new Size(83, 25);
-            label4.TabIndex = 3;
-            label4.Text = "EXPIRES";
+            uiContextMenuStrip1.BackColor = Color.FromArgb(243, 249, 255);
+            uiContextMenuStrip1.Font = new Font("Microsoft Sans Serif", 12F);
+            uiContextMenuStrip1.ImageScalingSize = new Size(24, 24);
+            uiContextMenuStrip1.Name = "uiContextMenuStrip1";
+            uiContextMenuStrip1.Size = new Size(61, 4);
             // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.ForeColor = Color.LightGray;
-            label5.Location = new Point(517, 239);
-            label5.Name = "label5";
-            label5.Size = new Size(47, 25);
-            label5.TabIndex = 3;
-            label5.Text = "CVV";
-            // 
-            // uiTextBox1
-            // 
-            uiTextBox1.FillColor = Color.FromArgb(24, 57, 86);
-            uiTextBox1.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            uiTextBox1.ForeColor = Color.White;
-            uiTextBox1.Location = new Point(419, 264);
-            uiTextBox1.Margin = new Padding(4, 5, 4, 5);
-            uiTextBox1.MinimumSize = new Size(1, 16);
-            uiTextBox1.Name = "uiTextBox1";
-            uiTextBox1.Padding = new Padding(5);
-            uiTextBox1.RectColor = Color.FromArgb(28, 53, 94);
-            uiTextBox1.ShowText = false;
-            uiTextBox1.Size = new Size(83, 30);
-            uiTextBox1.TabIndex = 25;
-            uiTextBox1.Text = "08 / 29";
-            uiTextBox1.TextAlignment = ContentAlignment.MiddleLeft;
-            uiTextBox1.Watermark = "";
-            // 
-            // uiTextBox2
-            // 
-            uiTextBox2.FillColor = Color.FromArgb(24, 57, 86);
-            uiTextBox2.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            uiTextBox2.ForeColor = Color.White;
-            uiTextBox2.Location = new Point(517, 264);
-            uiTextBox2.Margin = new Padding(4, 5, 4, 5);
-            uiTextBox2.MinimumSize = new Size(1, 16);
-            uiTextBox2.Name = "uiTextBox2";
-            uiTextBox2.Padding = new Padding(5);
-            uiTextBox2.RectColor = Color.FromArgb(28, 53, 94);
-            uiTextBox2.ShowText = false;
-            uiTextBox2.Size = new Size(51, 30);
-            uiTextBox2.TabIndex = 26;
-            uiTextBox2.Text = "***";
-            uiTextBox2.TextAlignment = ContentAlignment.MiddleLeft;
-            uiTextBox2.Watermark = "";
-            uiTextBox2.TextChanged += uiTextBox2_TextChanged;
-            // 
-            // NewCardFrm
+            // CardFrm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -669,7 +692,7 @@
             ClientSize = new Size(2152, 1379);
             Controls.Add(pnlMain);
             Controls.Add(SidePanel);
-            Name = "NewCardFrm";
+            Name = "CardFrm";
             Text = "CardFrm";
             Load += NewCardFrm_Load;
             SidePanel.ResumeLayout(false);
@@ -720,5 +743,7 @@
         private Label label5;
         private Label label4;
         private Sunny.UI.UITextBox uiTextBox2;
+        private Sunny.UI.UIContextMenuStrip uiContextMenuStrip1;
+        private Button button1;
     }
 }

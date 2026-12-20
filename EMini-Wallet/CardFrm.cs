@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace EMini_Wallet
 {
-    public partial class NewCardFrm : Form
+    public partial class CardFrm : Form
     {
-        public NewCardFrm()
+        public CardFrm()
         {
             InitializeComponent();
         }
@@ -33,9 +33,18 @@ namespace EMini_Wallet
 
         }
 
-        private void uiTextBox2_TextChanged(object sender, EventArgs e)
+        private void btnCreateCard_Click(object sender, EventArgs e)
         {
+            MessageBox.Show("Create Card button clicked!");
+            //CreateCardFrm card = new CreateCardFrm();
+            //card.ShowDialog();
+        }
 
+        private void button1_Click(object sender, EventArgs e)
+        {
+            CreateCardFrm card = new CreateCardFrm();
+            card.ShowDialog();
         }
     }
+    
 }

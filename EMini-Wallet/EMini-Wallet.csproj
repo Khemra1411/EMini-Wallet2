@@ -10,7 +10,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+<<<<<<< HEAD
     <PackageReference Include="Bootstrap.Switch" Version="3.3.4" />
+=======
+>>>>>>> e171b7664f2d0130cea75d6ce71a133d32762aa1
     <PackageReference Include="ReaLTaiizor" Version="3.8.2.1" />
     <PackageReference Include="SunnyUI" Version="3.9.9" />
   </ItemGroup>
