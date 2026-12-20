@@ -440,7 +440,7 @@
             Controls.Add(label2);
             Controls.Add(SidePanel);
             ForeColor = Color.Blue;
-            FormScreenCaptureMode = ScreenCaptureMode.HideContent;
+    
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "MyWalletFrm";

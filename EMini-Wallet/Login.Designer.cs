@@ -360,7 +360,7 @@
         private Sunny.UI.UILabel uiLabel4;
         private Sunny.UI.UILabel uiLabel3;
         private Sunny.UI.UILabel uiLabel2;
-        private Customcontrol.RoundedPictureBox roundedPictureBox1;
+
         private Sunny.UI.UILabel uiLabel1;
         private Panel panel1;
         private Sunny.UI.UISymbolButton btnTogglePin_Click;

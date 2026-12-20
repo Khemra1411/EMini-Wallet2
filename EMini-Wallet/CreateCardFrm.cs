@@ -33,5 +33,8 @@ namespace EMini_Wallet
         {
 
         }
+        private void CreateCardFrm_Load(object? sender, EventArgs e)
+        {
+        }
     }
 }

@@ -107,9 +107,17 @@ namespace EMini_Wallet
 
             for (int i = 0; i < days.Length; i++)
             {
-                income.Points.AddXY(days[i], inc[i]);
-                spending.Points.AddXY(days[i], spd[i]);
+                int idx = income.Points.AddXY(i + 1, inc[i]);
+                income.Points[idx].AxisLabel = days[i];
+
+                idx = spending.Points.AddXY(i + 1, spd[i]);
+                spending.Points[idx].AxisLabel = days[i];
             }
+
+            // force 7 slots on the X axis
+            area.AxisX.Minimum = 0.5;
+            area.AxisX.Maximum = 7.5;
+            area.AxisX.Interval = 1;
 
             chart1.Series.Add(income);
             chart1.Series.Add(spending);
@@ -358,6 +366,11 @@ namespace EMini_Wallet
                     }
                 }
             }
+        }
+
+        private void chart1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -89,7 +89,7 @@
             SidePanel.MinimumSize = new Size(1, 1);
             SidePanel.Name = "SidePanel";
             SidePanel.RectColor = Color.Transparent;
-            SidePanel.Size = new Size(405, 1623);
+            SidePanel.Size = new Size(284, 974);
             SidePanel.TabIndex = 1;
             SidePanel.Text = null;
             SidePanel.TextAlignment = ContentAlignment.MiddleCenter;
@@ -257,7 +257,7 @@
             label1.ForeColor = Color.FromArgb(202, 161, 45);
             label1.Location = new Point(96, 56);
             label1.Name = "label1";
-            label1.Size = new Size(280, 70);
+            label1.Size = new Size(191, 47);
             label1.TabIndex = 0;
             label1.Text = "PayPocket";
             // 
@@ -267,9 +267,10 @@
             bigLabel1.BackColor = Color.Transparent;
             bigLabel1.Font = new Font("Segoe UI Semibold", 22F, FontStyle.Bold);
             bigLabel1.ForeColor = Color.FromArgb(28, 53, 94);
-            bigLabel1.Location = new Point(135, 85);
+            bigLabel1.Location = new Point(94, 51);
+            bigLabel1.Margin = new Padding(2, 0, 2, 0);
             bigLabel1.Name = "bigLabel1";
-            bigLabel1.Size = new Size(137, 60);
+            bigLabel1.Size = new Size(95, 41);
             bigLabel1.TabIndex = 0;
             bigLabel1.Text = "Cards";
             // 
@@ -278,9 +279,10 @@
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(124, 135, 150);
-            label2.Location = new Point(142, 145);
+            label2.Location = new Point(99, 87);
+            label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
-            label2.Size = new Size(554, 30);
+            label2.Size = new Size(381, 20);
             label2.TabIndex = 1;
             label2.Text = "Manage virtual and physical cards linked to your wallets.";
             // 
@@ -293,9 +295,10 @@
             pnlMain.Controls.Add(label2);
             pnlMain.Controls.Add(bigLabel1);
             pnlMain.ForeColor = Color.DimGray;
-            pnlMain.Location = new Point(404, 1);
+            pnlMain.Location = new Point(283, 1);
+            pnlMain.Margin = new Padding(2);
             pnlMain.Name = "pnlMain";
-            pnlMain.Size = new Size(1772, 1764);
+            pnlMain.Size = new Size(1242, 1060);
             pnlMain.TabIndex = 2;
             pnlMain.Paint += pnlMain_Paint;
             // 
@@ -314,9 +317,10 @@
             roundedPanel1.Controls.Add(label14);
             roundedPanel1.Controls.Add(label15);
             roundedPanel1.Controls.Add(CardPanel);
-            roundedPanel1.Location = new Point(142, 194);
+            roundedPanel1.Location = new Point(99, 116);
+            roundedPanel1.Margin = new Padding(2);
             roundedPanel1.Name = "roundedPanel1";
-            roundedPanel1.Size = new Size(714, 781);
+            roundedPanel1.Size = new Size(500, 469);
             roundedPanel1.TabIndex = 11;
             // 
             // Showdetail_btn
@@ -326,14 +330,15 @@
             Showdetail_btn.FillPressColor = Color.FromArgb(28, 53, 94);
             Showdetail_btn.Font = new Font("Microsoft Sans Serif", 12F);
             Showdetail_btn.ForeColor = Color.FromArgb(28, 53, 94);
-            Showdetail_btn.Location = new Point(379, 384);
+            Showdetail_btn.Location = new Point(265, 230);
+            Showdetail_btn.Margin = new Padding(2);
             Showdetail_btn.MinimumSize = new Size(1, 1);
             Showdetail_btn.Name = "Showdetail_btn";
             Showdetail_btn.Radius = 15;
             Showdetail_btn.RectColor = Color.Silver;
             Showdetail_btn.RectHoverColor = Color.FromArgb(28, 53, 94);
             Showdetail_btn.RectPressColor = Color.FromArgb(28, 53, 94);
-            Showdetail_btn.Size = new Size(278, 64);
+            Showdetail_btn.Size = new Size(195, 38);
             Showdetail_btn.TabIndex = 22;
             Showdetail_btn.Text = "Show details";
             Showdetail_btn.TipsFont = new Font("Microsoft Sans Serif", 9F);
@@ -345,14 +350,15 @@
             FreezeCardBtn.FillPressColor = Color.FromArgb(28, 53, 94);
             FreezeCardBtn.Font = new Font("Microsoft Sans Serif", 12F);
             FreezeCardBtn.ForeColor = Color.FromArgb(28, 53, 94);
-            FreezeCardBtn.Location = new Point(52, 384);
+            FreezeCardBtn.Location = new Point(36, 230);
+            FreezeCardBtn.Margin = new Padding(2);
             FreezeCardBtn.MinimumSize = new Size(1, 1);
             FreezeCardBtn.Name = "FreezeCardBtn";
             FreezeCardBtn.Radius = 15;
             FreezeCardBtn.RectColor = Color.Silver;
             FreezeCardBtn.RectHoverColor = Color.FromArgb(28, 53, 94);
             FreezeCardBtn.RectPressColor = Color.FromArgb(28, 53, 94);
-            FreezeCardBtn.Size = new Size(278, 64);
+            FreezeCardBtn.Size = new Size(195, 38);
             FreezeCardBtn.TabIndex = 22;
             FreezeCardBtn.Text = "Freeze card";
             FreezeCardBtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
@@ -361,14 +367,14 @@
             // 
             DailySpendtxt.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             DailySpendtxt.ForeColor = Color.FromArgb(28, 53, 94);
-            DailySpendtxt.Location = new Point(572, 623);
+            DailySpendtxt.Location = new Point(400, 374);
             DailySpendtxt.Margin = new Padding(4, 5, 4, 5);
-            DailySpendtxt.MinimumSize = new Size(1, 16);
+            DailySpendtxt.MinimumSize = new Size(1, 10);
             DailySpendtxt.Name = "DailySpendtxt";
-            DailySpendtxt.Padding = new Padding(5);
+            DailySpendtxt.Padding = new Padding(4, 3, 4, 3);
             DailySpendtxt.RectColor = Color.White;
             DailySpendtxt.ShowText = false;
-            DailySpendtxt.Size = new Size(107, 44);
+            DailySpendtxt.Size = new Size(75, 26);
             DailySpendtxt.TabIndex = 24;
             DailySpendtxt.Text = "$100";
             DailySpendtxt.TextAlignment = ContentAlignment.MiddleLeft;
@@ -381,12 +387,13 @@
             Dailyspend_trackbar.EmptyBackColor = Color.FromArgb(221, 221, 221);
             Dailyspend_trackbar.FillBackColor = Color.FromArgb(28, 53, 94);
             Dailyspend_trackbar.JumpToMouse = false;
-            Dailyspend_trackbar.Location = new Point(59, 698);
+            Dailyspend_trackbar.Location = new Point(41, 419);
+            Dailyspend_trackbar.Margin = new Padding(2);
             Dailyspend_trackbar.Maximum = 10;
             Dailyspend_trackbar.Minimum = 0;
-            Dailyspend_trackbar.MinimumSize = new Size(47, 22);
+            Dailyspend_trackbar.MinimumSize = new Size(33, 13);
             Dailyspend_trackbar.Name = "Dailyspend_trackbar";
-            Dailyspend_trackbar.Size = new Size(589, 22);
+            Dailyspend_trackbar.Size = new Size(412, 22);
             Dailyspend_trackbar.TabIndex = 21;
             Dailyspend_trackbar.Text = "dungeonTrackBar1";
             Dailyspend_trackbar.ThumbBackColor = Color.FromArgb(244, 244, 244);
@@ -397,7 +404,8 @@
             // 
             // International_PaymentToggle
             // 
-            International_PaymentToggle.Location = new Point(572, 564);
+            International_PaymentToggle.Location = new Point(400, 338);
+            International_PaymentToggle.Margin = new Padding(2);
             International_PaymentToggle.Name = "International_PaymentToggle";
             International_PaymentToggle.Size = new Size(79, 27);
             International_PaymentToggle.TabIndex = 19;
@@ -423,7 +431,8 @@
             // 
             // OnlinePayment_ToggleBtn
             // 
-            OnlinePayment_ToggleBtn.Location = new Point(569, 483);
+            OnlinePayment_ToggleBtn.Location = new Point(398, 290);
+            OnlinePayment_ToggleBtn.Margin = new Padding(2);
             OnlinePayment_ToggleBtn.Name = "OnlinePayment_ToggleBtn";
             OnlinePayment_ToggleBtn.Size = new Size(79, 27);
             OnlinePayment_ToggleBtn.TabIndex = 20;
@@ -452,10 +461,11 @@
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 10F);
             label3.ForeColor = Color.DimGray;
-            label3.Location = new Point(62, 593);
+            label3.Location = new Point(43, 356);
+            label3.Margin = new Padding(2, 0, 2, 0);
             label3.Name = "label3";
             label3.RightToLeft = RightToLeft.No;
-            label3.Size = new Size(249, 28);
+            label3.Size = new Size(174, 19);
             label3.TabIndex = 17;
             label3.Text = "Spend in foreign currencies";
             // 
@@ -464,10 +474,11 @@
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 10F);
             label8.ForeColor = Color.DimGray;
-            label8.Location = new Point(59, 512);
+            label8.Location = new Point(41, 307);
+            label8.Margin = new Padding(2, 0, 2, 0);
             label8.Name = "label8";
             label8.RightToLeft = RightToLeft.No;
-            label8.Size = new Size(333, 28);
+            label8.Size = new Size(233, 19);
             label8.TabIndex = 18;
             label8.Text = "Allow e-commerce and subscriptions";
             // 
@@ -476,9 +487,10 @@
             label13.AutoSize = true;
             label13.Font = new Font("Segoe UI", 12F);
             label13.ForeColor = Color.FromArgb(28, 53, 94);
-            label13.Location = new Point(59, 635);
+            label13.Location = new Point(41, 381);
+            label13.Margin = new Padding(2, 0, 2, 0);
             label13.Name = "label13";
-            label13.Size = new Size(227, 32);
+            label13.Size = new Size(148, 21);
             label13.TabIndex = 14;
             label13.Text = "Daily spending limit";
             // 
@@ -487,9 +499,10 @@
             label14.AutoSize = true;
             label14.Font = new Font("Segoe UI", 12F);
             label14.ForeColor = Color.FromArgb(28, 53, 94);
-            label14.Location = new Point(59, 559);
+            label14.Location = new Point(41, 335);
+            label14.Margin = new Padding(2, 0, 2, 0);
             label14.Name = "label14";
-            label14.Size = new Size(250, 32);
+            label14.Size = new Size(163, 21);
             label14.TabIndex = 15;
             label14.Text = "International payment";
             // 
@@ -498,9 +511,10 @@
             label15.AutoSize = true;
             label15.Font = new Font("Segoe UI", 12F);
             label15.ForeColor = Color.FromArgb(28, 53, 94);
-            label15.Location = new Point(56, 478);
+            label15.Location = new Point(39, 287);
+            label15.Margin = new Padding(2, 0, 2, 0);
             label15.Name = "label15";
-            label15.Size = new Size(196, 32);
+            label15.Size = new Size(128, 21);
             label15.TabIndex = 16;
             label15.Text = "Online payments";
             // 
@@ -516,9 +530,10 @@
             CardPanel.Controls.Add(label5);
             CardPanel.Controls.Add(label4);
             CardPanel.Controls.Add(label18);
-            CardPanel.Location = new Point(52, 33);
+            CardPanel.Location = new Point(36, 20);
+            CardPanel.Margin = new Padding(2);
             CardPanel.Name = "CardPanel";
-            CardPanel.Size = new Size(605, 319);
+            CardPanel.Size = new Size(424, 191);
             CardPanel.TabIndex = 13;
             // 
             // uiTextBox2
@@ -526,14 +541,14 @@
             uiTextBox2.FillColor = Color.FromArgb(24, 57, 86);
             uiTextBox2.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiTextBox2.ForeColor = Color.White;
-            uiTextBox2.Location = new Point(517, 264);
+            uiTextBox2.Location = new Point(362, 158);
             uiTextBox2.Margin = new Padding(4, 5, 4, 5);
-            uiTextBox2.MinimumSize = new Size(1, 16);
+            uiTextBox2.MinimumSize = new Size(1, 10);
             uiTextBox2.Name = "uiTextBox2";
-            uiTextBox2.Padding = new Padding(5);
+            uiTextBox2.Padding = new Padding(4, 3, 4, 3);
             uiTextBox2.RectColor = Color.FromArgb(28, 53, 94);
             uiTextBox2.ShowText = false;
-            uiTextBox2.Size = new Size(51, 30);
+            uiTextBox2.Size = new Size(36, 18);
             uiTextBox2.TabIndex = 26;
             uiTextBox2.Text = "***";
             uiTextBox2.TextAlignment = ContentAlignment.MiddleLeft;
@@ -544,14 +559,14 @@
             uiTextBox1.FillColor = Color.FromArgb(24, 57, 86);
             uiTextBox1.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiTextBox1.ForeColor = Color.White;
-            uiTextBox1.Location = new Point(419, 264);
+            uiTextBox1.Location = new Point(293, 158);
             uiTextBox1.Margin = new Padding(4, 5, 4, 5);
-            uiTextBox1.MinimumSize = new Size(1, 16);
+            uiTextBox1.MinimumSize = new Size(1, 10);
             uiTextBox1.Name = "uiTextBox1";
-            uiTextBox1.Padding = new Padding(5);
+            uiTextBox1.Padding = new Padding(4, 3, 4, 3);
             uiTextBox1.RectColor = Color.FromArgb(28, 53, 94);
             uiTextBox1.ShowText = false;
-            uiTextBox1.Size = new Size(83, 30);
+            uiTextBox1.Size = new Size(58, 18);
             uiTextBox1.TabIndex = 25;
             uiTextBox1.Text = "08 / 29";
             uiTextBox1.TextAlignment = ContentAlignment.MiddleLeft;
@@ -566,9 +581,10 @@
             linkLabelEdit2.ForeColor = Color.White;
             linkLabelEdit2.LinkBehavior = LinkBehavior.NeverUnderline;
             linkLabelEdit2.LinkColor = Color.White;
-            linkLabelEdit2.Location = new Point(30, 256);
+            linkLabelEdit2.Location = new Point(21, 154);
+            linkLabelEdit2.Margin = new Padding(2, 0, 2, 0);
             linkLabelEdit2.Name = "linkLabelEdit2";
-            linkLabelEdit2.Size = new Size(224, 32);
+            linkLabelEdit2.Size = new Size(151, 21);
             linkLabelEdit2.TabIndex = 6;
             linkLabelEdit2.TabStop = true;
             linkLabelEdit2.Text = "Main Wallet (USD)";
@@ -579,9 +595,10 @@
             uiLabel1.BackColor = Color.FromArgb(236, 253, 245);
             uiLabel1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             uiLabel1.ForeColor = Color.FromArgb(16, 185, 129);
-            uiLabel1.Location = new Point(493, 32);
+            uiLabel1.Location = new Point(345, 19);
+            uiLabel1.Margin = new Padding(2, 0, 2, 0);
             uiLabel1.Name = "uiLabel1";
-            uiLabel1.Size = new Size(77, 30);
+            uiLabel1.Size = new Size(54, 18);
             uiLabel1.TabIndex = 5;
             uiLabel1.Text = "Active";
             // 
@@ -590,9 +607,10 @@
             label16.AutoSize = true;
             label16.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             label16.ForeColor = SystemColors.ButtonHighlight;
-            label16.Location = new Point(30, 131);
+            label16.Location = new Point(21, 79);
+            label16.Margin = new Padding(2, 0, 2, 0);
             label16.Name = "label16";
-            label16.Size = new Size(287, 45);
+            label16.Size = new Size(191, 30);
             label16.TabIndex = 3;
             label16.Text = "•••• •••• •••• 9042";
             // 
@@ -601,9 +619,10 @@
             label17.AutoSize = true;
             label17.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
             label17.ForeColor = SystemColors.ButtonHighlight;
-            label17.Location = new Point(30, 48);
+            label17.Location = new Point(21, 29);
+            label17.Margin = new Padding(2, 0, 2, 0);
             label17.Name = "label17";
-            label17.Size = new Size(234, 38);
+            label17.Size = new Size(159, 25);
             label17.TabIndex = 3;
             label17.Text = "Everyday Virtual";
             // 
@@ -612,9 +631,10 @@
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label5.ForeColor = Color.LightGray;
-            label5.Location = new Point(517, 239);
+            label5.Location = new Point(362, 143);
+            label5.Margin = new Padding(2, 0, 2, 0);
             label5.Name = "label5";
-            label5.Size = new Size(47, 25);
+            label5.Size = new Size(30, 15);
             label5.TabIndex = 3;
             label5.Text = "CVV";
             // 
@@ -623,9 +643,10 @@
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.LightGray;
-            label4.Location = new Point(419, 239);
+            label4.Location = new Point(293, 143);
+            label4.Margin = new Padding(2, 0, 2, 0);
             label4.Name = "label4";
-            label4.Size = new Size(83, 25);
+            label4.Size = new Size(53, 15);
             label4.TabIndex = 3;
             label4.Text = "EXPIRES";
             // 
@@ -634,9 +655,10 @@
             label18.AutoSize = true;
             label18.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label18.ForeColor = Color.LightGray;
-            label18.Location = new Point(30, 23);
+            label18.Location = new Point(21, 14);
+            label18.Margin = new Padding(2, 0, 2, 0);
             label18.Name = "label18";
-            label18.Size = new Size(142, 25);
+            label18.Size = new Size(92, 15);
             label18.TabIndex = 3;
             label18.Text = "VIRTUAL CARD";
             // 
@@ -649,7 +671,8 @@
             CreateCardBtn.FillSelectedColor = Color.RoyalBlue;
             CreateCardBtn.Font = new Font("Microsoft Sans Serif", 12F);
             CreateCardBtn.ForePressColor = Color.WhiteSmoke;
-            CreateCardBtn.Location = new Point(1423, 85);
+            CreateCardBtn.Location = new Point(996, 51);
+            CreateCardBtn.Margin = new Padding(2);
             CreateCardBtn.MinimumSize = new Size(1, 1);
             CreateCardBtn.Name = "CreateCardBtn";
             CreateCardBtn.Radius = 20;
@@ -657,7 +680,7 @@
             CreateCardBtn.RectHoverColor = Color.FromArgb(28, 53, 94);
             CreateCardBtn.RectPressColor = SystemColors.HotTrack;
             CreateCardBtn.RectSelectedColor = Color.RoyalBlue;
-            CreateCardBtn.Size = new Size(191, 60);
+            CreateCardBtn.Size = new Size(134, 36);
             CreateCardBtn.TabIndex = 23;
             CreateCardBtn.Text = "Create Card";
             CreateCardBtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
@@ -673,12 +696,14 @@
             // 
             // CardFrm
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoSize = true;
             BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(2152, 1379);
+            ClientSize = new Size(1351, 641);
             Controls.Add(pnlMain);
             Controls.Add(SidePanel);
+            Margin = new Padding(2);
             Name = "CardFrm";
             Text = "CardFrm";
             Load += NewCardFrm_Load;
