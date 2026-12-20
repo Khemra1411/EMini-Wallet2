@@ -29,5 +29,10 @@ namespace EMini_Wallet
         {
 
         }
+
+        private void depositbtn_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

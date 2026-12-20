@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Login));
             uiPanel4 = new Sunny.UI.UIPanel();
             Lbtnsignup = new Sunny.UI.UIButton();
             Lbtnlogin = new Sunny.UI.UIButton();
@@ -46,13 +45,11 @@
             uiLabel4 = new Sunny.UI.UILabel();
             uiLabel3 = new Sunny.UI.UILabel();
             uiLabel2 = new Sunny.UI.UILabel();
-            roundedPictureBox1 = new EMini_Wallet.Customcontrol.RoundedPictureBox();
             uiLabel1 = new Sunny.UI.UILabel();
             panel1 = new Panel();
             uiPanel4.SuspendLayout();
             ltxtpin.SuspendLayout();
             uiPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)roundedPictureBox1).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -71,14 +68,14 @@
             uiPanel4.FillColor = Color.White;
             uiPanel4.FillDisableColor = Color.Transparent;
             uiPanel4.Font = new Font("Microsoft Sans Serif", 12F);
-            uiPanel4.Location = new Point(392, -4);
-            uiPanel4.Margin = new Padding(4, 5, 4, 5);
-            uiPanel4.MinimumSize = new Size(1, 1);
+            uiPanel4.Location = new Point(560, -7);
+            uiPanel4.Margin = new Padding(6, 8, 6, 8);
+            uiPanel4.MinimumSize = new Size(1, 2);
             uiPanel4.Name = "uiPanel4";
             uiPanel4.Radius = 20;
             uiPanel4.RectColor = Color.Transparent;
             uiPanel4.RectDisableColor = Color.Transparent;
-            uiPanel4.Size = new Size(415, 462);
+            uiPanel4.Size = new Size(593, 770);
             uiPanel4.TabIndex = 3;
             uiPanel4.Text = null;
             uiPanel4.TextAlignment = ContentAlignment.MiddleCenter;
@@ -234,18 +231,17 @@
             uiPanel1.Controls.Add(uiLabel4);
             uiPanel1.Controls.Add(uiLabel3);
             uiPanel1.Controls.Add(uiLabel2);
-            uiPanel1.Controls.Add(roundedPictureBox1);
             uiPanel1.Controls.Add(uiLabel1);
             uiPanel1.FillColor = Color.FromArgb(28, 53, 94);
             uiPanel1.FillColor2 = Color.Transparent;
             uiPanel1.Font = new Font("Microsoft Sans Serif", 12F);
-            uiPanel1.Location = new Point(-3, -4);
-            uiPanel1.Margin = new Padding(4, 5, 4, 5);
-            uiPanel1.MinimumSize = new Size(1, 1);
+            uiPanel1.Location = new Point(-4, -7);
+            uiPanel1.Margin = new Padding(6, 8, 6, 8);
+            uiPanel1.MinimumSize = new Size(1, 2);
             uiPanel1.Name = "uiPanel1";
             uiPanel1.Radius = 20;
             uiPanel1.RectColor = Color.Transparent;
-            uiPanel1.Size = new Size(396, 462);
+            uiPanel1.Size = new Size(566, 770);
             uiPanel1.TabIndex = 2;
             uiPanel1.Text = null;
             uiPanel1.TextAlignment = ContentAlignment.MiddleCenter;
@@ -305,17 +301,6 @@
             uiLabel2.TabIndex = 3;
             uiLabel2.Text = "Simple, secure";
             // 
-            // roundedPictureBox1
-            // 
-            roundedPictureBox1.CornerRadius = 8;
-            roundedPictureBox1.Image = (Image)resources.GetObject("roundedPictureBox1.Image");
-            roundedPictureBox1.Location = new Point(47, 28);
-            roundedPictureBox1.Name = "roundedPictureBox1";
-            roundedPictureBox1.Size = new Size(34, 38);
-            roundedPictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
-            roundedPictureBox1.TabIndex = 2;
-            roundedPictureBox1.TabStop = false;
-            // 
             // uiLabel1
             // 
             uiLabel1.BackColor = Color.Transparent;
@@ -334,24 +319,25 @@
             panel1.Controls.Add(uiPanel1);
             panel1.Controls.Add(uiPanel4);
             panel1.Location = new Point(0, 0);
+            panel1.Margin = new Padding(4, 5, 4, 5);
             panel1.Name = "panel1";
-            panel1.Size = new Size(805, 454);
+            panel1.Size = new Size(1150, 757);
             panel1.TabIndex = 0;
             // 
             // Login
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(1143, 750);
             Controls.Add(panel1);
+            Margin = new Padding(4, 5, 4, 5);
             Name = "Login";
             Text = "Login";
             Load += Login_Load;
             uiPanel4.ResumeLayout(false);
             ltxtpin.ResumeLayout(false);
             uiPanel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)roundedPictureBox1).EndInit();
             panel1.ResumeLayout(false);
             ResumeLayout(false);
         }

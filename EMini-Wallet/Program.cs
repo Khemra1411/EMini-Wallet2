@@ -1,3 +1,4 @@
+using System.Windows.Forms;
 namespace EMini_Wallet
 {
     internal static class Program

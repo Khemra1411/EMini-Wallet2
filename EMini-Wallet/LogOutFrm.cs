@@ -8,11 +8,21 @@ using System.Windows.Forms;
 
 namespace EMini_Wallet
 {
-    public partial class NewCardFrm : Form
+    public partial class LogOutFrm : Form
     {
-        public NewCardFrm()
+        public LogOutFrm()
         {
             InitializeComponent();
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void roundedPanel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
