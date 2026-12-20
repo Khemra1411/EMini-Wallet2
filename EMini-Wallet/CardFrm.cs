@@ -35,8 +35,9 @@ namespace EMini_Wallet
 
         private void btnCreateCard_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Create Card button clicked!");
-            
+            using var card = new CreateCardFrm();
+            DialogHelper.ShowWithDim(this, card);
+
         }
 
         private void button1_Click(object sender, EventArgs e)

@@ -32,6 +32,8 @@
             label2 = new Label();
             label3 = new Label();
             roundedPanel1 = new EMini_Wallet.Customcontrol.RoundedPanel();
+            CancelBtn = new Sunny.UI.UIButton();
+            LogOutBtn = new Sunny.UI.UIButton();
             roundedPanel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -51,11 +53,11 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
+            label2.Font = new Font("Segoe UI", 10F);
             label2.ForeColor = Color.Gray;
             label2.Location = new Point(33, 74);
             label2.Name = "label2";
-            label2.Size = new Size(433, 33);
+            label2.Size = new Size(419, 33);
             label2.TabIndex = 0;
             label2.Text = "You can sign back in at any time. For security,";
             label2.UseCompatibleTextRendering = true;
@@ -64,11 +66,11 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
+            label3.Font = new Font("Segoe UI", 10F);
             label3.ForeColor = Color.Gray;
             label3.Location = new Point(33, 107);
             label3.Name = "label3";
-            label3.Size = new Size(312, 33);
+            label3.Size = new Size(303, 33);
             label3.TabIndex = 0;
             label3.Text = "this will close your active session";
             label3.UseCompatibleTextRendering = true;
@@ -76,22 +78,73 @@
             // 
             // roundedPanel1
             // 
+            roundedPanel1.BackColor = Color.White;
+            roundedPanel1.Controls.Add(CancelBtn);
+            roundedPanel1.Controls.Add(LogOutBtn);
             roundedPanel1.Controls.Add(label1);
             roundedPanel1.Controls.Add(label3);
             roundedPanel1.Controls.Add(label2);
-            roundedPanel1.Location = new Point(56, 52);
+            roundedPanel1.Dock = DockStyle.Fill;
+            roundedPanel1.Location = new Point(0, 0);
             roundedPanel1.Name = "roundedPanel1";
-            roundedPanel1.Size = new Size(647, 324);
+            roundedPanel1.Size = new Size(800, 333);
             roundedPanel1.TabIndex = 1;
+            // 
+            // CancelBtn
+            // 
+            CancelBtn.BackColor = Color.Transparent;
+            CancelBtn.FillColor = Color.White;
+            CancelBtn.FillHoverColor = Color.RoyalBlue;
+            CancelBtn.FillPressColor = Color.RoyalBlue;
+            CancelBtn.FillSelectedColor = Color.RoyalBlue;
+            CancelBtn.Font = new Font("Microsoft Sans Serif", 12F);
+            CancelBtn.ForeColor = Color.FromArgb(28, 53, 94);
+            CancelBtn.ForePressColor = Color.WhiteSmoke;
+            CancelBtn.Location = new Point(356, 229);
+            CancelBtn.MinimumSize = new Size(1, 1);
+            CancelBtn.Name = "CancelBtn";
+            CancelBtn.Radius = 20;
+            CancelBtn.RectColor = Color.Gray;
+            CancelBtn.RectHoverColor = Color.RoyalBlue;
+            CancelBtn.RectPressColor = Color.RoyalBlue;
+            CancelBtn.RectSelectedColor = Color.RoyalBlue;
+            CancelBtn.Size = new Size(133, 60);
+            CancelBtn.TabIndex = 24;
+            CancelBtn.Text = "Cancel";
+            CancelBtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            // 
+            // LogOutBtn
+            // 
+            LogOutBtn.BackColor = Color.White;
+            LogOutBtn.FillColor = Color.FromArgb(28, 53, 94);
+            LogOutBtn.FillHoverColor = Color.RoyalBlue;
+            LogOutBtn.FillPressColor = Color.RoyalBlue;
+            LogOutBtn.FillSelectedColor = Color.RoyalBlue;
+            LogOutBtn.Font = new Font("Microsoft Sans Serif", 12F);
+            LogOutBtn.ForePressColor = Color.WhiteSmoke;
+            LogOutBtn.Location = new Point(495, 229);
+            LogOutBtn.MinimumSize = new Size(1, 1);
+            LogOutBtn.Name = "LogOutBtn";
+            LogOutBtn.Radius = 20;
+            LogOutBtn.RectColor = Color.FromArgb(28, 53, 94);
+            LogOutBtn.RectHoverColor = Color.RoyalBlue;
+            LogOutBtn.RectPressColor = Color.RoyalBlue;
+            LogOutBtn.RectSelectedColor = Color.RoyalBlue;
+            LogOutBtn.Size = new Size(133, 60);
+            LogOutBtn.TabIndex = 24;
+            LogOutBtn.Text = "Log out";
+            LogOutBtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
             // 
             // LogOutFrm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 455);
+            ClientSize = new Size(800, 333);
             Controls.Add(roundedPanel1);
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "LogOutFrm";
-            Text = "LogOutFrm";
+            ShowIcon = false;
             roundedPanel1.ResumeLayout(false);
             roundedPanel1.PerformLayout();
             ResumeLayout(false);
@@ -103,5 +156,7 @@
         private Label label2;
         private Label label3;
         private Customcontrol.RoundedPanel roundedPanel1;
+        private Sunny.UI.UIButton CancelBtn;
+        private Sunny.UI.UIButton LogOutBtn;
     }
 }

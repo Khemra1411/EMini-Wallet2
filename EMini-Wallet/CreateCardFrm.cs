@@ -28,5 +28,10 @@ namespace EMini_Wallet
             LinkedWallet_cbo.SelectedIndex = 0;
 
         }
+
+        private void LinkedWallet_cbo_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }

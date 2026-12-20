@@ -41,7 +41,6 @@
             bigLabel1 = new ReaLTaiizor.Controls.BigLabel();
             label2 = new Label();
             pnlMain = new Panel();
-            button1 = new Button();
             roundedPanel1 = new EMini_Wallet.Customcontrol.RoundedPanel();
             Showdetail_btn = new Sunny.UI.UIButton();
             FreezeCardBtn = new Sunny.UI.UIButton();
@@ -289,7 +288,6 @@
             // 
             pnlMain.BackColor = Color.FromArgb(247, 249, 252);
             pnlMain.BorderStyle = BorderStyle.Fixed3D;
-            pnlMain.Controls.Add(button1);
             pnlMain.Controls.Add(roundedPanel1);
             pnlMain.Controls.Add(CreateCardBtn);
             pnlMain.Controls.Add(label2);
@@ -300,17 +298,6 @@
             pnlMain.Size = new Size(1772, 1764);
             pnlMain.TabIndex = 2;
             pnlMain.Paint += pnlMain_Paint;
-            // 
-            // button1
-            // 
-            button1.BackColor = Color.Blue;
-            button1.Location = new Point(1423, 227);
-            button1.Name = "button1";
-            button1.Size = new Size(247, 264);
-            button1.TabIndex = 24;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = false;
-            button1.Click += button1_Click;
             // 
             // roundedPanel1
             // 
@@ -657,8 +644,8 @@
             // 
             CreateCardBtn.BackColor = Color.White;
             CreateCardBtn.FillColor = Color.FromArgb(28, 53, 94);
-            CreateCardBtn.FillHoverColor = Color.RoyalBlue;
-            CreateCardBtn.FillPressColor = Color.RoyalBlue;
+            CreateCardBtn.FillHoverColor = SystemColors.HotTrack;
+            CreateCardBtn.FillPressColor = SystemColors.HotTrack;
             CreateCardBtn.FillSelectedColor = Color.RoyalBlue;
             CreateCardBtn.Font = new Font("Microsoft Sans Serif", 12F);
             CreateCardBtn.ForePressColor = Color.WhiteSmoke;
@@ -667,8 +654,8 @@
             CreateCardBtn.Name = "CreateCardBtn";
             CreateCardBtn.Radius = 20;
             CreateCardBtn.RectColor = Color.FromArgb(28, 53, 94);
-            CreateCardBtn.RectHoverColor = Color.RoyalBlue;
-            CreateCardBtn.RectPressColor = Color.RoyalBlue;
+            CreateCardBtn.RectHoverColor = Color.FromArgb(28, 53, 94);
+            CreateCardBtn.RectPressColor = SystemColors.HotTrack;
             CreateCardBtn.RectSelectedColor = Color.RoyalBlue;
             CreateCardBtn.Size = new Size(191, 60);
             CreateCardBtn.TabIndex = 23;
@@ -744,6 +731,5 @@
         private Label label4;
         private Sunny.UI.UITextBox uiTextBox2;
         private Sunny.UI.UIContextMenuStrip uiContextMenuStrip1;
-        private Button button1;
     }
 }
