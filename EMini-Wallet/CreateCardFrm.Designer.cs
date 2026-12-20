@@ -123,7 +123,6 @@
             LinkedWallet_cbo.Text = "     Main Wallet (USD)\n";
             LinkedWallet_cbo.TextAlignment = ContentAlignment.MiddleLeft;
             LinkedWallet_cbo.Watermark = "";
-            LinkedWallet_cbo.SelectedIndexChanged += uiComboBox1_SelectedIndexChanged;
             // 
             // CreateCardFrm
             // 

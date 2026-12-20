@@ -357,6 +357,7 @@
             depositbtn.TabIndex = 6;
             depositbtn.Text = "Deposit";
             depositbtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            depositbtn.Click += depositbtn_Click;
             // 
             // uiTextBox1
             // 
