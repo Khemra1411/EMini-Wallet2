@@ -61,7 +61,7 @@
             uiPanel1.MinimumSize = new Size(1, 1);
             uiPanel1.Name = "uiPanel1";
             uiPanel1.Opacity = 0;
-            uiPanel1.Size = new Size(895, 1395);
+            uiPanel1.Size = new Size(626, 837);
             uiPanel1.TabIndex = 0;
             uiPanel1.Text = null;
             uiPanel1.TextAlignment = ContentAlignment.MiddleCenter;
@@ -114,7 +114,7 @@
             label1.ForeColor = Color.FromArgb(202, 161, 45);
             label1.Location = new Point(148, 53);
             label1.Name = "label1";
-            label1.Size = new Size(298, 70);
+            label1.Size = new Size(201, 47);
             label1.TabIndex = 1;
             label1.Text = "PayPocket";
             // 
@@ -137,11 +137,11 @@
             uiPanel2.FillColor = Color.White;
             uiPanel2.FillColor2 = Color.White;
             uiPanel2.Font = new Font("Microsoft Sans Serif", 12F);
-            uiPanel2.Location = new Point(894, 1);
+            uiPanel2.Location = new Point(626, 1);
             uiPanel2.Margin = new Padding(4, 5, 4, 5);
             uiPanel2.MinimumSize = new Size(1, 1);
             uiPanel2.Name = "uiPanel2";
-            uiPanel2.Size = new Size(1700, 1390);
+            uiPanel2.Size = new Size(1190, 834);
             uiPanel2.TabIndex = 1;
             uiPanel2.Text = null;
             uiPanel2.TextAlignment = ContentAlignment.MiddleCenter;
@@ -153,7 +153,7 @@
             label7.ForeColor = Color.Gray;
             label7.Location = new Point(221, 308);
             label7.Name = "label7";
-            label7.Size = new Size(366, 29);
+            label7.Size = new Size(244, 20);
             label7.TabIndex = 3;
             label7.Text = "Log in to your PayPocket account";
             label7.TextAlign = ContentAlignment.MiddleCenter;
@@ -166,17 +166,18 @@
             label6.ForeColor = Color.Black;
             label6.Location = new Point(207, 230);
             label6.Name = "label6";
-            label6.Size = new Size(411, 74);
+            label6.Size = new Size(281, 51);
             label6.TabIndex = 2;
             label6.Text = "Welcome back";
             // 
             // LoginFrm
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1991, 1381);
+            ClientSize = new Size(1347, 637);
             Controls.Add(uiPanel2);
             Controls.Add(uiPanel1);
+            Margin = new Padding(2);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "LoginFrm";

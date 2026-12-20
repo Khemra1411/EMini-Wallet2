@@ -214,7 +214,7 @@
             btnlogin.FillDisableColor = Color.Transparent;
             btnlogin.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnlogin.ForeColor = Color.Navy;
-            btnlogin.Location = new Point(230, 425);
+            btnlogin.Location = new Point(230, 416);
             btnlogin.MinimumSize = new Size(1, 1);
             btnlogin.Name = "btnlogin";
             btnlogin.RectColor = Color.White;
@@ -229,7 +229,7 @@
             sbtnsignup.FillColor = Color.FromArgb(28, 53, 94);
             sbtnsignup.FillColor2 = Color.FromArgb(255, 128, 0);
             sbtnsignup.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            sbtnsignup.Location = new Point(71, 377);
+            sbtnsignup.Location = new Point(71, 368);
             sbtnsignup.MinimumSize = new Size(1, 1);
             sbtnsignup.Name = "sbtnsignup";
             sbtnsignup.Radius = 15;
@@ -243,7 +243,7 @@
             // 
             stxtphonenum.FillColor = Color.WhiteSmoke;
             stxtphonenum.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            stxtphonenum.Location = new Point(70, 196);
+            stxtphonenum.Location = new Point(71, 186);
             stxtphonenum.Margin = new Padding(4, 5, 4, 5);
             stxtphonenum.MinimumSize = new Size(1, 16);
             stxtphonenum.Name = "stxtphonenum";
@@ -260,7 +260,7 @@
             // 
             uiLabel13.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiLabel13.ForeColor = Color.DimGray;
-            uiLabel13.Location = new Point(70, 172);
+            uiLabel13.Location = new Point(70, 162);
             uiLabel13.Name = "uiLabel13";
             uiLabel13.Size = new Size(114, 19);
             uiLabel13.TabIndex = 2;
@@ -272,7 +272,7 @@
             stxtconfirmpin.FillColor = Color.WhiteSmoke;
             stxtconfirmpin.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             stxtconfirmpin.ImeMode = ImeMode.Disable;
-            stxtconfirmpin.Location = new Point(71, 323);
+            stxtconfirmpin.Location = new Point(71, 314);
             stxtconfirmpin.Margin = new Padding(4, 5, 4, 5);
             stxtconfirmpin.MinimumSize = new Size(1, 16);
             stxtconfirmpin.Name = "stxtconfirmpin";
@@ -319,7 +319,7 @@
             stxtpin.FillColor = Color.WhiteSmoke;
             stxtpin.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             stxtpin.ImeMode = ImeMode.Disable;
-            stxtpin.Location = new Point(70, 259);
+            stxtpin.Location = new Point(71, 250);
             stxtpin.Margin = new Padding(4, 5, 4, 5);
             stxtpin.MinimumSize = new Size(1, 16);
             stxtpin.Name = "stxtpin";
@@ -364,7 +364,7 @@
             // 
             uiLabel9.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiLabel9.ForeColor = Color.DimGray;
-            uiLabel9.Location = new Point(71, 299);
+            uiLabel9.Location = new Point(71, 290);
             uiLabel9.Name = "uiLabel9";
             uiLabel9.Size = new Size(92, 19);
             uiLabel9.TabIndex = 2;
@@ -374,7 +374,7 @@
             // 
             uiLabel10.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiLabel10.ForeColor = Color.DimGray;
-            uiLabel10.Location = new Point(70, 236);
+            uiLabel10.Location = new Point(70, 226);
             uiLabel10.Name = "uiLabel10";
             uiLabel10.Size = new Size(76, 19);
             uiLabel10.TabIndex = 2;
@@ -411,7 +411,7 @@
             // 
             uiLabel11.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiLabel11.ForeColor = Color.DimGray;
-            uiLabel11.Location = new Point(71, 426);
+            uiLabel11.Location = new Point(71, 417);
             uiLabel11.Name = "uiLabel11";
             uiLabel11.Size = new Size(173, 19);
             uiLabel11.TabIndex = 1;
