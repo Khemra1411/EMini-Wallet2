@@ -123,7 +123,6 @@
             flowCards.Name = "flowCards";
             flowCards.Size = new Size(516, 466);
             flowCards.TabIndex = 48;
-            flowCards.Paint += flowCards_Paint;
             // 
             // CreateCard_BTN
             // 
@@ -513,7 +512,6 @@
             txtExpiry.Text = "08 / 29";
             txtExpiry.TextAlignment = ContentAlignment.MiddleLeft;
             txtExpiry.Watermark = "";
-            txtExpiry.TextChanged += txtExpiry_TextChanged;
             // 
             // uiContextMenuStrip1
             // 

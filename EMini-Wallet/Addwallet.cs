@@ -62,7 +62,7 @@ namespace EMini_Wallet
             {
                 InitialDeposit = 0m;
             }
-            else if (!decimal.TryParse(text.Trim(), System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.CurrentCulture, out decimal amt) || amt < 0)
+            else if (!decimal.TryParse(text, out decimal amt) || amt < 0)
             {
                 MessageBox.Show(this, "Initial deposit must be a valid amount.", "Invalid amount",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);

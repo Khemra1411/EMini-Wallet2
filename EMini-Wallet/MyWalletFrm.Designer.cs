@@ -76,7 +76,6 @@
             label2.Size = new Size(209, 50);
             label2.TabIndex = 1;
             label2.Text = "My wallets";
-            label2.Click += label2_Click;
             // 
             // label3
             // 
@@ -143,7 +142,6 @@
             uiButton3.TabIndex = 7;
             uiButton3.Text = "Active";
             uiButton3.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            uiButton3.Click += uiButton3_Click;
             // 
             // uiTextBox1
             // 

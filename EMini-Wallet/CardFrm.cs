@@ -2,12 +2,10 @@
 
 public partial class CardFrm : Form, IPage
 {
-    private readonly ComboBox selector = new() { DropDownStyle = ComboBoxStyle.DropDownList };
-    private readonly Button save = new() { Text = "Save settings" };
     private List<Card> cards = new();
     private List<Wallet> wallets = new();
     private WalletStore store = null!;
-    private Card? Selected => cards.ElementAtOrDefault(selector.SelectedIndex);
+    private CardSettings? settings;
 
     public CardFrm() => InitializeComponent();
 
@@ -15,105 +13,68 @@ public partial class CardFrm : Form, IPage
     {
         store = navigation.Store;
         navigation.ConnectMenu(uiButton1, uiButton2, uiButton3, uiButton4, uiButton12);
-        selector.SelectedIndexChanged += (_, _) => Display();
-        FreezeCardBtn.Click += (_, _) =>
-        {
-            if (Selected is Card card)
-                Change(card with { Status = card.Status == "active" ? "frozen" : "active" });
-        };
-        Showdetail_btn.Click += (_, _) =>
-        {
-            if (Selected is Card c)
-                MessageBox.Show(this, $"{c.Label} · {c.Type} •{c.Digits}\n{Linked(c)?.Caption}\nExpires {c.Expiry:MM/yy}\nDemo card · No CVV or full card number.");
-        };
-        save.Click += (_, _) =>
-        {
-            if (Selected is not Card c) return;
-            if (!decimal.TryParse(DailySpendtxt.Text,System.Globalization.NumberStyles.AllowDecimalPoint,
-                System.Globalization.CultureInfo.CurrentCulture,out var limit))
-            {
-                MessageBox.Show(this,"Enter a valid daily limit.");
-                return;
-            }
-            Change(c with { Limit = limit, Online = OnlinePayment_ToggleBtn.Toggled,
-                International = International_PaymentToggle.Toggled });
-        };
-        WalletUI.Watch(this, () => Reload());
-    }
-
-    private Wallet? Linked(Card c) => wallets.Find(w => w.Id == c.WalletId);
-
-    private void Change(Card updated)
-    {
-        if (WalletUI.Try(this, () => store.UpdateCard(updated)))
-            WalletUI.Try(this, () => Reload(updated.Id));
+        settings = new CardSettings(roundedPanel1, CardPanel, FreezeCardBtn, DailySpendtxt,
+            Dailyspend_trackbar, OnlinePayment_ToggleBtn, International_PaymentToggle, Change);
+        WalletUI.Watch(this, Reload);
     }
 
     private void NewCardFrm_Load(object sender, EventArgs e)
     {
-        uiAvatar1.Visible = roundedPanel1.Visible = false;
-        label2.Text = "Demo cards · Select a card or create one.";
-        CreateCardBtn.Left = 890;
-        selector.SetBounds(640,132,350,32);
-        save.SetBounds(640,186,150,38);
-        save.Enabled = false;
-        pnlMain.Controls.Add(selector);
-        pnlMain.Controls.Add(save);
-        Dailyspend_trackbar.Visible = false;
-        DailySpendtxt.SetBounds(315,374,160,30);
-        uiTextBox1.ReadOnly = uiTextBox2.ReadOnly = true;
-        uiTextBox2.Text = "—";
+        txtExpiry.Visible = uiTextBox2.Visible = roundedPanel1.Visible = false;
+        label2.Text = "Manage your demo cards or create a new one.";
+        flowCards.AutoScroll = true;
+        flowCards.WrapContents = false;
+        flowCards.FlowDirection = FlowDirection.TopDown;
     }
 
-    private void Reload(int? select = null)
+    private void Reload()
     {
         var latest = store.Cards();
-        wallets = store.Wallets();
-        if (select == null && latest.SequenceEqual(cards)) return;
-        select ??= Selected?.Id;
-        selector.Items.Clear();
+        var linked = store.Wallets();
+        if (latest.SequenceEqual(cards) && linked.SequenceEqual(wallets)) return;
         cards = latest;
-        foreach (var card in cards) selector.Items.Add($"{card.Label} · {card.Type} •{card.Digits}");
-        if (cards.Count > 0) selector.SelectedIndex = Math.Max(0,cards.FindIndex(c => c.Id == select));
-        Display();
+        wallets = linked;
+        while (flowCards.Controls.Count > 0) flowCards.Controls[0].Dispose();
+        roundedPanel1.Visible = cards.Count > 0;
+        if (cards.Count == 0) return;
+
+        var card = cards[0];
+        var wallet = wallets.Find(w => w.Id == card.WalletId);
+        lblHolder.Text = card.Label;
+        lblWallet.Text = wallet == null ? "Wallet unavailable" : $"{wallet.Name} ({wallet.Currency})";
+        lblType.Text = card.Type.ToUpperInvariant() + " CARD";
+        lblnum.Text = "•••• •••• •••• " + card.Digits;
+        labelexpire.Text = card.Expiry.ToString("MM/yy");
+        lblcvv.Text = "—";
+        settings!.Bind(card, wallet);
+
+        foreach (var extra in cards.Skip(1))
+        {
+            var tile = new CardControl { Margin = Padding.Empty };
+            tile.Bind(extra, wallets.Find(w => w.Id == extra.WalletId), Change);
+            flowCards.Controls.Add(tile);
+        }
     }
 
-    private void Display()
+    private void Change(Card updated)
     {
-        roundedPanel1.Visible = save.Enabled = Selected != null;
-        if (Selected is not Card c) return;
-        label17.Text = c.Label;
-        label18.Text = c.Type.ToUpperInvariant() + " CARD";
-        label16.Text = "•••• •••• •••• " + c.Digits;
-        uiTextBox1.Text = c.Expiry.ToString("MM / yy");
-        linkLabelEdit2.Text = Linked(c)?.Caption ?? "Wallet unavailable";
-        uiLabel1.Text = c.Status;
-        FreezeCardBtn.Text = c.Status == "active" ? "Freeze card" : "Unfreeze card";
-        label13.Text = $"Daily limit ({Linked(c)?.Currency})";
-        DailySpendtxt.Text = c.Limit.ToString("F2");
-        OnlinePayment_ToggleBtn.Toggled = c.Online;
-        International_PaymentToggle.Toggled = c.International;
+        if (WalletUI.Try(this, () => store.UpdateCard(updated)))
+            WalletUI.Try(this, Reload);
     }
 
-        private void btnCreateCard_Click(object sender, EventArgs e)
+    private void FreezeCardBtn_Click(object sender, EventArgs e) => settings?.Freeze();
+    private void Showdetail_btn_Click(object sender, EventArgs e) => settings?.Details();
+    private void Dailyspend_trackbar_ValueChanged() => settings?.Slide();
+
+    private void CreateCard_BTN_Click(object sender, EventArgs e)
+    {
+        WalletUI.Try(this, () =>
         {
-            using var card = new CreateCardFrm();
-            DialogHelper.ShowWithDim(this, card);
-
-public partial class CreateCardFrm
-{
-    private List<Wallet> choices = new();
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            using var card = new CreateCardFrm();
-            DialogHelper.ShowWithDim(this, card);
-        }
-
-        private void uiPanel1_Click(object sender, EventArgs e)
-        {
-
-        }
+            using var dialog = new Createcard();
+            dialog.Configure(store.Wallets());
+            if (DialogHelper.ShowWithDim(this, dialog) != DialogResult.OK) return;
+            dialog.Issue(store);
+            Reload();
+        });
     }
-
 }
