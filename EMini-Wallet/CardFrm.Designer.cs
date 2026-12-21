@@ -65,7 +65,6 @@
             label18 = new Label();
             CreateCardBtn = new Sunny.UI.UIButton();
             uiContextMenuStrip1 = new Sunny.UI.UIContextMenuStrip(components);
-            uiPanel1 = new Sunny.UI.UIPanel();
             SidePanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             pnlMain.SuspendLayout();
@@ -291,7 +290,6 @@
             // 
             pnlMain.BackColor = Color.FromArgb(247, 249, 252);
             pnlMain.BorderStyle = BorderStyle.Fixed3D;
-            pnlMain.Controls.Add(uiPanel1);
             pnlMain.Controls.Add(roundedPanel1);
             pnlMain.Controls.Add(CreateCardBtn);
             pnlMain.Controls.Add(label2);
@@ -696,18 +694,6 @@
             uiContextMenuStrip1.Name = "uiContextMenuStrip1";
             uiContextMenuStrip1.Size = new Size(61, 4);
             // 
-            // uiPanel1
-            // 
-            uiPanel1.Font = new Font("Microsoft Sans Serif", 12F);
-            uiPanel1.Location = new Point(605, 34);
-            uiPanel1.Margin = new Padding(4, 5, 4, 5);
-            uiPanel1.MinimumSize = new Size(1, 1);
-            uiPanel1.Name = "uiPanel1";
-            uiPanel1.Size = new Size(270, 180);
-            uiPanel1.TabIndex = 24;
-            uiPanel1.Text = "uiPanel1";
-            uiPanel1.TextAlignment = ContentAlignment.MiddleCenter;
-            // 
             // CardFrm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -770,6 +756,5 @@
         private Label label4;
         private Sunny.UI.UITextBox uiTextBox2;
         private Sunny.UI.UIContextMenuStrip uiContextMenuStrip1;
-        private Sunny.UI.UIPanel uiPanel1;
     }
 }

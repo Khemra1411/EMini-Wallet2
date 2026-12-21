@@ -38,6 +38,7 @@
             uiImageButton1 = new Sunny.UI.UIImageButton();
             lostBorderPanel1 = new ReaLTaiizor.Controls.LostBorderPanel();
             panel1 = new ReaLTaiizor.Controls.Panel();
+            uiButton2 = new Sunny.UI.UIButton();
             roundedPanel1.SuspendLayout();
             uiPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)uiImageButton1).BeginInit();
@@ -57,7 +58,7 @@
             roundedPanel1.BackgroundImage = (Image)resources.GetObject("roundedPanel1.BackgroundImage");
             roundedPanel1.Controls.Add(uiHeaderButton1);
             roundedPanel1.Location = new Point(256, 32);
-            roundedPanel1.Margin = new Padding(2, 2, 2, 2);
+            roundedPanel1.Margin = new Padding(2);
             roundedPanel1.Name = "roundedPanel1";
             roundedPanel1.Size = new Size(181, 77);
             roundedPanel1.TabIndex = 1;
@@ -68,7 +69,7 @@
             uiHeaderButton1.Font = new Font("Microsoft Sans Serif", 12F);
             uiHeaderButton1.GroupIndex = 1;
             uiHeaderButton1.Location = new Point(34, 2);
-            uiHeaderButton1.Margin = new Padding(2, 2, 2, 2);
+            uiHeaderButton1.Margin = new Padding(2);
             uiHeaderButton1.MinimumSize = new Size(1, 1);
             uiHeaderButton1.Name = "uiHeaderButton1";
             uiHeaderButton1.Padding = new Padding(0, 5, 0, 2);
@@ -90,6 +91,7 @@
             uiPanel1.Font = new Font("Microsoft Sans Serif", 12F);
             uiPanel1.ForeDisableColor = Color.Teal;
             uiPanel1.Location = new Point(216, 102);
+            uiPanel1.Margin = new Padding(4, 5, 4, 5);
             uiPanel1.MinimumSize = new Size(1, 1);
             uiPanel1.Name = "uiPanel1";
             uiPanel1.Radius = 20;
@@ -117,7 +119,7 @@
             // 
             uiButton1.Font = new Font("Microsoft Sans Serif", 12F);
             uiButton1.Location = new Point(310, 166);
-            uiButton1.Margin = new Padding(2, 2, 2, 2);
+            uiButton1.Margin = new Padding(2);
             uiButton1.MinimumSize = new Size(1, 1);
             uiButton1.Name = "uiButton1";
             uiButton1.Size = new Size(171, 37);
@@ -129,7 +131,7 @@
             // 
             uiImageButton1.Font = new Font("Microsoft Sans Serif", 12F);
             uiImageButton1.Location = new Point(335, 122);
-            uiImageButton1.Margin = new Padding(2, 2, 2, 2);
+            uiImageButton1.Margin = new Padding(2);
             uiImageButton1.Name = "uiImageButton1";
             uiImageButton1.Size = new Size(138, 22);
             uiImageButton1.TabIndex = 5;
@@ -162,11 +164,23 @@
             panel1.TabIndex = 8;
             panel1.Text = "panel1";
             // 
+            // uiButton2
+            // 
+            uiButton2.Font = new Font("Microsoft Sans Serif", 12F);
+            uiButton2.Location = new Point(561, 351);
+            uiButton2.MinimumSize = new Size(1, 1);
+            uiButton2.Name = "uiButton2";
+            uiButton2.Size = new Size(100, 35);
+            uiButton2.TabIndex = 9;
+            uiButton2.Text = "uiButton2";
+            uiButton2.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(931, 594);
+            Controls.Add(uiButton2);
             Controls.Add(panel1);
             Controls.Add(lostBorderPanel1);
             Controls.Add(uiImageButton1);
@@ -174,7 +188,7 @@
             Controls.Add(uiPanel1);
             Controls.Add(roundedPanel1);
             Controls.Add(label1);
-            Margin = new Padding(1, 1, 1, 1);
+            Margin = new Padding(1);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "Form1";
@@ -198,5 +212,6 @@
         private Sunny.UI.UIHeaderButton uiHeaderButton1;
         private ReaLTaiizor.Controls.LostBorderPanel lostBorderPanel1;
         private ReaLTaiizor.Controls.Panel panel1;
+        private Sunny.UI.UIButton uiButton2;
     }
 }
