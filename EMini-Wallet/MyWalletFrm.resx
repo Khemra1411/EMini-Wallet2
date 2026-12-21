@@ -9378,7 +9378,7 @@
   <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vgAADr4B6kKxwAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAABXeSURBVHhe7d1Z
+        vQAADr0BR/uQrQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAABXeSURBVHhe7d1Z
         rK1nWcDxp4CllRYFAVG8kKFAMJKAIpgwxTDLEC4UTAwmDlwRC0SExAsoBIFaiRUoBaoBbhhuGGJqRYki
         pUgLCUi4UBmMhKFt4Ea055RB8x5Xk9PnfYvntGc/3/D+fsn/5tnn7P19q8n3nO611rciAAAAAAAAAAAA
         AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
@@ -9475,4 +9475,7 @@
         AAAAAADA8v4XaZqNs6ouGQ8AAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>60</value>
+  </metadata>
 </root>

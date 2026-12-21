@@ -6,11 +6,9 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-using System.Windows.Forms;
-
 namespace EMini_Wallet
 {
-    public partial class History : Form
+    public partial class History : Form, IPage
     {
         public History()
         {
@@ -25,7 +23,12 @@ namespace EMini_Wallet
         private void History_Load(object sender, EventArgs e)
         {
             SetupGrid();
-            LoadTransactions();
+            dgvTransactions.Columns.Add("colNote","Note");
+            dgvTransactions.DefaultCellStyle.Padding = new Padding(3);
+            dgvTransactions.ColumnHeadersDefaultCellStyle.Padding = new Padding(3);
+            foreach (DataGridViewColumn column in dgvTransactions.Columns) column.MinimumWidth = 110;
+            dgvTransactions.Columns["colDate"]!.MinimumWidth = 145;
+            dgvTransactions.Columns["colAmount"]!.MinimumWidth = 145;
         }
         private void SetupGrid()
         {
@@ -78,47 +81,89 @@ namespace EMini_Wallet
             g.Columns.Add("colAmount", "Amount");
             g.Columns.Add("colStatus", "Status");
 
-            g.Columns["colRef"].DefaultCellStyle.Font = new Font("Consolas", 8.5F);
-            g.Columns["colRef"].DefaultCellStyle.ForeColor = Color.FromArgb(100, 116, 139);
+            g.Columns["colRef"]!.DefaultCellStyle.Font = new Font("Consolas", 8.5F);
+            g.Columns["colRef"]!.DefaultCellStyle.ForeColor = Color.FromArgb(100, 116, 139);
 
-            g.Columns["colType"].DefaultCellStyle.Font = new Font("Segoe UI Semibold", 10F);
+            g.Columns["colType"]!.DefaultCellStyle.Font = new Font("Segoe UI Semibold", 10F);
 
-            g.Columns["colAmount"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-            g.Columns["colAmount"].HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
-            g.Columns["colAmount"].DefaultCellStyle.Font = new Font("Segoe UI Semibold", 10F);
+            g.Columns["colAmount"]!.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            g.Columns["colAmount"]!.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+            g.Columns["colAmount"]!.DefaultCellStyle.Font = new Font("Segoe UI Semibold", 10F);
 
-            g.Columns["colStatus"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-            g.Columns["colStatus"].HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+            g.Columns["colStatus"]!.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            g.Columns["colStatus"]!.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
 
             foreach (DataGridViewColumn c in g.Columns)
                 c.SortMode = DataGridViewColumnSortMode.NotSortable;
         }
 
-        private void LoadTransactions()
+        private List<ActivityRow> rows = new();
+        private List<Wallet> wallets = new();
+        private bool loading;
+
+        void IPage.Connect(Navigation navigation)
         {
-            var g = dgvTransactions;
-            g.Rows.Clear();
-
-            g.Rows.Add("2026-12-12 16:30", "TXN-20261212-1630", "Main Wallet", "Deposit", "+200.00", "Success");
-            g.Rows.Add("2026-12-12 15:20", "TXN-20261212-1520", "Main Wallet", "Transfer", "-50.00", "Completed");
-            g.Rows.Add("2026-12-11 14:10", "TXN-20261211-1410", "Main Wallet", "Withdraw", "-100.00", "Completed");
-            g.Rows.Add("2026-12-10 18:45", "TXN-20261210-1845", "Main Wallet", "Deposit", "+500.00", "Success");
-
-            // color the amount and status
-            foreach (DataGridViewRow row in g.Rows)
+            navigation.ConnectMenu(uiButton1, uiButton2, uiButton3, uiButton4, uiButton12);
+            WalletUI.Fill(uiComboBox2, new[] { "All Types", "Deposit", "Transfer", "Withdraw" });
+            WalletUI.Fill(uiComboBox3, new[] { "All Statuses", "Completed", "Pending", "Success", "Failed" });
+            uiTextBox1.TextChanged += (_, _) => Filter();
+            uiComboBox1.SelectedIndexChanged += (_, _) => Filter();
+            uiComboBox2.SelectedIndexChanged += (_, _) => Filter();
+            uiComboBox3.SelectedIndexChanged += (_, _) => Filter();
+            uiButton5.Click += (_, _) => Export();
+            WalletUI.Watch(this, () =>
             {
-                string amount = row.Cells["colAmount"].Value.ToString();
-                row.Cells["colAmount"].Style.ForeColor = amount.StartsWith("+")
-                    ? Color.FromArgb(4, 120, 87)      // green for money in
-                    : Color.FromArgb(15, 23, 42);     // dark for money out
+                var latest = navigation.Store.Wallets();
+                var history = navigation.Store.History();
+                if (latest.SequenceEqual(wallets) && history.SequenceEqual(rows) && uiComboBox1.Items.Count == wallets.Count+1) return;
+                loading = true;
+                int index = uiComboBox1.SelectedIndex;
+                wallets = latest;
+                rows = history;
+                WalletUI.Fill(uiComboBox1, wallets.Select(w => w.Caption).Prepend("All Wallets"), index);
+                loading = false;
+                Filter();
+            });
+        }
 
-                string status = row.Cells["colStatus"].Value.ToString();
-                row.Cells["colStatus"].Style.ForeColor = status == "Success"
-                    ? Color.FromArgb(4, 120, 87)
-                    : Color.FromArgb(71, 85, 105);
+        private void Filter()
+        {
+            if (loading || dgvTransactions.Columns.Count == 0) return;
+            dgvTransactions.Rows.Clear();
+            var search = uiTextBox1.Text.Trim();
+            foreach (var row in rows)
+            {
+                if (uiComboBox1.SelectedIndex > 0 && wallets[uiComboBox1.SelectedIndex-1].Id != row.WalletId) continue;
+                if (uiComboBox2.SelectedIndex > 0 && !row.Type.Equals(uiComboBox2.Text,StringComparison.OrdinalIgnoreCase)) continue;
+                if (uiComboBox3.SelectedIndex > 0 && !row.Status.Equals(uiComboBox3.Text,StringComparison.OrdinalIgnoreCase)) continue;
+                if (!$"{row.Note} {row.Reference} {row.Type} {row.Wallet}".Contains(search,StringComparison.OrdinalIgnoreCase)) continue;
+                var i = dgvTransactions.Rows.Add(row.Date.ToString("yyyy-MM-dd HH:mm"),row.Reference,
+                    row.Wallet,row.Type,row.Amount,row.Status,row.Note);
+                if (row.Delta > 0) dgvTransactions.Rows[i].Cells["colAmount"].Style.ForeColor = Color.SeaGreen;
             }
+            dgvTransactions.ClearSelection();
+        }
 
-            g.ClearSelection();
+        private void Export()
+        {
+            using var dialog = new SaveFileDialog { Filter = "CSV (*.csv)|*.csv", FileName = "Transactions.csv" };
+            if (dialog.ShowDialog(this) != DialogResult.OK) return;
+            static string Escape(string value)
+            {
+                if (value.TrimStart().FirstOrDefault() is '=' or '+' or '-' or '@') value = "'" + value;
+                return '"' + value.Replace("\"", "\"\"") + '"';
+            }
+            try
+            {
+                using var file = new StreamWriter(dialog.FileName,false,Encoding.UTF8);
+                file.WriteLine("Date,Reference,Wallet,Type,Amount,Status,Note");
+                foreach (DataGridViewRow row in dgvTransactions.Rows)
+                    file.WriteLine(string.Join(",",row.Cells.Cast<DataGridViewCell>().Select(c => Escape(c.Value?.ToString() ?? ""))));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show(this,ex.Message);
+            }
         }
 
         private void uiPanel2_Click(object sender, EventArgs e)
@@ -133,9 +178,7 @@ namespace EMini_Wallet
 
         private void uiButton1_Click(object sender, EventArgs e)
         {
-            Dashboard dashboard = new Dashboard();
-            dashboard.Show();
-            this.Hide();
+            // Handled by Navigation.
         }
     }
 }

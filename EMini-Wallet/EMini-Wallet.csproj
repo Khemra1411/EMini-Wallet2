@@ -7,13 +7,13 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
-	  <TargetFramework>net8.0-windows</TargetFramework>
-	  <UseWindowsForms>true</UseWindowsForms>
-	  <SupportedOSPlatformVersion>7.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion>7.0</SupportedOSPlatformVersion>
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Checks" />
     <PackageReference Include="Bootstrap.Switch" Version="3.3.4" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
     <PackageReference Include="ReaLTaiizor" Version="3.8.2.1" />
     <PackageReference Include="SunnyUI" Version="3.9.9" />
     <PackageReference Include="WinForms.DataVisualization" Version="1.10.2" />

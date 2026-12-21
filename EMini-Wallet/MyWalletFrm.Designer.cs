@@ -357,7 +357,7 @@
             depositbtn.TabIndex = 6;
             depositbtn.Text = "Deposit";
             depositbtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            depositbtn.Click += depositbtn_Click;
+            depositbtn.Click += this.depositbtn_Click;
             // 
             // uiTextBox1
             // 
@@ -440,11 +440,11 @@
             Controls.Add(label2);
             Controls.Add(SidePanel);
             ForeColor = Color.Blue;
-    
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "MyWalletFrm";
             Text = "MyWalletForm";
+            Load += MyWalletFrm_Load;
             SidePanel.ResumeLayout(false);
             SidePanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();

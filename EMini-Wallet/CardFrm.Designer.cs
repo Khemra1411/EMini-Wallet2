@@ -113,7 +113,6 @@
             pnlMain.Name = "pnlMain";
             pnlMain.Size = new Size(1242, 1060);
             pnlMain.TabIndex = 2;
-            pnlMain.Paint += pnlMain_Paint;
             // 
             // roundedPanel1
             // 

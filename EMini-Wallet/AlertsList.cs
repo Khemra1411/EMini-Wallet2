@@ -9,7 +9,7 @@ namespace EMini_Wallet
 {
     public class AlertsList : Control
     {
-        private class Item { public bool IsIn; public string Title, Date, Amount; }
+        private class Item { public bool IsIn; public required string Title, Date, Amount; }
         private readonly List<Item> items = new List<Item>();
         private const int RowHeight = 56;
 

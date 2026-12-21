@@ -49,7 +49,7 @@ namespace EMini_Wallet
 
         private void btnConfirm_Click_Click(object sender, EventArgs e)
         {
-            if (!decimal.TryParse(txtAmount.Text, out decimal amt) || amt <= 0)
+            if (!decimal.TryParse(txtAmount.Text.Trim(), System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.CurrentCulture, out decimal amt) || amt <= 0)
             {
                 MessageBox.Show("Please enter a valid amount.");
                 return;
