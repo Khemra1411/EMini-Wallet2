@@ -94,10 +94,5 @@ namespace EMini_Wallet
         {
 
         }
-
-        private void MyWalletFrm_Load(object sender, EventArgs e)
-        {
-
-        }
     }
 }

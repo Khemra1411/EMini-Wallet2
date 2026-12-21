@@ -55,8 +55,13 @@ internal static class Program
                 """, b.History().Single().Reference) == 2,"double entry");
             using var deposit = new Deposit();
             deposit.Configure(a,a.Wallets(),0);
-            using var create = new CreateCardFrm();
+            using var create = new Createcard();
             create.Configure(a.Wallets());
+            create.Controls.Find("txtHolderName",true).Single().Text = "Travel";
+            ((Sunny.UI.UIComboBox)create.Controls.Find("Wallet_cbo",true).Single()).SelectedIndex = 1;
+            int secondCard = create.Issue(a);
+            Check(a.Cards().Single(c => c.Id == secondCard).WalletId == a.Wallets().Last().Id,
+                "new card dialog links the selected wallet");
             using var add = new Addwallet();
             add.Configure(a);
             Check(add.Currency == "USD" && deposit.Wallet.Contains(source.Number),"dialog defaults");
@@ -71,9 +76,11 @@ internal static class Program
                 history.Controls.Find("uiTextBox1",true).Single().Text = "Opening";
                 Check(grid.Rows.Count == 1,"history search");
                 using var wallet = LoadPage<MyWalletFrm>(navigation);
-                Check(wallet.Controls.Find("uiTextBox1",true).Single().Text == 90m.ToString("N2"),"wallet balance");
+                Check(wallet.Controls.Find("uiTextBox1",true).Single().Text == "$" + 90m.ToString("N2"),"wallet balance");
+                Check(wallet.Controls.Find("lblWalletName",true).Single().Text == "Holiday","additional wallet tile");
                 using var cards = LoadPage<CardFrm>(navigation);
-                Check(cards.Controls.Find("label17",true).Single().Text == "Test","card display");
+                var labels = cards.Controls.Find("lblHolder",true).Select(c => c.Text).ToHashSet();
+                Check(labels.SetEquals(new[] { "Test", "Travel" }),"primary and additional card displays");
             }
             try { a.Move(source.Id,"Withdraw",1000,"","test"); throw new Exception("Overdraft accepted"); }
             catch (ArgumentException ex) when (ex.Message.StartsWith("Insufficient"))

@@ -95,42 +95,25 @@ public partial class CardFrm : Form, IPage
         International_PaymentToggle.Toggled = c.International;
     }
 
-    private void btnCreateCard_Click(object sender, EventArgs e)
-    {
-        WalletUI.Try(this, () =>
+        private void btnCreateCard_Click(object sender, EventArgs e)
         {
-            using var dialog = new CreateCardFrm();
-            dialog.Configure(store.Wallets());
-            if (DialogHelper.ShowWithDim(this,dialog) == DialogResult.OK)
-                Reload(dialog.Issue(store));
-        });
-    }
-}
+            using var card = new CreateCardFrm();
+            DialogHelper.ShowWithDim(this, card);
 
 public partial class CreateCardFrm
 {
     private List<Wallet> choices = new();
 
-    internal void Configure(List<Wallet> wallets)
-    {
-        if (wallets.Count == 0) throw new ArgumentException("Create a wallet first.");
-        choices = wallets;
-        label2.Text = "Create a simulated card for this wallet.";
-        label4.Text = "Daily limit";
-        CardLabel_txt.Text = "";
-        CardLabel_txt.Watermark = "Card label";
-        WalletUI.Fill(LinkedWallet_cbo,wallets.Select(w => w.Caption));
-        WalletUI.Fill(uiComboBox1,new[] { "Virtual", "Physical" });
-        uiTextBox1.Text = "100";
-        CancelBtn.Click += (_, _) => DialogResult = DialogResult.Cancel;
-        IssueCardBtn.Click += (_, _) => DialogResult = DialogResult.OK;
+        private void button1_Click(object sender, EventArgs e)
+        {
+            using var card = new CreateCardFrm();
+            DialogHelper.ShowWithDim(this, card);
+        }
+
+        private void uiPanel1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 
-    internal int Issue(WalletStore store)
-    {
-        if (!decimal.TryParse(uiTextBox1.Text,System.Globalization.NumberStyles.AllowDecimalPoint,
-            System.Globalization.CultureInfo.CurrentCulture,out var limit))
-            throw new ArgumentException("Enter a valid limit.");
-        return store.Issue(WalletUI.Pick(LinkedWallet_cbo, choices),CardLabel_txt.Text,uiComboBox1.Text,limit);
-    }
 }

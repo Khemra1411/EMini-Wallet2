@@ -13,7 +13,18 @@ namespace EMini_Wallet
     public partial class Addwallet : Form
     {
         public string WalletName => txtName.Text.Trim();
-        public string Currency => cboCurrency.Text.Substring(0, 3);   // "USD", "KHR", "EUR"
+
+        public string Currency
+        {
+            get
+            {
+                string raw = (cboCurrency.SelectedItem?.ToString() ?? cboCurrency.Text ?? "").Trim();
+                if (raw.Length >= 3)
+                    return raw.Substring(0, 3).ToUpperInvariant();
+
+                return "USD";
+            }
+        }
         public decimal InitialDeposit { get; private set; }
         public Addwallet()
         {
@@ -38,22 +49,23 @@ namespace EMini_Wallet
         private void btnConfirm_Click_Click(object sender, EventArgs e)
         {
 
-            if (WalletName == "")
+            if (string.IsNullOrWhiteSpace(WalletName))
             {
-                MessageBox.Show("Please enter a wallet name.");
+                MessageBox.Show(this, "Please enter a wallet name.", "Missing info",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtName.Focus();
                 return;
             }
 
-            // initial deposit is optional
             string text = txtInitial.Text.Trim();
-            if (text == "")
+            if (string.IsNullOrEmpty(text))
             {
-                InitialDeposit = 0;
+                InitialDeposit = 0m;
             }
             else if (!decimal.TryParse(text.Trim(), System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.CurrentCulture, out decimal amt) || amt < 0)
             {
-                MessageBox.Show("Initial deposit must be a valid amount.");
+                MessageBox.Show(this, "Initial deposit must be a valid amount.", "Invalid amount",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtInitial.Focus();
                 return;
             }
@@ -63,6 +75,7 @@ namespace EMini_Wallet
             }
 
             DialogResult = DialogResult.OK;
+            Close();
         }
 
         private void uiButton1_Click(object sender, EventArgs e)
@@ -75,6 +88,11 @@ namespace EMini_Wallet
 
             this.DialogResult = DialogResult.Cancel;
             this.Close();
+        }
+
+        private void Addwallet_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

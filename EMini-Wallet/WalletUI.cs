@@ -53,7 +53,7 @@ internal static class WalletUI
         if (box.Items.Count > 0) box.SelectedIndex = Math.Clamp(index,0,box.Items.Count-1);
     }
 
-    internal static void ActionDialog(Form page, WalletStore store, Form dialog, Action refresh, int selected = 0, string? currency = null)
+    internal static void ActionDialog(Form page, WalletStore store, Form dialog, Action refresh, int? walletId = null, string? currency = null)
     {
         using (dialog)
         {
@@ -61,6 +61,8 @@ internal static class WalletUI
             Try(page, () =>
             {
                 var wallets = store.Wallets();
+                int selected = walletId.HasValue ? wallets.FindIndex(w => w.Id == walletId) : 0;
+                if (selected < 0) throw new ArgumentException("Wallet unavailable. Refresh and select another wallet.");
                 if (currency != null && dialog is not Addwallet)
                 {
                     selected = wallets.FindIndex(w => w.Currency == currency);
