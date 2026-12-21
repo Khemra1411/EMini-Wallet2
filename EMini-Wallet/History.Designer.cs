@@ -38,6 +38,7 @@
             uiLabel1 = new Sunny.UI.UILabel();
             pictureBox2 = new PictureBox();
             uiPanel2 = new Sunny.UI.UIPanel();
+            uiButton6 = new Sunny.UI.UIButton();
             uiPanel4 = new Sunny.UI.UIPanel();
             dgvTransactions = new DataGridView();
             uiPanel3 = new Sunny.UI.UIPanel();
@@ -83,12 +84,17 @@
             // uiButton12
             // 
             uiButton12.FillColor = Color.FromArgb(28, 53, 94);
+            uiButton12.FillHoverColor = Color.Gold;
+            uiButton12.FillPressColor = Color.Gold;
             uiButton12.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton12.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton12.ForePressColor = Color.FromArgb(28, 53, 94);
             uiButton12.Location = new Point(0, 552);
             uiButton12.MinimumSize = new Size(1, 1);
             uiButton12.Name = "uiButton12";
             uiButton12.Radius = 15;
             uiButton12.RectColor = Color.Transparent;
+            uiButton12.RectHoverColor = Color.Transparent;
             uiButton12.Size = new Size(252, 40);
             uiButton12.TabIndex = 8;
             uiButton12.Text = "Log out";
@@ -98,12 +104,17 @@
             // uiButton4
             // 
             uiButton4.FillColor = Color.FromArgb(28, 53, 94);
+            uiButton4.FillHoverColor = Color.Gold;
+            uiButton4.FillPressColor = Color.Gold;
             uiButton4.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton4.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton4.ForePressColor = Color.FromArgb(28, 53, 94);
             uiButton4.Location = new Point(0, 314);
             uiButton4.MinimumSize = new Size(1, 1);
             uiButton4.Name = "uiButton4";
             uiButton4.Radius = 15;
             uiButton4.RectColor = Color.Transparent;
+            uiButton4.RectHoverColor = Color.Transparent;
             uiButton4.Size = new Size(252, 40);
             uiButton4.TabIndex = 8;
             uiButton4.Text = "Card";
@@ -113,13 +124,18 @@
             // uiButton3
             // 
             uiButton3.FillColor = Color.Gold;
+            uiButton3.FillHoverColor = Color.Gold;
+            uiButton3.FillPressColor = Color.Gold;
             uiButton3.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiButton3.ForeColor = Color.FromArgb(28, 53, 94);
+            uiButton3.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton3.ForePressColor = Color.FromArgb(28, 53, 94);
             uiButton3.Location = new Point(0, 254);
             uiButton3.MinimumSize = new Size(1, 1);
             uiButton3.Name = "uiButton3";
             uiButton3.Radius = 15;
             uiButton3.RectColor = Color.Transparent;
+            uiButton3.RectHoverColor = Color.Transparent;
             uiButton3.Size = new Size(252, 40);
             uiButton3.TabIndex = 8;
             uiButton3.Text = "History";
@@ -129,12 +145,17 @@
             // uiButton2
             // 
             uiButton2.FillColor = Color.FromArgb(28, 53, 94);
+            uiButton2.FillHoverColor = Color.Gold;
+            uiButton2.FillPressColor = Color.Gold;
             uiButton2.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton2.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton2.ForePressColor = Color.FromArgb(28, 53, 94);
             uiButton2.Location = new Point(0, 194);
             uiButton2.MinimumSize = new Size(1, 1);
             uiButton2.Name = "uiButton2";
             uiButton2.Radius = 15;
             uiButton2.RectColor = Color.Transparent;
+            uiButton2.RectHoverColor = Color.Transparent;
             uiButton2.Size = new Size(252, 40);
             uiButton2.TabIndex = 8;
             uiButton2.Text = "My Wallet";
@@ -144,17 +165,23 @@
             // uiButton1
             // 
             uiButton1.FillColor = Color.FromArgb(28, 53, 94);
+            uiButton1.FillHoverColor = Color.Gold;
+            uiButton1.FillPressColor = Color.Gold;
             uiButton1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton1.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton1.ForePressColor = Color.FromArgb(28, 53, 94);
             uiButton1.Location = new Point(0, 134);
             uiButton1.MinimumSize = new Size(1, 1);
             uiButton1.Name = "uiButton1";
             uiButton1.Radius = 15;
             uiButton1.RectColor = Color.Transparent;
+            uiButton1.RectHoverColor = Color.Transparent;
             uiButton1.Size = new Size(252, 40);
             uiButton1.TabIndex = 8;
             uiButton1.Text = "Dashboard";
             uiButton1.TipsFont = new Font("Microsoft Sans Serif", 9F);
             uiButton1.TipsForeColor = Color.Transparent;
+            uiButton1.Click += uiButton1_Click;
             // 
             // uiLabel1
             // 
@@ -180,15 +207,15 @@
             // uiPanel2
             // 
             uiPanel2.BackColor = Color.Transparent;
+            uiPanel2.Controls.Add(uiButton6);
             uiPanel2.Controls.Add(uiPanel4);
             uiPanel2.Controls.Add(uiPanel3);
             uiPanel2.Controls.Add(uiButton5);
             uiPanel2.Controls.Add(uiLabel3);
             uiPanel2.Controls.Add(uiLabel2);
-            uiPanel2.Dock = DockStyle.Fill;
             uiPanel2.FillColor = Color.WhiteSmoke;
             uiPanel2.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            uiPanel2.Location = new Point(252, 0);
+            uiPanel2.Location = new Point(253, 0);
             uiPanel2.Margin = new Padding(4, 5, 4, 5);
             uiPanel2.MinimumSize = new Size(1, 1);
             uiPanel2.Name = "uiPanel2";
@@ -197,6 +224,24 @@
             uiPanel2.TabIndex = 4;
             uiPanel2.Text = null;
             uiPanel2.TextAlignment = ContentAlignment.MiddleCenter;
+            uiPanel2.Click += uiPanel2_Click;
+            // 
+            // uiButton6
+            // 
+            uiButton6.BackColor = Color.Transparent;
+            uiButton6.BackgroundImage = (Image)resources.GetObject("uiButton6.BackgroundImage");
+            uiButton6.BackgroundImageLayout = ImageLayout.Stretch;
+            uiButton6.FillColor = Color.Transparent;
+            uiButton6.Font = new Font("Microsoft Sans Serif", 12F);
+            uiButton6.Location = new Point(1042, 12);
+            uiButton6.MinimumSize = new Size(1, 1);
+            uiButton6.Name = "uiButton6";
+            uiButton6.RectColor = Color.Transparent;
+            uiButton6.RectHoverColor = Color.WhiteSmoke;
+            uiButton6.Size = new Size(25, 25);
+            uiButton6.TabIndex = 24;
+            uiButton6.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            uiButton6.Click += uiButton6_Click;
             // 
             // uiPanel4
             // 
@@ -337,12 +382,15 @@
             // 
             uiButton5.Anchor = AnchorStyles.None;
             uiButton5.FillColor = Color.FromArgb(28, 53, 94);
+            uiButton5.FillHoverColor = Color.LightSlateGray;
+            uiButton5.FillPressColor = Color.FromArgb(28, 53, 94);
             uiButton5.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiButton5.Location = new Point(927, 74);
             uiButton5.MinimumSize = new Size(1, 1);
             uiButton5.Name = "uiButton5";
             uiButton5.Radius = 16;
             uiButton5.RectColor = Color.WhiteSmoke;
+            uiButton5.RectHoverColor = Color.WhiteSmoke;
             uiButton5.Size = new Size(113, 35);
             uiButton5.TabIndex = 5;
             uiButton5.Text = "Export CSV";
@@ -379,7 +427,9 @@
             ClientSize = new Size(1347, 637);
             Controls.Add(uiPanel2);
             Controls.Add(uiPanel1);
+            FormBorderStyle = FormBorderStyle.None;
             Name = "History";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "History";
             Load += History_Load;
             uiPanel1.ResumeLayout(false);
@@ -412,5 +462,6 @@
         private Sunny.UI.UIComboBox uiComboBox2;
         private Sunny.UI.UIPanel uiPanel4;
         private DataGridView dgvTransactions;
+        private Sunny.UI.UIButton uiButton6;
     }
 }

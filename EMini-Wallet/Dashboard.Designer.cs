@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Dashboard));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             uiPanel1 = new Sunny.UI.UIPanel();
             uiButton12 = new Sunny.UI.UIButton();
             uiButton4 = new Sunny.UI.UIButton();
@@ -41,6 +41,7 @@
             uiLabel1 = new Sunny.UI.UILabel();
             pictureBox2 = new PictureBox();
             uiPanel2 = new Sunny.UI.UIPanel();
+            uiButton5 = new Sunny.UI.UIButton();
             uiPanel9 = new Sunny.UI.UIPanel();
             dataGridView1 = new DataGridView();
             uiButton11 = new Sunny.UI.UIButton();
@@ -79,6 +80,8 @@
             btnDeposit_Click2 = new Sunny.UI.UIButton();
             uiLabel3 = new Sunny.UI.UILabel();
             uiLabel2 = new Sunny.UI.UILabel();
+            uiPanel10 = new Sunny.UI.UIPanel();
+            uiLabel22 = new Sunny.UI.UILabel();
             uiPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             uiPanel2.SuspendLayout();
@@ -122,12 +125,17 @@
             // uiButton12
             // 
             uiButton12.FillColor = Color.FromArgb(28, 53, 94);
+            uiButton12.FillHoverColor = Color.Gold;
+            uiButton12.FillPressColor = Color.Gold;
             uiButton12.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton12.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton12.ForePressColor = Color.FromArgb(28, 53, 94);
             uiButton12.Location = new Point(0, 552);
             uiButton12.MinimumSize = new Size(1, 1);
             uiButton12.Name = "uiButton12";
             uiButton12.Radius = 15;
             uiButton12.RectColor = Color.Transparent;
+            uiButton12.RectHoverColor = Color.Transparent;
             uiButton12.Size = new Size(252, 40);
             uiButton12.TabIndex = 8;
             uiButton12.Text = "Log out";
@@ -137,12 +145,17 @@
             // uiButton4
             // 
             uiButton4.FillColor = Color.FromArgb(28, 53, 94);
+            uiButton4.FillHoverColor = Color.Gold;
+            uiButton4.FillPressColor = Color.Gold;
             uiButton4.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton4.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton4.ForePressColor = Color.FromArgb(28, 53, 94);
             uiButton4.Location = new Point(0, 314);
             uiButton4.MinimumSize = new Size(1, 1);
             uiButton4.Name = "uiButton4";
             uiButton4.Radius = 15;
             uiButton4.RectColor = Color.Transparent;
+            uiButton4.RectHoverColor = Color.Transparent;
             uiButton4.Size = new Size(252, 40);
             uiButton4.TabIndex = 8;
             uiButton4.Text = "Card";
@@ -152,27 +165,38 @@
             // uiButton3
             // 
             uiButton3.FillColor = Color.FromArgb(28, 53, 94);
+            uiButton3.FillHoverColor = Color.Gold;
+            uiButton3.FillPressColor = Color.Gold;
             uiButton3.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton3.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton3.ForePressColor = Color.FromArgb(28, 53, 94);
             uiButton3.Location = new Point(0, 254);
             uiButton3.MinimumSize = new Size(1, 1);
             uiButton3.Name = "uiButton3";
             uiButton3.Radius = 15;
             uiButton3.RectColor = Color.Transparent;
+            uiButton3.RectHoverColor = Color.Transparent;
             uiButton3.Size = new Size(252, 40);
             uiButton3.TabIndex = 8;
             uiButton3.Text = "History";
             uiButton3.TipsFont = new Font("Microsoft Sans Serif", 9F);
             uiButton3.TipsForeColor = Color.Transparent;
+            uiButton3.Click += uiButton3_Click;
             // 
             // uiButton2
             // 
             uiButton2.FillColor = Color.FromArgb(28, 53, 94);
+            uiButton2.FillHoverColor = Color.Gold;
+            uiButton2.FillPressColor = Color.Gold;
             uiButton2.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton2.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton2.ForePressColor = Color.FromArgb(28, 53, 94);
             uiButton2.Location = new Point(0, 194);
             uiButton2.MinimumSize = new Size(1, 1);
             uiButton2.Name = "uiButton2";
             uiButton2.Radius = 15;
             uiButton2.RectColor = Color.Transparent;
+            uiButton2.RectHoverColor = Color.Transparent;
             uiButton2.Size = new Size(252, 40);
             uiButton2.TabIndex = 8;
             uiButton2.Text = "My Wallet";
@@ -182,13 +206,18 @@
             // uiButton1
             // 
             uiButton1.FillColor = Color.Gold;
+            uiButton1.FillHoverColor = Color.Gold;
+            uiButton1.FillPressColor = Color.Gold;
             uiButton1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiButton1.ForeColor = Color.FromArgb(28, 53, 94);
+            uiButton1.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton1.ForePressColor = Color.FromArgb(28, 53, 94);
             uiButton1.Location = new Point(0, 134);
             uiButton1.MinimumSize = new Size(1, 1);
             uiButton1.Name = "uiButton1";
             uiButton1.Radius = 15;
             uiButton1.RectColor = Color.Transparent;
+            uiButton1.RectHoverColor = Color.Transparent;
             uiButton1.Size = new Size(252, 40);
             uiButton1.TabIndex = 8;
             uiButton1.Text = "Dashboard";
@@ -221,6 +250,9 @@
             // uiPanel2
             // 
             uiPanel2.BackColor = Color.Transparent;
+            uiPanel2.Controls.Add(uiLabel22);
+            uiPanel2.Controls.Add(uiPanel10);
+            uiPanel2.Controls.Add(uiButton5);
             uiPanel2.Controls.Add(uiPanel9);
             uiPanel2.Controls.Add(uiPanel8);
             uiPanel2.Controls.Add(uiPanel7);
@@ -245,6 +277,24 @@
             uiPanel2.TabIndex = 1;
             uiPanel2.Text = null;
             uiPanel2.TextAlignment = ContentAlignment.MiddleCenter;
+            uiPanel2.Click += uiPanel2_Click;
+            // 
+            // uiButton5
+            // 
+            uiButton5.BackColor = Color.Transparent;
+            uiButton5.BackgroundImage = (Image)resources.GetObject("uiButton5.BackgroundImage");
+            uiButton5.BackgroundImageLayout = ImageLayout.Stretch;
+            uiButton5.FillColor = Color.Transparent;
+            uiButton5.Font = new Font("Microsoft Sans Serif", 12F);
+            uiButton5.Location = new Point(1042, 12);
+            uiButton5.MinimumSize = new Size(1, 1);
+            uiButton5.Name = "uiButton5";
+            uiButton5.RectColor = Color.Transparent;
+            uiButton5.RectHoverColor = Color.WhiteSmoke;
+            uiButton5.Size = new Size(25, 25);
+            uiButton5.TabIndex = 23;
+            uiButton5.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            uiButton5.Click += uiButton5_Click;
             // 
             // uiPanel9
             // 
@@ -272,17 +322,20 @@
             dataGridView1.Name = "dataGridView1";
             dataGridView1.Size = new Size(295, 222);
             dataGridView1.TabIndex = 2;
+            dataGridView1.CellContentClick += dataGridView1_CellContentClick_1;
             // 
             // uiButton11
             // 
             uiButton11.FillColor = Color.Transparent;
             uiButton11.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiButton11.ForeColor = Color.Black;
+            uiButton11.ForeHoverColor = Color.Black;
             uiButton11.Location = new Point(228, 8);
             uiButton11.MinimumSize = new Size(1, 1);
             uiButton11.Name = "uiButton11";
             uiButton11.Radius = 12;
             uiButton11.RectColor = Color.Transparent;
+            uiButton11.RectHoverColor = Color.WhiteSmoke;
             uiButton11.Size = new Size(54, 28);
             uiButton11.TabIndex = 1;
             uiButton11.Text = "View all";
@@ -323,17 +376,17 @@
             // 
             // chart1
             // 
-            chartArea1.Name = "ChartArea1";
-            chart1.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            chart1.Legends.Add(legend1);
-            chart1.Location = new Point(0, 58);
+            chartArea2.Name = "ChartArea1";
+            chart1.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            chart1.Legends.Add(legend2);
+            chart1.Location = new Point(0, 53);
             chart1.Name = "chart1";
-            series1.ChartArea = "ChartArea1";
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            chart1.Series.Add(series1);
-            chart1.Size = new Size(659, 200);
+            series2.ChartArea = "ChartArea1";
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            chart1.Series.Add(series2);
+            chart1.Size = new Size(659, 203);
             chart1.TabIndex = 4;
             chart1.Text = "chart1";
             chart1.Click += chart1_Click;
@@ -771,6 +824,32 @@
             uiLabel2.TabIndex = 0;
             uiLabel2.Text = "Dashboard";
             // 
+            // uiPanel10
+            // 
+            uiPanel10.FillColor = Color.FromArgb(28, 53, 94);
+            uiPanel10.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiPanel10.ForeColor = Color.White;
+            uiPanel10.Location = new Point(855, 12);
+            uiPanel10.Margin = new Padding(4, 5, 4, 5);
+            uiPanel10.MinimumSize = new Size(1, 1);
+            uiPanel10.Name = "uiPanel10";
+            uiPanel10.Radius = 16;
+            uiPanel10.RectColor = Color.WhiteSmoke;
+            uiPanel10.Size = new Size(40, 40);
+            uiPanel10.TabIndex = 24;
+            uiPanel10.Text = "K";
+            uiPanel10.TextAlignment = ContentAlignment.MiddleCenter;
+            // 
+            // uiLabel22
+            // 
+            uiLabel22.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiLabel22.ForeColor = Color.FromArgb(48, 48, 48);
+            uiLabel22.Location = new Point(901, 20);
+            uiLabel22.Name = "uiLabel22";
+            uiLabel22.Size = new Size(142, 23);
+            uiLabel22.TabIndex = 25;
+            uiLabel22.Text = "Khemra";
+            // 
             // Dashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -778,7 +857,7 @@
             ClientSize = new Size(1347, 637);
             Controls.Add(uiPanel2);
             Controls.Add(uiPanel1);
-            FormBorderStyle = FormBorderStyle.Fixed3D;
+            FormBorderStyle = FormBorderStyle.None;
             Name = "Dashboard";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Dashboard";
@@ -849,5 +928,8 @@
         private DataGridView dataGridView1;
         private Sunny.UI.UIButton uiButton11;
         private Sunny.UI.UIButton uiButton12;
+        private Sunny.UI.UIButton uiButton5;
+        private Sunny.UI.UILabel uiLabel22;
+        private Sunny.UI.UIPanel uiPanel10;
     }
 }

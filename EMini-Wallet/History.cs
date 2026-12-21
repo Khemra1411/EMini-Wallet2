@@ -120,5 +120,22 @@ namespace EMini_Wallet
 
             g.ClearSelection();
         }
+
+        private void uiPanel2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void uiButton6_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void uiButton1_Click(object sender, EventArgs e)
+        {
+            Dashboard dashboard = new Dashboard();
+            dashboard.Show();
+            this.Hide();
+        }
     }
 }
