@@ -30,14 +30,6 @@
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CardFrm));
-            SidePanel = new Sunny.UI.UIPanel();
-            pictureBox2 = new PictureBox();
-            logoutbtn = new Sunny.UI.UIButton();
-            Cardbtn = new Sunny.UI.UIButton();
-            Historybtn = new Sunny.UI.UIButton();
-            Mywalletbtn = new Sunny.UI.UIButton();
-            dashboardbtn = new Sunny.UI.UIButton();
-            label1 = new Label();
             bigLabel1 = new ReaLTaiizor.Controls.BigLabel();
             label2 = new Label();
             pnlMain = new Panel();
@@ -65,201 +57,21 @@
             label18 = new Label();
             CreateCardBtn = new Sunny.UI.UIButton();
             uiContextMenuStrip1 = new Sunny.UI.UIContextMenuStrip(components);
-            SidePanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            uiAvatar1 = new Sunny.UI.UIAvatar();
+            uiPanel1 = new Sunny.UI.UIPanel();
+            uiButton12 = new Sunny.UI.UIButton();
+            uiButton4 = new Sunny.UI.UIButton();
+            uiButton3 = new Sunny.UI.UIButton();
+            uiButton2 = new Sunny.UI.UIButton();
+            uiButton1 = new Sunny.UI.UIButton();
+            uiLabel2 = new Sunny.UI.UILabel();
+            pictureBox2 = new PictureBox();
             pnlMain.SuspendLayout();
             roundedPanel1.SuspendLayout();
             CardPanel.SuspendLayout();
+            uiPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
-            // 
-            // SidePanel
-            // 
-            SidePanel.BackColor = SystemColors.ActiveCaption;
-            SidePanel.Controls.Add(pictureBox2);
-            SidePanel.Controls.Add(logoutbtn);
-            SidePanel.Controls.Add(Cardbtn);
-            SidePanel.Controls.Add(Historybtn);
-            SidePanel.Controls.Add(Mywalletbtn);
-            SidePanel.Controls.Add(dashboardbtn);
-            SidePanel.Controls.Add(label1);
-            SidePanel.FillColor = Color.FromArgb(28, 53, 94);
-            SidePanel.Font = new Font("Microsoft Sans Serif", 12F);
-            SidePanel.Location = new Point(0, -1);
-            SidePanel.Margin = new Padding(4, 5, 4, 5);
-            SidePanel.MinimumSize = new Size(1, 1);
-            SidePanel.Name = "SidePanel";
-            SidePanel.RectColor = Color.Transparent;
-            SidePanel.Size = new Size(284, 974);
-            SidePanel.TabIndex = 1;
-            SidePanel.Text = null;
-            SidePanel.TextAlignment = ContentAlignment.MiddleCenter;
-            // 
-            // pictureBox2
-            // 
-            pictureBox2.BackgroundImageLayout = ImageLayout.Stretch;
-            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
-            pictureBox2.Location = new Point(38, 62);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(62, 67);
-            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox2.TabIndex = 4;
-            pictureBox2.TabStop = false;
-            // 
-            // logoutbtn
-            // 
-            logoutbtn.AllowDrop = true;
-            logoutbtn.BackColor = Color.Transparent;
-            logoutbtn.BackgroundImage = (Image)resources.GetObject("logoutbtn.BackgroundImage");
-            logoutbtn.BackgroundImageLayout = ImageLayout.Zoom;
-            logoutbtn.DialogResult = DialogResult.Yes;
-            logoutbtn.FillColor = Color.FromArgb(202, 161, 45);
-            logoutbtn.FillColor2 = Color.FromArgb(202, 161, 45);
-            logoutbtn.FillHoverColor = Color.FromArgb(202, 161, 45);
-            logoutbtn.FillPressColor = Color.FromArgb(202, 161, 45);
-            logoutbtn.FillSelectedColor = Color.FromArgb(202, 161, 45);
-            logoutbtn.Font = new Font("Franklin Gothic Medium", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            logoutbtn.ForeColor = Color.FromArgb(28, 53, 94);
-            logoutbtn.ForeDisableColor = Color.FromArgb(28, 53, 94);
-            logoutbtn.LightColor = Color.FromArgb(28, 53, 94);
-            logoutbtn.Location = new Point(50, 1228);
-            logoutbtn.MinimumSize = new Size(1, 1);
-            logoutbtn.Name = "logoutbtn";
-            logoutbtn.Radius = 30;
-            logoutbtn.RectColor = Color.FromArgb(202, 161, 45);
-            logoutbtn.RectDisableColor = SystemColors.ActiveCaptionText;
-            logoutbtn.RectSides = ToolStripStatusLabelBorderSides.None;
-            logoutbtn.Size = new Size(300, 76);
-            logoutbtn.TabIndex = 2;
-            logoutbtn.Text = "Logout";
-            logoutbtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            logoutbtn.TipsForeColor = Color.FromArgb(28, 53, 94);
-            // 
-            // Cardbtn
-            // 
-            Cardbtn.AllowDrop = true;
-            Cardbtn.BackColor = Color.Transparent;
-            Cardbtn.BackgroundImage = (Image)resources.GetObject("Cardbtn.BackgroundImage");
-            Cardbtn.BackgroundImageLayout = ImageLayout.Zoom;
-            Cardbtn.DialogResult = DialogResult.Yes;
-            Cardbtn.FillColor = Color.FromArgb(202, 161, 45);
-            Cardbtn.FillColor2 = Color.FromArgb(202, 161, 45);
-            Cardbtn.FillHoverColor = Color.FromArgb(202, 161, 45);
-            Cardbtn.FillPressColor = Color.FromArgb(202, 161, 45);
-            Cardbtn.FillSelectedColor = Color.FromArgb(202, 161, 45);
-            Cardbtn.Font = new Font("Franklin Gothic Medium", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            Cardbtn.ForeColor = Color.FromArgb(28, 53, 94);
-            Cardbtn.ForeDisableColor = Color.FromArgb(28, 53, 94);
-            Cardbtn.LightColor = Color.FromArgb(28, 53, 94);
-            Cardbtn.Location = new Point(38, 549);
-            Cardbtn.MinimumSize = new Size(1, 1);
-            Cardbtn.Name = "Cardbtn";
-            Cardbtn.Radius = 30;
-            Cardbtn.RectColor = Color.FromArgb(202, 161, 45);
-            Cardbtn.RectDisableColor = SystemColors.ActiveCaptionText;
-            Cardbtn.RectSides = ToolStripStatusLabelBorderSides.None;
-            Cardbtn.Size = new Size(300, 76);
-            Cardbtn.TabIndex = 2;
-            Cardbtn.Text = "Card";
-            Cardbtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            Cardbtn.TipsForeColor = Color.FromArgb(28, 53, 94);
-            // 
-            // Historybtn
-            // 
-            Historybtn.AllowDrop = true;
-            Historybtn.BackColor = Color.Transparent;
-            Historybtn.BackgroundImage = (Image)resources.GetObject("Historybtn.BackgroundImage");
-            Historybtn.BackgroundImageLayout = ImageLayout.Zoom;
-            Historybtn.DialogResult = DialogResult.Yes;
-            Historybtn.FillColor = Color.FromArgb(202, 161, 45);
-            Historybtn.FillColor2 = Color.FromArgb(202, 161, 45);
-            Historybtn.FillHoverColor = Color.FromArgb(202, 161, 45);
-            Historybtn.FillPressColor = Color.FromArgb(202, 161, 45);
-            Historybtn.FillSelectedColor = Color.FromArgb(202, 161, 45);
-            Historybtn.Font = new Font("Franklin Gothic Medium", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            Historybtn.ForeColor = Color.FromArgb(28, 53, 94);
-            Historybtn.ForeDisableColor = Color.FromArgb(28, 53, 94);
-            Historybtn.LightColor = Color.FromArgb(28, 53, 94);
-            Historybtn.Location = new Point(38, 444);
-            Historybtn.MinimumSize = new Size(1, 1);
-            Historybtn.Name = "Historybtn";
-            Historybtn.Radius = 30;
-            Historybtn.RectColor = Color.FromArgb(202, 161, 45);
-            Historybtn.RectDisableColor = SystemColors.ActiveCaptionText;
-            Historybtn.RectSides = ToolStripStatusLabelBorderSides.None;
-            Historybtn.Size = new Size(300, 76);
-            Historybtn.TabIndex = 2;
-            Historybtn.Text = "History";
-            Historybtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            Historybtn.TipsForeColor = Color.FromArgb(28, 53, 94);
-            // 
-            // Mywalletbtn
-            // 
-            Mywalletbtn.AllowDrop = true;
-            Mywalletbtn.BackColor = Color.Transparent;
-            Mywalletbtn.BackgroundImage = (Image)resources.GetObject("Mywalletbtn.BackgroundImage");
-            Mywalletbtn.BackgroundImageLayout = ImageLayout.Zoom;
-            Mywalletbtn.DialogResult = DialogResult.Yes;
-            Mywalletbtn.FillColor = Color.FromArgb(28, 53, 94);
-            Mywalletbtn.FillColor2 = Color.FromArgb(202, 161, 45);
-            Mywalletbtn.FillHoverColor = Color.FromArgb(202, 161, 45);
-            Mywalletbtn.FillPressColor = Color.FromArgb(202, 161, 45);
-            Mywalletbtn.FillSelectedColor = Color.FromArgb(202, 161, 45);
-            Mywalletbtn.Font = new Font("Franklin Gothic Medium", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            Mywalletbtn.ForeDisableColor = Color.FromArgb(28, 53, 94);
-            Mywalletbtn.LightColor = Color.FromArgb(28, 53, 94);
-            Mywalletbtn.Location = new Point(38, 339);
-            Mywalletbtn.MinimumSize = new Size(1, 1);
-            Mywalletbtn.Name = "Mywalletbtn";
-            Mywalletbtn.Radius = 30;
-            Mywalletbtn.RectColor = Color.FromArgb(28, 53, 94);
-            Mywalletbtn.RectDisableColor = SystemColors.ActiveCaptionText;
-            Mywalletbtn.RectSides = ToolStripStatusLabelBorderSides.None;
-            Mywalletbtn.Size = new Size(300, 76);
-            Mywalletbtn.TabIndex = 2;
-            Mywalletbtn.Text = "My Wallet";
-            Mywalletbtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            Mywalletbtn.TipsForeColor = Color.FromArgb(28, 53, 94);
-            // 
-            // dashboardbtn
-            // 
-            dashboardbtn.AllowDrop = true;
-            dashboardbtn.BackColor = Color.Transparent;
-            dashboardbtn.BackgroundImage = (Image)resources.GetObject("dashboardbtn.BackgroundImage");
-            dashboardbtn.BackgroundImageLayout = ImageLayout.Zoom;
-            dashboardbtn.DialogResult = DialogResult.Yes;
-            dashboardbtn.FillColor = Color.FromArgb(202, 161, 45);
-            dashboardbtn.FillColor2 = Color.FromArgb(202, 161, 45);
-            dashboardbtn.FillHoverColor = Color.FromArgb(202, 161, 45);
-            dashboardbtn.FillPressColor = Color.FromArgb(202, 161, 45);
-            dashboardbtn.FillSelectedColor = Color.FromArgb(202, 161, 45);
-            dashboardbtn.Font = new Font("Franklin Gothic Medium", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dashboardbtn.ForeColor = Color.FromArgb(28, 53, 94);
-            dashboardbtn.ForeDisableColor = Color.FromArgb(28, 53, 94);
-            dashboardbtn.LightColor = Color.FromArgb(28, 53, 94);
-            dashboardbtn.Location = new Point(38, 237);
-            dashboardbtn.MinimumSize = new Size(1, 1);
-            dashboardbtn.Name = "dashboardbtn";
-            dashboardbtn.Radius = 30;
-            dashboardbtn.RectColor = Color.FromArgb(202, 161, 45);
-            dashboardbtn.RectDisableColor = SystemColors.ActiveCaptionText;
-            dashboardbtn.RectSides = ToolStripStatusLabelBorderSides.None;
-            dashboardbtn.Size = new Size(300, 76);
-            dashboardbtn.TabIndex = 2;
-            dashboardbtn.Text = "Dashboard";
-            dashboardbtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            dashboardbtn.TipsForeColor = Color.FromArgb(28, 53, 94);
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Segoe UI", 26F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.ForeColor = Color.FromArgb(202, 161, 45);
-            label1.Location = new Point(96, 56);
-            label1.Name = "label1";
-            label1.Size = new Size(191, 47);
-            label1.TabIndex = 0;
-            label1.Text = "PayPocket";
             // 
             // bigLabel1
             // 
@@ -290,12 +102,13 @@
             // 
             pnlMain.BackColor = Color.FromArgb(247, 249, 252);
             pnlMain.BorderStyle = BorderStyle.Fixed3D;
+            pnlMain.Controls.Add(uiAvatar1);
             pnlMain.Controls.Add(roundedPanel1);
             pnlMain.Controls.Add(CreateCardBtn);
             pnlMain.Controls.Add(label2);
             pnlMain.Controls.Add(bigLabel1);
             pnlMain.ForeColor = Color.DimGray;
-            pnlMain.Location = new Point(283, 1);
+            pnlMain.Location = new Point(253, 0);
             pnlMain.Margin = new Padding(2);
             pnlMain.Name = "pnlMain";
             pnlMain.Size = new Size(1242, 1060);
@@ -694,6 +507,162 @@
             uiContextMenuStrip1.Name = "uiContextMenuStrip1";
             uiContextMenuStrip1.Size = new Size(61, 4);
             // 
+            // uiAvatar1
+            // 
+            uiAvatar1.Font = new Font("Microsoft Sans Serif", 12F);
+            uiAvatar1.Location = new Point(703, 122);
+            uiAvatar1.MinimumSize = new Size(1, 1);
+            uiAvatar1.Name = "uiAvatar1";
+            uiAvatar1.Size = new Size(60, 60);
+            uiAvatar1.TabIndex = 24;
+            uiAvatar1.Text = "uiAvatar1";
+            // 
+            // uiPanel1
+            // 
+            uiPanel1.BackColor = Color.FromArgb(28, 53, 94);
+            uiPanel1.Controls.Add(uiButton12);
+            uiPanel1.Controls.Add(uiButton4);
+            uiPanel1.Controls.Add(uiButton3);
+            uiPanel1.Controls.Add(uiButton2);
+            uiPanel1.Controls.Add(uiButton1);
+            uiPanel1.Controls.Add(uiLabel2);
+            uiPanel1.Controls.Add(pictureBox2);
+            uiPanel1.Dock = DockStyle.Left;
+            uiPanel1.FillColor = Color.FromArgb(28, 53, 94);
+            uiPanel1.Font = new Font("Microsoft Sans Serif", 12F);
+            uiPanel1.Location = new Point(0, 0);
+            uiPanel1.Margin = new Padding(4, 5, 4, 5);
+            uiPanel1.MaximumSize = new Size(300, 0);
+            uiPanel1.MinimumSize = new Size(200, 0);
+            uiPanel1.Name = "uiPanel1";
+            uiPanel1.RectColor = Color.Transparent;
+            uiPanel1.Size = new Size(252, 641);
+            uiPanel1.TabIndex = 3;
+            uiPanel1.Text = null;
+            uiPanel1.TextAlignment = ContentAlignment.MiddleCenter;
+            // 
+            // uiButton12
+            // 
+            uiButton12.FillColor = Color.FromArgb(28, 53, 94);
+            uiButton12.FillHoverColor = Color.Gold;
+            uiButton12.FillPressColor = Color.Gold;
+            uiButton12.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton12.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton12.ForePressColor = Color.FromArgb(28, 53, 94);
+            uiButton12.Location = new Point(0, 552);
+            uiButton12.MinimumSize = new Size(1, 1);
+            uiButton12.Name = "uiButton12";
+            uiButton12.Radius = 15;
+            uiButton12.RectColor = Color.Transparent;
+            uiButton12.RectHoverColor = Color.Transparent;
+            uiButton12.Size = new Size(252, 40);
+            uiButton12.TabIndex = 8;
+            uiButton12.Text = "Log out";
+            uiButton12.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            uiButton12.TipsForeColor = Color.Transparent;
+            // 
+            // uiButton4
+            // 
+            uiButton4.FillColor = Color.FromArgb(28, 53, 94);
+            uiButton4.FillHoverColor = Color.Gold;
+            uiButton4.FillPressColor = Color.Gold;
+            uiButton4.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton4.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton4.ForePressColor = Color.FromArgb(28, 53, 94);
+            uiButton4.Location = new Point(0, 314);
+            uiButton4.MinimumSize = new Size(1, 1);
+            uiButton4.Name = "uiButton4";
+            uiButton4.Radius = 15;
+            uiButton4.RectColor = Color.Transparent;
+            uiButton4.RectHoverColor = Color.Transparent;
+            uiButton4.Size = new Size(252, 40);
+            uiButton4.TabIndex = 8;
+            uiButton4.Text = "Card";
+            uiButton4.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            uiButton4.TipsForeColor = Color.Transparent;
+            // 
+            // uiButton3
+            // 
+            uiButton3.FillColor = Color.FromArgb(28, 53, 94);
+            uiButton3.FillHoverColor = Color.Gold;
+            uiButton3.FillPressColor = Color.Gold;
+            uiButton3.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton3.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton3.ForePressColor = Color.FromArgb(28, 53, 94);
+            uiButton3.Location = new Point(0, 254);
+            uiButton3.MinimumSize = new Size(1, 1);
+            uiButton3.Name = "uiButton3";
+            uiButton3.Radius = 15;
+            uiButton3.RectColor = Color.Transparent;
+            uiButton3.RectHoverColor = Color.Transparent;
+            uiButton3.Size = new Size(252, 40);
+            uiButton3.TabIndex = 8;
+            uiButton3.Text = "History";
+            uiButton3.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            uiButton3.TipsForeColor = Color.Transparent;
+            // 
+            // uiButton2
+            // 
+            uiButton2.FillColor = Color.FromArgb(28, 53, 94);
+            uiButton2.FillHoverColor = Color.Gold;
+            uiButton2.FillPressColor = Color.Gold;
+            uiButton2.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton2.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton2.ForePressColor = Color.FromArgb(28, 53, 94);
+            uiButton2.Location = new Point(0, 194);
+            uiButton2.MinimumSize = new Size(1, 1);
+            uiButton2.Name = "uiButton2";
+            uiButton2.Radius = 15;
+            uiButton2.RectColor = Color.Transparent;
+            uiButton2.RectHoverColor = Color.Transparent;
+            uiButton2.Size = new Size(252, 40);
+            uiButton2.TabIndex = 8;
+            uiButton2.Text = "My Wallet";
+            uiButton2.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            uiButton2.TipsForeColor = Color.Transparent;
+            // 
+            // uiButton1
+            // 
+            uiButton1.FillColor = Color.Gold;
+            uiButton1.FillHoverColor = Color.Gold;
+            uiButton1.FillPressColor = Color.Gold;
+            uiButton1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton1.ForeColor = Color.FromArgb(28, 53, 94);
+            uiButton1.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            uiButton1.ForePressColor = Color.FromArgb(28, 53, 94);
+            uiButton1.Location = new Point(0, 134);
+            uiButton1.MinimumSize = new Size(1, 1);
+            uiButton1.Name = "uiButton1";
+            uiButton1.Radius = 15;
+            uiButton1.RectColor = Color.Transparent;
+            uiButton1.RectHoverColor = Color.Transparent;
+            uiButton1.Size = new Size(252, 40);
+            uiButton1.TabIndex = 8;
+            uiButton1.Text = "Dashboard";
+            uiButton1.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            uiButton1.TipsForeColor = Color.Transparent;
+            // 
+            // uiLabel2
+            // 
+            uiLabel2.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiLabel2.ForeColor = Color.Gold;
+            uiLabel2.Location = new Point(72, 53);
+            uiLabel2.Name = "uiLabel2";
+            uiLabel2.Size = new Size(127, 35);
+            uiLabel2.TabIndex = 7;
+            uiLabel2.Text = "PayPocket";
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.BackgroundImageLayout = ImageLayout.Stretch;
+            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
+            pictureBox2.Location = new Point(25, 47);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(41, 41);
+            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox2.TabIndex = 6;
+            pictureBox2.TabStop = false;
+            // 
             // CardFrm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -701,34 +670,24 @@
             AutoSize = true;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1351, 641);
+            Controls.Add(uiPanel1);
             Controls.Add(pnlMain);
-            Controls.Add(SidePanel);
             Margin = new Padding(2);
             Name = "CardFrm";
             Text = "CardFrm";
             Load += NewCardFrm_Load;
-            SidePanel.ResumeLayout(false);
-            SidePanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             pnlMain.ResumeLayout(false);
             pnlMain.PerformLayout();
             roundedPanel1.ResumeLayout(false);
             roundedPanel1.PerformLayout();
             CardPanel.ResumeLayout(false);
             CardPanel.PerformLayout();
+            uiPanel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
-
-        private Sunny.UI.UIPanel SidePanel;
-        private PictureBox pictureBox2;
-        private Sunny.UI.UIButton logoutbtn;
-        private Sunny.UI.UIButton Cardbtn;
-        private Sunny.UI.UIButton Historybtn;
-        private Sunny.UI.UIButton Mywalletbtn;
-        private Sunny.UI.UIButton dashboardbtn;
-        private Label label1;
         private ReaLTaiizor.Controls.BigLabel bigLabel1;
         private Label label2;
         private Panel pnlMain;
@@ -756,5 +715,14 @@
         private Label label4;
         private Sunny.UI.UITextBox uiTextBox2;
         private Sunny.UI.UIContextMenuStrip uiContextMenuStrip1;
+        private Sunny.UI.UIAvatar uiAvatar1;
+        private Sunny.UI.UIPanel uiPanel1;
+        private Sunny.UI.UIButton uiButton12;
+        private Sunny.UI.UIButton uiButton4;
+        private Sunny.UI.UIButton uiButton3;
+        private Sunny.UI.UIButton uiButton2;
+        private Sunny.UI.UIButton uiButton1;
+        private Sunny.UI.UILabel uiLabel2;
+        private PictureBox pictureBox2;
     }
 }

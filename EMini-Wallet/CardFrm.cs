@@ -45,6 +45,11 @@ namespace EMini_Wallet
             using var card = new CreateCardFrm();
             DialogHelper.ShowWithDim(this, card);
         }
+
+        private void uiPanel1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
-    
+
 }
