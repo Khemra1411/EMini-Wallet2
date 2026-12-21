@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Createcard));
-            IssueCard_btn = new Sunny.UI.UIButton();
+            btnIssueCard = new Sunny.UI.UIButton();
             Canel_btn = new Sunny.UI.UIButton();
-            this.WalletName_txt = new Sunny.UI.UITextBox();
+            txtHolderName = new Sunny.UI.UITextBox();
             Wallet_cbo = new Sunny.UI.UIComboBox();
             uiLabel6 = new Sunny.UI.UILabel();
             uiLabel4 = new Sunny.UI.UILabel();
@@ -40,26 +40,27 @@
             uiLabel2 = new Sunny.UI.UILabel();
             uiLabel1 = new Sunny.UI.UILabel();
             uiButton1 = new Sunny.UI.UIButton();
-            CardType_cbo = new Sunny.UI.UIComboBox();
+            cmbCardType = new Sunny.UI.UIComboBox();
             DailyLimit_cbo = new Sunny.UI.UIComboBox();
             uiLabel5 = new Sunny.UI.UILabel();
             SuspendLayout();
             // 
-            // IssueCard_btn
+            // btnIssueCard
             // 
-            IssueCard_btn.BackColor = Color.Transparent;
-            IssueCard_btn.FillColor = Color.FromArgb(28, 53, 94);
-            IssueCard_btn.FillHoverColor = Color.MediumBlue;
-            IssueCard_btn.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            IssueCard_btn.Location = new Point(239, 338);
-            IssueCard_btn.MinimumSize = new Size(1, 1);
-            IssueCard_btn.Name = "IssueCard_btn";
-            IssueCard_btn.Radius = 16;
-            IssueCard_btn.RectColor = Color.WhiteSmoke;
-            IssueCard_btn.Size = new Size(144, 39);
-            IssueCard_btn.TabIndex = 46;
-            IssueCard_btn.Text = "Issue card";
-            IssueCard_btn.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            btnIssueCard.BackColor = Color.Transparent;
+            btnIssueCard.FillColor = Color.FromArgb(28, 53, 94);
+            btnIssueCard.FillHoverColor = Color.MediumBlue;
+            btnIssueCard.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnIssueCard.Location = new Point(239, 338);
+            btnIssueCard.MinimumSize = new Size(1, 1);
+            btnIssueCard.Name = "btnIssueCard";
+            btnIssueCard.Radius = 16;
+            btnIssueCard.RectColor = Color.WhiteSmoke;
+            btnIssueCard.Size = new Size(144, 39);
+            btnIssueCard.TabIndex = 46;
+            btnIssueCard.Text = "Issue card";
+            btnIssueCard.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            btnIssueCard.Click += btnIssueCard_Click_1;
             // 
             // Canel_btn
             // 
@@ -79,21 +80,21 @@
             Canel_btn.Text = "Cancel";
             Canel_btn.TipsFont = new Font("Microsoft Sans Serif", 9F);
             // 
-            // WalletName_txt
+            // txtHolderName
             // 
-            this.WalletName_txt.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            this.WalletName_txt.Location = new Point(28, 123);
-            this.WalletName_txt.Margin = new Padding(4, 5, 4, 5);
-            this.WalletName_txt.MinimumSize = new Size(1, 16);
-            this.WalletName_txt.Name = "WalletName_txt";
-            this.WalletName_txt.Padding = new Padding(5);
-            this.WalletName_txt.Radius = 12;
-            this.WalletName_txt.RectColor = Color.DimGray;
-            this.WalletName_txt.ShowText = false;
-            this.WalletName_txt.Size = new Size(355, 34);
-            this.WalletName_txt.TabIndex = 45;
-            this.WalletName_txt.TextAlignment = ContentAlignment.MiddleLeft;
-            this.WalletName_txt.Watermark = "e.g. Online Subsciptions";
+            txtHolderName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtHolderName.Location = new Point(28, 123);
+            txtHolderName.Margin = new Padding(4, 5, 4, 5);
+            txtHolderName.MinimumSize = new Size(1, 16);
+            txtHolderName.Name = "txtHolderName";
+            txtHolderName.Padding = new Padding(5);
+            txtHolderName.Radius = 12;
+            txtHolderName.RectColor = Color.DimGray;
+            txtHolderName.ShowText = false;
+            txtHolderName.Size = new Size(355, 34);
+            txtHolderName.TabIndex = 45;
+            txtHolderName.TextAlignment = ContentAlignment.MiddleLeft;
+            txtHolderName.Watermark = "e.g. Online Subsciptions";
             // 
             // Wallet_cbo
             // 
@@ -204,31 +205,31 @@
             uiButton1.TipsFont = new Font("Microsoft Sans Serif", 9F);
             uiButton1.Click += uiButton1_Click;
             // 
-            // CardType_cbo
+            // cmbCardType
             // 
-            CardType_cbo.DataSource = null;
-            CardType_cbo.FillColor = Color.White;
-            CardType_cbo.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            CardType_cbo.ForeColor = Color.Black;
-            CardType_cbo.ItemHoverColor = Color.WhiteSmoke;
-            CardType_cbo.ItemRectColor = Color.WhiteSmoke;
-            CardType_cbo.Items.AddRange(new object[] { "Main Wallet (USD)" });
-            CardType_cbo.ItemSelectBackColor = Color.WhiteSmoke;
-            CardType_cbo.ItemSelectForeColor = Color.WhiteSmoke;
-            CardType_cbo.Location = new Point(28, 281);
-            CardType_cbo.Margin = new Padding(4, 5, 4, 5);
-            CardType_cbo.MinimumSize = new Size(63, 0);
-            CardType_cbo.Name = "CardType_cbo";
-            CardType_cbo.Padding = new Padding(0, 0, 30, 2);
-            CardType_cbo.Radius = 12;
-            CardType_cbo.RectColor = Color.DimGray;
-            CardType_cbo.RectDisableColor = Color.WhiteSmoke;
-            CardType_cbo.Size = new Size(168, 34);
-            CardType_cbo.SymbolSize = 24;
-            CardType_cbo.TabIndex = 44;
-            CardType_cbo.TextAlignment = ContentAlignment.MiddleLeft;
-            CardType_cbo.Watermark = "Virtual";
-            CardType_cbo.WatermarkColor = Color.Black;
+            cmbCardType.DataSource = null;
+            cmbCardType.FillColor = Color.White;
+            cmbCardType.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cmbCardType.ForeColor = Color.Black;
+            cmbCardType.ItemHoverColor = Color.WhiteSmoke;
+            cmbCardType.ItemRectColor = Color.WhiteSmoke;
+            cmbCardType.Items.AddRange(new object[] { "Virtual ", "Debid" });
+            cmbCardType.ItemSelectBackColor = Color.WhiteSmoke;
+            cmbCardType.ItemSelectForeColor = Color.WhiteSmoke;
+            cmbCardType.Location = new Point(28, 281);
+            cmbCardType.Margin = new Padding(4, 5, 4, 5);
+            cmbCardType.MinimumSize = new Size(63, 0);
+            cmbCardType.Name = "cmbCardType";
+            cmbCardType.Padding = new Padding(0, 0, 30, 2);
+            cmbCardType.Radius = 12;
+            cmbCardType.RectColor = Color.DimGray;
+            cmbCardType.RectDisableColor = Color.WhiteSmoke;
+            cmbCardType.Size = new Size(168, 34);
+            cmbCardType.SymbolSize = 24;
+            cmbCardType.TabIndex = 44;
+            cmbCardType.TextAlignment = ContentAlignment.MiddleLeft;
+            cmbCardType.Watermark = "Virtual";
+            cmbCardType.WatermarkColor = Color.Black;
             // 
             // DailyLimit_cbo
             // 
@@ -253,7 +254,7 @@
             DailyLimit_cbo.SymbolSize = 24;
             DailyLimit_cbo.TabIndex = 44;
             DailyLimit_cbo.TextAlignment = ContentAlignment.MiddleLeft;
-            DailyLimit_cbo.Watermark = "Main Wallet (USD)";
+            DailyLimit_cbo.Watermark = "10$";
             DailyLimit_cbo.WatermarkColor = Color.Black;
             // 
             // uiLabel5
@@ -273,10 +274,10 @@
             BackColor = Color.White;
             ClientSize = new Size(418, 402);
             Controls.Add(DailyLimit_cbo);
-            Controls.Add(CardType_cbo);
-            Controls.Add(IssueCard_btn);
+            Controls.Add(cmbCardType);
+            Controls.Add(btnIssueCard);
             Controls.Add(Canel_btn);
-            Controls.Add(this.WalletName_txt);
+            Controls.Add(txtHolderName);
             Controls.Add(Wallet_cbo);
             Controls.Add(uiLabel5);
             Controls.Add(uiLabel6);
@@ -289,15 +290,16 @@
             FormBorderStyle = FormBorderStyle.None;
             Name = "Createcard";
             Text = "Createcard";
+            Load += Createcard_Load;
             ResumeLayout(false);
         }
 
         #endregion
 
-        private Sunny.UI.UIButton IssueCard_btn;
+        private Sunny.UI.UIButton btnIssueCard;
         private Sunny.UI.UIButton Canel_btn;
         private Sunny.UI.UITextBox txtInitial;
-        private Sunny.UI.UITextBox txtName;
+        private Sunny.UI.UITextBox txtHolderName;
         private Sunny.UI.UIComboBox Wallet_cbo;
         private Sunny.UI.UILabel uiLabel6;
         private Sunny.UI.UILabel uiLabel4;
@@ -306,8 +308,11 @@
         private Sunny.UI.UILabel uiLabel2;
         private Sunny.UI.UILabel uiLabel1;
         private Sunny.UI.UIButton uiButton1;
-        private Sunny.UI.UIComboBox CardType_cbo;
+        private Sunny.UI.UIComboBox cmbCardType;
         private Sunny.UI.UIComboBox DailyLimit_cbo;
         private Sunny.UI.UILabel uiLabel5;
+
+
+        private System.Windows.Forms.TextBox WalletName_txt;   // add this
     }
 }

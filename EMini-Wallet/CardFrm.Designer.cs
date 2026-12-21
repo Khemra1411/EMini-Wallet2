@@ -33,6 +33,8 @@
             bigLabel1 = new ReaLTaiizor.Controls.BigLabel();
             label2 = new Label();
             pnlMain = new Panel();
+            flowCards = new FlowLayoutPanel();
+            CreateCard_BTN = new Sunny.UI.UIButton();
             roundedPanel1 = new EMini_Wallet.Customcontrol.RoundedPanel();
             Showdetail_btn = new Sunny.UI.UIButton();
             FreezeCardBtn = new Sunny.UI.UIButton();
@@ -54,7 +56,6 @@
             label5 = new Label();
             label4 = new Label();
             label18 = new Label();
-            CreateCardBtn = new Sunny.UI.UIButton();
             uiContextMenuStrip1 = new Sunny.UI.UIContextMenuStrip(components);
             uiPanel1 = new Sunny.UI.UIPanel();
             uiButton12 = new Sunny.UI.UIButton();
@@ -64,7 +65,6 @@
             uiButton1 = new Sunny.UI.UIButton();
             uiLabel2 = new Sunny.UI.UILabel();
             pictureBox2 = new PictureBox();
-            CreateCard_BTN = new Sunny.UI.UIButton();
             pnlMain.SuspendLayout();
             roundedPanel1.SuspendLayout();
             CardPanel.SuspendLayout();
@@ -78,7 +78,7 @@
             bigLabel1.BackColor = Color.Transparent;
             bigLabel1.Font = new Font("Segoe UI Semibold", 22F, FontStyle.Bold);
             bigLabel1.ForeColor = Color.FromArgb(28, 53, 94);
-            bigLabel1.Location = new Point(53, 23);
+            bigLabel1.Location = new Point(24, 20);
             bigLabel1.Margin = new Padding(2, 0, 2, 0);
             bigLabel1.Name = "bigLabel1";
             bigLabel1.Size = new Size(95, 41);
@@ -90,7 +90,7 @@
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(124, 135, 150);
-            label2.Location = new Point(61, 62);
+            label2.Location = new Point(32, 59);
             label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
             label2.Size = new Size(381, 20);
@@ -101,9 +101,9 @@
             // 
             pnlMain.BackColor = Color.FromArgb(247, 249, 252);
             pnlMain.BorderStyle = BorderStyle.Fixed3D;
+            pnlMain.Controls.Add(flowCards);
             pnlMain.Controls.Add(CreateCard_BTN);
             pnlMain.Controls.Add(roundedPanel1);
-            pnlMain.Controls.Add(CreateCardBtn);
             pnlMain.Controls.Add(label2);
             pnlMain.Controls.Add(bigLabel1);
             pnlMain.ForeColor = Color.DimGray;
@@ -113,6 +113,31 @@
             pnlMain.Size = new Size(1095, 637);
             pnlMain.TabIndex = 2;
             pnlMain.Paint += pnlMain_Paint;
+            // 
+            // flowCards
+            // 
+            flowCards.Location = new Point(556, 90);
+            flowCards.Name = "flowCards";
+            flowCards.Size = new Size(516, 466);
+            flowCards.TabIndex = 48;
+            flowCards.Paint += flowCards_Paint;
+            // 
+            // CreateCard_BTN
+            // 
+            CreateCard_BTN.BackColor = Color.Transparent;
+            CreateCard_BTN.FillColor = Color.FromArgb(28, 53, 94);
+            CreateCard_BTN.FillHoverColor = Color.MediumBlue;
+            CreateCard_BTN.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            CreateCard_BTN.Location = new Point(915, 25);
+            CreateCard_BTN.MinimumSize = new Size(1, 1);
+            CreateCard_BTN.Name = "CreateCard_BTN";
+            CreateCard_BTN.Radius = 16;
+            CreateCard_BTN.RectColor = Color.WhiteSmoke;
+            CreateCard_BTN.Size = new Size(144, 39);
+            CreateCard_BTN.TabIndex = 47;
+            CreateCard_BTN.Text = "Create Card";
+            CreateCard_BTN.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            CreateCard_BTN.Click += CreateCard_BTN_Click;
             // 
             // roundedPanel1
             // 
@@ -129,7 +154,7 @@
             roundedPanel1.Controls.Add(label14);
             roundedPanel1.Controls.Add(label15);
             roundedPanel1.Controls.Add(CardPanel);
-            roundedPanel1.Location = new Point(49, 103);
+            roundedPanel1.Location = new Point(26, 103);
             roundedPanel1.Margin = new Padding(2);
             roundedPanel1.Name = "roundedPanel1";
             roundedPanel1.Size = new Size(516, 453);
@@ -461,30 +486,6 @@
             label18.TabIndex = 3;
             label18.Text = "VIRTUAL CARD";
             // 
-            // CreateCardBtn
-            // 
-            CreateCardBtn.BackColor = Color.White;
-            CreateCardBtn.FillColor = Color.FromArgb(28, 53, 94);
-            CreateCardBtn.FillHoverColor = SystemColors.HotTrack;
-            CreateCardBtn.FillPressColor = SystemColors.HotTrack;
-            CreateCardBtn.FillSelectedColor = Color.RoyalBlue;
-            CreateCardBtn.Font = new Font("Microsoft Sans Serif", 12F);
-            CreateCardBtn.ForePressColor = Color.WhiteSmoke;
-            CreateCardBtn.Location = new Point(911, 41);
-            CreateCardBtn.Margin = new Padding(2);
-            CreateCardBtn.MinimumSize = new Size(1, 1);
-            CreateCardBtn.Name = "CreateCardBtn";
-            CreateCardBtn.Radius = 20;
-            CreateCardBtn.RectColor = Color.FromArgb(28, 53, 94);
-            CreateCardBtn.RectHoverColor = Color.FromArgb(28, 53, 94);
-            CreateCardBtn.RectPressColor = SystemColors.HotTrack;
-            CreateCardBtn.RectSelectedColor = Color.RoyalBlue;
-            CreateCardBtn.Size = new Size(134, 41);
-            CreateCardBtn.TabIndex = 23;
-            CreateCardBtn.Text = "Create Card";
-            CreateCardBtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            CreateCardBtn.Click += btnCreateCard_Click;
-            // 
             // uiContextMenuStrip1
             // 
             uiContextMenuStrip1.BackColor = Color.FromArgb(243, 249, 255);
@@ -639,23 +640,6 @@
             pictureBox2.TabIndex = 6;
             pictureBox2.TabStop = false;
             // 
-            // CreateCard_BTN
-            // 
-            CreateCard_BTN.BackColor = Color.Transparent;
-            CreateCard_BTN.FillColor = Color.FromArgb(28, 53, 94);
-            CreateCard_BTN.FillHoverColor = Color.MediumBlue;
-            CreateCard_BTN.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            CreateCard_BTN.Location = new Point(911, 103);
-            CreateCard_BTN.MinimumSize = new Size(1, 1);
-            CreateCard_BTN.Name = "CreateCard_BTN";
-            CreateCard_BTN.Radius = 16;
-            CreateCard_BTN.RectColor = Color.WhiteSmoke;
-            CreateCard_BTN.Size = new Size(144, 39);
-            CreateCard_BTN.TabIndex = 47;
-            CreateCard_BTN.Text = "Create Card";
-            CreateCard_BTN.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            CreateCard_BTN.Click += CreateCard_BTN_Click;
-            // 
             // CardFrm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -716,5 +700,6 @@
         private Sunny.UI.UILabel uiLabel2;
         private PictureBox pictureBox2;
         private Sunny.UI.UIButton CreateCard_BTN;
+        private FlowLayoutPanel flowCards;
     }
 }

@@ -53,8 +53,31 @@ namespace EMini_Wallet
 
         private void CreateCard_BTN_Click(object sender, EventArgs e)
         {
-            using var card = new Createcard();
-            DialogHelper.ShowWithDim(this, card);
+            using (var dialog = new Createcard())
+            {
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                {
+                    string last4 = _rng.Next(1000, 9999).ToString();
+
+                    var newCard = new CardControl();
+                    newCard.SetCardData(
+                        dialog.CardHolder,
+                        dialog.CardType,
+                        dialog.SelectedWallet,
+                        last4
+                    );
+
+                    flowCards.Controls.Add(newCard);
+                    flowCards.ScrollControlIntoView(newCard);
+                }
+            }
+        }
+
+        private readonly Random _rng = new Random();
+
+        private void flowCards_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 
