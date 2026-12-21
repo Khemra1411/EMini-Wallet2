@@ -80,7 +80,7 @@
             bigLabel1.BackColor = Color.Transparent;
             bigLabel1.Font = new Font("Segoe UI Semibold", 22F, FontStyle.Bold);
             bigLabel1.ForeColor = Color.FromArgb(28, 53, 94);
-            bigLabel1.Location = new Point(24, 20);
+            bigLabel1.Location = new Point(53, 20);
             bigLabel1.Margin = new Padding(2, 0, 2, 0);
             bigLabel1.Name = "bigLabel1";
             bigLabel1.Size = new Size(95, 41);
@@ -92,7 +92,7 @@
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(124, 135, 150);
-            label2.Location = new Point(32, 59);
+            label2.Location = new Point(61, 59);
             label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
             label2.Size = new Size(381, 20);
