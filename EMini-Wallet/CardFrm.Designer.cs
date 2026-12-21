@@ -49,7 +49,6 @@
             uiTextBox2 = new Sunny.UI.UITextBox();
             uiTextBox1 = new Sunny.UI.UITextBox();
             linkLabelEdit2 = new ReaLTaiizor.Controls.LinkLabelEdit();
-            uiLabel1 = new Sunny.UI.UILabel();
             label16 = new Label();
             label17 = new Label();
             label5 = new Label();
@@ -57,7 +56,6 @@
             label18 = new Label();
             CreateCardBtn = new Sunny.UI.UIButton();
             uiContextMenuStrip1 = new Sunny.UI.UIContextMenuStrip(components);
-            uiAvatar1 = new Sunny.UI.UIAvatar();
             uiPanel1 = new Sunny.UI.UIPanel();
             uiButton12 = new Sunny.UI.UIButton();
             uiButton4 = new Sunny.UI.UIButton();
@@ -66,6 +64,7 @@
             uiButton1 = new Sunny.UI.UIButton();
             uiLabel2 = new Sunny.UI.UILabel();
             pictureBox2 = new PictureBox();
+            uiButton5 = new Sunny.UI.UIButton();
             pnlMain.SuspendLayout();
             roundedPanel1.SuspendLayout();
             CardPanel.SuspendLayout();
@@ -79,7 +78,7 @@
             bigLabel1.BackColor = Color.Transparent;
             bigLabel1.Font = new Font("Segoe UI Semibold", 22F, FontStyle.Bold);
             bigLabel1.ForeColor = Color.FromArgb(28, 53, 94);
-            bigLabel1.Location = new Point(94, 51);
+            bigLabel1.Location = new Point(53, 23);
             bigLabel1.Margin = new Padding(2, 0, 2, 0);
             bigLabel1.Name = "bigLabel1";
             bigLabel1.Size = new Size(95, 41);
@@ -91,7 +90,7 @@
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(124, 135, 150);
-            label2.Location = new Point(99, 87);
+            label2.Location = new Point(61, 62);
             label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
             label2.Size = new Size(381, 20);
@@ -102,7 +101,7 @@
             // 
             pnlMain.BackColor = Color.FromArgb(247, 249, 252);
             pnlMain.BorderStyle = BorderStyle.Fixed3D;
-            pnlMain.Controls.Add(uiAvatar1);
+            pnlMain.Controls.Add(uiButton5);
             pnlMain.Controls.Add(roundedPanel1);
             pnlMain.Controls.Add(CreateCardBtn);
             pnlMain.Controls.Add(label2);
@@ -111,7 +110,7 @@
             pnlMain.Location = new Point(253, 0);
             pnlMain.Margin = new Padding(2);
             pnlMain.Name = "pnlMain";
-            pnlMain.Size = new Size(1242, 1060);
+            pnlMain.Size = new Size(1095, 637);
             pnlMain.TabIndex = 2;
             pnlMain.Paint += pnlMain_Paint;
             // 
@@ -130,10 +129,10 @@
             roundedPanel1.Controls.Add(label14);
             roundedPanel1.Controls.Add(label15);
             roundedPanel1.Controls.Add(CardPanel);
-            roundedPanel1.Location = new Point(99, 116);
+            roundedPanel1.Location = new Point(49, 103);
             roundedPanel1.Margin = new Padding(2);
             roundedPanel1.Name = "roundedPanel1";
-            roundedPanel1.Size = new Size(500, 469);
+            roundedPanel1.Size = new Size(516, 453);
             roundedPanel1.TabIndex = 11;
             // 
             // Showdetail_btn
@@ -337,7 +336,6 @@
             CardPanel.Controls.Add(uiTextBox2);
             CardPanel.Controls.Add(uiTextBox1);
             CardPanel.Controls.Add(linkLabelEdit2);
-            CardPanel.Controls.Add(uiLabel1);
             CardPanel.Controls.Add(label16);
             CardPanel.Controls.Add(label17);
             CardPanel.Controls.Add(label5);
@@ -402,18 +400,6 @@
             linkLabelEdit2.TabStop = true;
             linkLabelEdit2.Text = "Main Wallet (USD)";
             linkLabelEdit2.VisitedLinkColor = Color.FromArgb(32, 34, 37);
-            // 
-            // uiLabel1
-            // 
-            uiLabel1.BackColor = Color.FromArgb(236, 253, 245);
-            uiLabel1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            uiLabel1.ForeColor = Color.FromArgb(16, 185, 129);
-            uiLabel1.Location = new Point(345, 19);
-            uiLabel1.Margin = new Padding(2, 0, 2, 0);
-            uiLabel1.Name = "uiLabel1";
-            uiLabel1.Size = new Size(54, 18);
-            uiLabel1.TabIndex = 5;
-            uiLabel1.Text = "Active";
             // 
             // label16
             // 
@@ -484,7 +470,7 @@
             CreateCardBtn.FillSelectedColor = Color.RoyalBlue;
             CreateCardBtn.Font = new Font("Microsoft Sans Serif", 12F);
             CreateCardBtn.ForePressColor = Color.WhiteSmoke;
-            CreateCardBtn.Location = new Point(996, 51);
+            CreateCardBtn.Location = new Point(911, 41);
             CreateCardBtn.Margin = new Padding(2);
             CreateCardBtn.MinimumSize = new Size(1, 1);
             CreateCardBtn.Name = "CreateCardBtn";
@@ -493,7 +479,7 @@
             CreateCardBtn.RectHoverColor = Color.FromArgb(28, 53, 94);
             CreateCardBtn.RectPressColor = SystemColors.HotTrack;
             CreateCardBtn.RectSelectedColor = Color.RoyalBlue;
-            CreateCardBtn.Size = new Size(134, 36);
+            CreateCardBtn.Size = new Size(134, 41);
             CreateCardBtn.TabIndex = 23;
             CreateCardBtn.Text = "Create Card";
             CreateCardBtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
@@ -506,16 +492,6 @@
             uiContextMenuStrip1.ImageScalingSize = new Size(24, 24);
             uiContextMenuStrip1.Name = "uiContextMenuStrip1";
             uiContextMenuStrip1.Size = new Size(61, 4);
-            // 
-            // uiAvatar1
-            // 
-            uiAvatar1.Font = new Font("Microsoft Sans Serif", 12F);
-            uiAvatar1.Location = new Point(703, 122);
-            uiAvatar1.MinimumSize = new Size(1, 1);
-            uiAvatar1.Name = "uiAvatar1";
-            uiAvatar1.Size = new Size(60, 60);
-            uiAvatar1.TabIndex = 24;
-            uiAvatar1.Text = "uiAvatar1";
             // 
             // uiPanel1
             // 
@@ -663,6 +639,17 @@
             pictureBox2.TabIndex = 6;
             pictureBox2.TabStop = false;
             // 
+            // uiButton5
+            // 
+            uiButton5.Font = new Font("Microsoft Sans Serif", 12F);
+            uiButton5.Location = new Point(646, 211);
+            uiButton5.MinimumSize = new Size(1, 1);
+            uiButton5.Name = "uiButton5";
+            uiButton5.Size = new Size(100, 35);
+            uiButton5.TabIndex = 24;
+            uiButton5.Text = "uiButton5";
+            uiButton5.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            // 
             // CardFrm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -703,7 +690,6 @@
         private Label label15;
         private Customcontrol.RoundedPanel CardPanel;
         private ReaLTaiizor.Controls.LinkLabelEdit linkLabelEdit2;
-        private Sunny.UI.UILabel uiLabel1;
         private Label label16;
         private Label label17;
         private Label label18;
@@ -715,7 +701,6 @@
         private Label label4;
         private Sunny.UI.UITextBox uiTextBox2;
         private Sunny.UI.UIContextMenuStrip uiContextMenuStrip1;
-        private Sunny.UI.UIAvatar uiAvatar1;
         private Sunny.UI.UIPanel uiPanel1;
         private Sunny.UI.UIButton uiButton12;
         private Sunny.UI.UIButton uiButton4;
@@ -724,5 +709,6 @@
         private Sunny.UI.UIButton uiButton1;
         private Sunny.UI.UILabel uiLabel2;
         private PictureBox pictureBox2;
+        private Sunny.UI.UIButton uiButton5;
     }
 }
