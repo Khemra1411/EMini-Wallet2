@@ -64,7 +64,7 @@
             uiButton1 = new Sunny.UI.UIButton();
             uiLabel2 = new Sunny.UI.UILabel();
             pictureBox2 = new PictureBox();
-            uiButton5 = new Sunny.UI.UIButton();
+            CreateCard_BTN = new Sunny.UI.UIButton();
             pnlMain.SuspendLayout();
             roundedPanel1.SuspendLayout();
             CardPanel.SuspendLayout();
@@ -101,7 +101,7 @@
             // 
             pnlMain.BackColor = Color.FromArgb(247, 249, 252);
             pnlMain.BorderStyle = BorderStyle.Fixed3D;
-            pnlMain.Controls.Add(uiButton5);
+            pnlMain.Controls.Add(CreateCard_BTN);
             pnlMain.Controls.Add(roundedPanel1);
             pnlMain.Controls.Add(CreateCardBtn);
             pnlMain.Controls.Add(label2);
@@ -639,16 +639,22 @@
             pictureBox2.TabIndex = 6;
             pictureBox2.TabStop = false;
             // 
-            // uiButton5
+            // CreateCard_BTN
             // 
-            uiButton5.Font = new Font("Microsoft Sans Serif", 12F);
-            uiButton5.Location = new Point(646, 211);
-            uiButton5.MinimumSize = new Size(1, 1);
-            uiButton5.Name = "uiButton5";
-            uiButton5.Size = new Size(100, 35);
-            uiButton5.TabIndex = 24;
-            uiButton5.Text = "uiButton5";
-            uiButton5.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            CreateCard_BTN.BackColor = Color.Transparent;
+            CreateCard_BTN.FillColor = Color.FromArgb(28, 53, 94);
+            CreateCard_BTN.FillHoverColor = Color.MediumBlue;
+            CreateCard_BTN.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            CreateCard_BTN.Location = new Point(911, 103);
+            CreateCard_BTN.MinimumSize = new Size(1, 1);
+            CreateCard_BTN.Name = "CreateCard_BTN";
+            CreateCard_BTN.Radius = 16;
+            CreateCard_BTN.RectColor = Color.WhiteSmoke;
+            CreateCard_BTN.Size = new Size(144, 39);
+            CreateCard_BTN.TabIndex = 47;
+            CreateCard_BTN.Text = "Create Card";
+            CreateCard_BTN.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            CreateCard_BTN.Click += CreateCard_BTN_Click;
             // 
             // CardFrm
             // 
@@ -709,6 +715,6 @@
         private Sunny.UI.UIButton uiButton1;
         private Sunny.UI.UILabel uiLabel2;
         private PictureBox pictureBox2;
-        private Sunny.UI.UIButton uiButton5;
+        private Sunny.UI.UIButton CreateCard_BTN;
     }
 }

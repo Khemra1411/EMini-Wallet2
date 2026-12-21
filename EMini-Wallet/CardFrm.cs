@@ -42,13 +42,19 @@ namespace EMini_Wallet
 
         private void button1_Click(object sender, EventArgs e)
         {
-            using var card = new Createcard();
-            DialogHelper.ShowWithDim(this, card);
+            //using var card = new Createcard();
+            //DialogHelper.ShowWithDim(this, card);
         }
 
         private void uiPanel1_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void CreateCard_BTN_Click(object sender, EventArgs e)
+        {
+            using var card = new Createcard();
+            DialogHelper.ShowWithDim(this, card);
         }
     }
 
