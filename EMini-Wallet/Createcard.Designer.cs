@@ -213,7 +213,7 @@
             cmbCardType.ForeColor = Color.Black;
             cmbCardType.ItemHoverColor = Color.WhiteSmoke;
             cmbCardType.ItemRectColor = Color.WhiteSmoke;
-            cmbCardType.Items.AddRange(new object[] { "Virtual ", "Debid" });
+            cmbCardType.Items.AddRange(new object[] { "VIRTUAL", "PHYSICAL" });
             cmbCardType.ItemSelectBackColor = Color.WhiteSmoke;
             cmbCardType.ItemSelectForeColor = Color.WhiteSmoke;
             cmbCardType.Location = new Point(28, 281);
@@ -239,7 +239,7 @@
             DailyLimit_cbo.ForeColor = Color.Black;
             DailyLimit_cbo.ItemHoverColor = Color.WhiteSmoke;
             DailyLimit_cbo.ItemRectColor = Color.WhiteSmoke;
-            DailyLimit_cbo.Items.AddRange(new object[] { "Main Wallet (USD)" });
+            DailyLimit_cbo.Items.AddRange(new object[] { "10$", "20$", "50$", "100$" });
             DailyLimit_cbo.ItemSelectBackColor = Color.WhiteSmoke;
             DailyLimit_cbo.ItemSelectForeColor = Color.WhiteSmoke;
             DailyLimit_cbo.Location = new Point(204, 281);
@@ -254,7 +254,7 @@
             DailyLimit_cbo.SymbolSize = 24;
             DailyLimit_cbo.TabIndex = 44;
             DailyLimit_cbo.TextAlignment = ContentAlignment.MiddleLeft;
-            DailyLimit_cbo.Watermark = "10$";
+            DailyLimit_cbo.Watermark = "0$";
             DailyLimit_cbo.WatermarkColor = Color.Black;
             // 
             // uiLabel5
@@ -289,6 +289,7 @@
             Controls.Add(uiButton1);
             FormBorderStyle = FormBorderStyle.None;
             Name = "Createcard";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Createcard";
             Load += Createcard_Load;
             ResumeLayout(false);

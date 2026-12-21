@@ -35,6 +35,7 @@
             pnlMain = new Panel();
             flowCards = new FlowLayoutPanel();
             CreateCard_BTN = new Sunny.UI.UIButton();
+            uiTextBox2 = new Sunny.UI.UITextBox();
             roundedPanel1 = new EMini_Wallet.Customcontrol.RoundedPanel();
             Showdetail_btn = new Sunny.UI.UIButton();
             FreezeCardBtn = new Sunny.UI.UIButton();
@@ -48,14 +49,15 @@
             label14 = new Label();
             label15 = new Label();
             CardPanel = new EMini_Wallet.Customcontrol.RoundedPanel();
-            uiTextBox2 = new Sunny.UI.UITextBox();
-            uiTextBox1 = new Sunny.UI.UITextBox();
-            linkLabelEdit2 = new ReaLTaiizor.Controls.LinkLabelEdit();
-            label16 = new Label();
-            label17 = new Label();
+            lblcvv = new Label();
+            labelexpire = new Label();
+            lblWallet = new ReaLTaiizor.Controls.LinkLabelEdit();
+            lblnum = new Label();
+            lblHolder = new Label();
             label5 = new Label();
             label4 = new Label();
-            label18 = new Label();
+            lblType = new Label();
+            txtExpiry = new Sunny.UI.UITextBox();
             uiContextMenuStrip1 = new Sunny.UI.UIContextMenuStrip(components);
             uiPanel1 = new Sunny.UI.UIPanel();
             uiButton12 = new Sunny.UI.UIButton();
@@ -103,7 +105,9 @@
             pnlMain.BorderStyle = BorderStyle.Fixed3D;
             pnlMain.Controls.Add(flowCards);
             pnlMain.Controls.Add(CreateCard_BTN);
+            pnlMain.Controls.Add(uiTextBox2);
             pnlMain.Controls.Add(roundedPanel1);
+            pnlMain.Controls.Add(txtExpiry);
             pnlMain.Controls.Add(label2);
             pnlMain.Controls.Add(bigLabel1);
             pnlMain.ForeColor = Color.DimGray;
@@ -138,6 +142,24 @@
             CreateCard_BTN.Text = "Create Card";
             CreateCard_BTN.TipsFont = new Font("Microsoft Sans Serif", 9F);
             CreateCard_BTN.Click += CreateCard_BTN_Click;
+            // 
+            // uiTextBox2
+            // 
+            uiTextBox2.FillColor = Color.FromArgb(247, 249, 252);
+            uiTextBox2.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiTextBox2.ForeColor = Color.White;
+            uiTextBox2.Location = new Point(465, 25);
+            uiTextBox2.Margin = new Padding(4, 5, 4, 5);
+            uiTextBox2.MinimumSize = new Size(1, 10);
+            uiTextBox2.Name = "uiTextBox2";
+            uiTextBox2.Padding = new Padding(4, 3, 4, 3);
+            uiTextBox2.RectColor = Color.White;
+            uiTextBox2.ShowText = false;
+            uiTextBox2.Size = new Size(36, 18);
+            uiTextBox2.TabIndex = 26;
+            uiTextBox2.Text = "***";
+            uiTextBox2.TextAlignment = ContentAlignment.MiddleLeft;
+            uiTextBox2.Watermark = "";
             // 
             // roundedPanel1
             // 
@@ -179,6 +201,7 @@
             Showdetail_btn.TabIndex = 22;
             Showdetail_btn.Text = "Show details";
             Showdetail_btn.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            Showdetail_btn.Click += Showdetail_btn_Click;
             // 
             // FreezeCardBtn
             // 
@@ -199,6 +222,7 @@
             FreezeCardBtn.TabIndex = 22;
             FreezeCardBtn.Text = "Freeze card";
             FreezeCardBtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            FreezeCardBtn.Click += FreezeCardBtn_Click;
             // 
             // DailySpendtxt
             // 
@@ -238,6 +262,7 @@
             Dailyspend_trackbar.Value = 0;
             Dailyspend_trackbar.ValueDivison = ReaLTaiizor.Controls.DungeonTrackBar.ValueDivisor.By1;
             Dailyspend_trackbar.ValueToSet = 0F;
+            Dailyspend_trackbar.ValueChanged += Dailyspend_trackbar_ValueChanged;
             // 
             // International_PaymentToggle
             // 
@@ -358,97 +383,83 @@
             // CardPanel
             // 
             CardPanel.BackColor = Color.FromArgb(24, 57, 86);
-            CardPanel.Controls.Add(uiTextBox2);
-            CardPanel.Controls.Add(uiTextBox1);
-            CardPanel.Controls.Add(linkLabelEdit2);
-            CardPanel.Controls.Add(label16);
-            CardPanel.Controls.Add(label17);
+            CardPanel.Controls.Add(lblcvv);
+            CardPanel.Controls.Add(labelexpire);
+            CardPanel.Controls.Add(lblWallet);
+            CardPanel.Controls.Add(lblnum);
+            CardPanel.Controls.Add(lblHolder);
             CardPanel.Controls.Add(label5);
             CardPanel.Controls.Add(label4);
-            CardPanel.Controls.Add(label18);
+            CardPanel.Controls.Add(lblType);
             CardPanel.Location = new Point(36, 20);
             CardPanel.Margin = new Padding(2);
             CardPanel.Name = "CardPanel";
             CardPanel.Size = new Size(424, 191);
             CardPanel.TabIndex = 13;
             // 
-            // uiTextBox2
+            // lblcvv
             // 
-            uiTextBox2.FillColor = Color.FromArgb(24, 57, 86);
-            uiTextBox2.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            uiTextBox2.ForeColor = Color.White;
-            uiTextBox2.Location = new Point(362, 158);
-            uiTextBox2.Margin = new Padding(4, 5, 4, 5);
-            uiTextBox2.MinimumSize = new Size(1, 10);
-            uiTextBox2.Name = "uiTextBox2";
-            uiTextBox2.Padding = new Padding(4, 3, 4, 3);
-            uiTextBox2.RectColor = Color.FromArgb(28, 53, 94);
-            uiTextBox2.ShowText = false;
-            uiTextBox2.Size = new Size(36, 18);
-            uiTextBox2.TabIndex = 26;
-            uiTextBox2.Text = "***";
-            uiTextBox2.TextAlignment = ContentAlignment.MiddleLeft;
-            uiTextBox2.Watermark = "";
+            lblcvv.AutoSize = true;
+            lblcvv.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+            lblcvv.ForeColor = Color.White;
+            lblcvv.Location = new Point(365, 161);
+            lblcvv.Name = "lblcvv";
+            lblcvv.Size = new Size(22, 15);
+            lblcvv.TabIndex = 27;
+            lblcvv.Text = "***";
             // 
-            // uiTextBox1
+            // labelexpire
             // 
-            uiTextBox1.FillColor = Color.FromArgb(24, 57, 86);
-            uiTextBox1.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            uiTextBox1.ForeColor = Color.White;
-            uiTextBox1.Location = new Point(293, 158);
-            uiTextBox1.Margin = new Padding(4, 5, 4, 5);
-            uiTextBox1.MinimumSize = new Size(1, 10);
-            uiTextBox1.Name = "uiTextBox1";
-            uiTextBox1.Padding = new Padding(4, 3, 4, 3);
-            uiTextBox1.RectColor = Color.FromArgb(28, 53, 94);
-            uiTextBox1.ShowText = false;
-            uiTextBox1.Size = new Size(58, 18);
-            uiTextBox1.TabIndex = 25;
-            uiTextBox1.Text = "08 / 29";
-            uiTextBox1.TextAlignment = ContentAlignment.MiddleLeft;
-            uiTextBox1.Watermark = "";
+            labelexpire.AutoSize = true;
+            labelexpire.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+            labelexpire.ForeColor = Color.White;
+            labelexpire.Location = new Point(296, 159);
+            labelexpire.Name = "labelexpire";
+            labelexpire.Size = new Size(46, 15);
+            labelexpire.TabIndex = 27;
+            labelexpire.Text = "08 / 29";
             // 
-            // linkLabelEdit2
+            // lblWallet
             // 
-            linkLabelEdit2.ActiveLinkColor = Color.FromArgb(153, 34, 34);
-            linkLabelEdit2.AutoSize = true;
-            linkLabelEdit2.BackColor = Color.Transparent;
-            linkLabelEdit2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            linkLabelEdit2.ForeColor = Color.White;
-            linkLabelEdit2.LinkBehavior = LinkBehavior.NeverUnderline;
-            linkLabelEdit2.LinkColor = Color.White;
-            linkLabelEdit2.Location = new Point(21, 154);
-            linkLabelEdit2.Margin = new Padding(2, 0, 2, 0);
-            linkLabelEdit2.Name = "linkLabelEdit2";
-            linkLabelEdit2.Size = new Size(151, 21);
-            linkLabelEdit2.TabIndex = 6;
-            linkLabelEdit2.TabStop = true;
-            linkLabelEdit2.Text = "Main Wallet (USD)";
-            linkLabelEdit2.VisitedLinkColor = Color.FromArgb(32, 34, 37);
+            lblWallet.ActiveLinkColor = Color.FromArgb(153, 34, 34);
+            lblWallet.AutoSize = true;
+            lblWallet.BackColor = Color.Transparent;
+            lblWallet.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblWallet.ForeColor = Color.White;
+            lblWallet.LinkBehavior = LinkBehavior.NeverUnderline;
+            lblWallet.LinkColor = Color.White;
+            lblWallet.Location = new Point(21, 154);
+            lblWallet.Margin = new Padding(2, 0, 2, 0);
+            lblWallet.Name = "lblWallet";
+            lblWallet.Size = new Size(151, 21);
+            lblWallet.TabIndex = 6;
+            lblWallet.TabStop = true;
+            lblWallet.Text = "Main Wallet (USD)";
+            lblWallet.VisitedLinkColor = Color.FromArgb(32, 34, 37);
             // 
-            // label16
+            // lblnum
             // 
-            label16.AutoSize = true;
-            label16.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            label16.ForeColor = SystemColors.ButtonHighlight;
-            label16.Location = new Point(21, 79);
-            label16.Margin = new Padding(2, 0, 2, 0);
-            label16.Name = "label16";
-            label16.Size = new Size(191, 30);
-            label16.TabIndex = 3;
-            label16.Text = "•••• •••• •••• 9042";
+            lblnum.AutoSize = true;
+            lblnum.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblnum.ForeColor = SystemColors.ButtonHighlight;
+            lblnum.Location = new Point(21, 79);
+            lblnum.Margin = new Padding(2, 0, 2, 0);
+            lblnum.Name = "lblnum";
+            lblnum.Size = new Size(191, 30);
+            lblnum.TabIndex = 3;
+            lblnum.Text = "•••• •••• •••• 9042";
             // 
-            // label17
+            // lblHolder
             // 
-            label17.AutoSize = true;
-            label17.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            label17.ForeColor = SystemColors.ButtonHighlight;
-            label17.Location = new Point(21, 29);
-            label17.Margin = new Padding(2, 0, 2, 0);
-            label17.Name = "label17";
-            label17.Size = new Size(159, 25);
-            label17.TabIndex = 3;
-            label17.Text = "Everyday Virtual";
+            lblHolder.AutoSize = true;
+            lblHolder.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblHolder.ForeColor = SystemColors.ButtonHighlight;
+            lblHolder.Location = new Point(21, 29);
+            lblHolder.Margin = new Padding(2, 0, 2, 0);
+            lblHolder.Name = "lblHolder";
+            lblHolder.Size = new Size(159, 25);
+            lblHolder.TabIndex = 3;
+            lblHolder.Text = "Everyday Virtual";
             // 
             // label5
             // 
@@ -474,17 +485,36 @@
             label4.TabIndex = 3;
             label4.Text = "EXPIRES";
             // 
-            // label18
+            // lblType
             // 
-            label18.AutoSize = true;
-            label18.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label18.ForeColor = Color.LightGray;
-            label18.Location = new Point(21, 14);
-            label18.Margin = new Padding(2, 0, 2, 0);
-            label18.Name = "label18";
-            label18.Size = new Size(92, 15);
-            label18.TabIndex = 3;
-            label18.Text = "VIRTUAL CARD";
+            lblType.AutoSize = true;
+            lblType.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblType.ForeColor = Color.LightGray;
+            lblType.Location = new Point(21, 14);
+            lblType.Margin = new Padding(2, 0, 2, 0);
+            lblType.Name = "lblType";
+            lblType.Size = new Size(92, 15);
+            lblType.TabIndex = 3;
+            lblType.Text = "VIRTUAL CARD";
+            // 
+            // txtExpiry
+            // 
+            txtExpiry.FillColor = Color.FromArgb(247, 249, 252);
+            txtExpiry.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            txtExpiry.ForeColor = Color.White;
+            txtExpiry.Location = new Point(528, 25);
+            txtExpiry.Margin = new Padding(4, 5, 4, 5);
+            txtExpiry.MinimumSize = new Size(1, 10);
+            txtExpiry.Name = "txtExpiry";
+            txtExpiry.Padding = new Padding(4, 3, 4, 3);
+            txtExpiry.RectColor = Color.White;
+            txtExpiry.ShowText = false;
+            txtExpiry.Size = new Size(58, 18);
+            txtExpiry.TabIndex = 25;
+            txtExpiry.Text = "08 / 29";
+            txtExpiry.TextAlignment = ContentAlignment.MiddleLeft;
+            txtExpiry.Watermark = "";
+            txtExpiry.TextChanged += txtExpiry_TextChanged;
             // 
             // uiContextMenuStrip1
             // 
@@ -679,17 +709,15 @@
         private Label label14;
         private Label label15;
         private Customcontrol.RoundedPanel CardPanel;
-        private ReaLTaiizor.Controls.LinkLabelEdit linkLabelEdit2;
-        private Label label16;
-        private Label label17;
-        private Label label18;
+        private ReaLTaiizor.Controls.LinkLabelEdit lblWallet;
+        private Label lblnum;
+        private Label lblHolder;
+        private Label lblType;
         private Sunny.UI.UIButton FreezeCardBtn;
         private Sunny.UI.UITextBox DailySpendtxt;
         private Sunny.UI.UIButton Showdetail_btn;
-        private Sunny.UI.UITextBox uiTextBox1;
         private Label label5;
         private Label label4;
-        private Sunny.UI.UITextBox uiTextBox2;
         private Sunny.UI.UIContextMenuStrip uiContextMenuStrip1;
         private Sunny.UI.UIPanel uiPanel1;
         private Sunny.UI.UIButton uiButton12;
@@ -701,5 +729,9 @@
         private PictureBox pictureBox2;
         private Sunny.UI.UIButton CreateCard_BTN;
         private FlowLayoutPanel flowCards;
+        private Label labelexpire;
+        private Label lblcvv;
+        private Sunny.UI.UITextBox uiTextBox2;
+        private Sunny.UI.UITextBox txtExpiry;
     }
 }

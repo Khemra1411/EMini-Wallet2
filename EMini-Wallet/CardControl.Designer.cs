@@ -49,6 +49,8 @@
             label5 = new Label();
             label4 = new Label();
             lblType = new Label();
+            lblcvv = new Label();
+            labelexpire = new Label();
             roundedPanel1.SuspendLayout();
             CardPanel.SuspendLayout();
             SuspendLayout();
@@ -56,7 +58,9 @@
             // roundedPanel1
             // 
             roundedPanel1.BackColor = Color.White;
+            roundedPanel1.Controls.Add(uiTextBox2);
             roundedPanel1.Controls.Add(Showdetail_btn);
+            roundedPanel1.Controls.Add(uiTextBox1);
             roundedPanel1.Controls.Add(FreezeCardBtn);
             roundedPanel1.Controls.Add(DailySpendtxt);
             roundedPanel1.Controls.Add(Dailyspend_trackbar);
@@ -73,6 +77,7 @@
             roundedPanel1.Name = "roundedPanel1";
             roundedPanel1.Size = new Size(516, 453);
             roundedPanel1.TabIndex = 12;
+            roundedPanel1.Paint += roundedPanel1_Paint;
             // 
             // Showdetail_btn
             // 
@@ -113,6 +118,7 @@
             FreezeCardBtn.TabIndex = 22;
             FreezeCardBtn.Text = "Freeze card";
             FreezeCardBtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            FreezeCardBtn.Click += FreezeCardBtn_Click;
             // 
             // DailySpendtxt
             // 
@@ -152,6 +158,7 @@
             Dailyspend_trackbar.Value = 0;
             Dailyspend_trackbar.ValueDivison = ReaLTaiizor.Controls.DungeonTrackBar.ValueDivisor.By1;
             Dailyspend_trackbar.ValueToSet = 0F;
+            Dailyspend_trackbar.ValueChanged += Dailyspend_trackbar_ValueChanged_1;
             // 
             // International_PaymentToggle
             // 
@@ -272,9 +279,9 @@
             // CardPanel
             // 
             CardPanel.BackColor = Color.FromArgb(24, 57, 86);
-            CardPanel.Controls.Add(uiTextBox2);
-            CardPanel.Controls.Add(uiTextBox1);
+            CardPanel.Controls.Add(lblcvv);
             CardPanel.Controls.Add(lblWallet);
+            CardPanel.Controls.Add(labelexpire);
             CardPanel.Controls.Add(lblNumber);
             CardPanel.Controls.Add(lblHolder);
             CardPanel.Controls.Add(label5);
@@ -288,15 +295,14 @@
             // 
             // uiTextBox2
             // 
-            uiTextBox2.FillColor = Color.FromArgb(24, 57, 86);
             uiTextBox2.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiTextBox2.ForeColor = Color.White;
-            uiTextBox2.Location = new Point(362, 158);
+            uiTextBox2.Location = new Point(457, 236);
             uiTextBox2.Margin = new Padding(4, 5, 4, 5);
             uiTextBox2.MinimumSize = new Size(1, 10);
             uiTextBox2.Name = "uiTextBox2";
             uiTextBox2.Padding = new Padding(4, 3, 4, 3);
-            uiTextBox2.RectColor = Color.FromArgb(28, 53, 94);
+            uiTextBox2.RectColor = Color.White;
             uiTextBox2.ShowText = false;
             uiTextBox2.Size = new Size(36, 18);
             uiTextBox2.TabIndex = 26;
@@ -306,15 +312,14 @@
             // 
             // uiTextBox1
             // 
-            uiTextBox1.FillColor = Color.FromArgb(24, 57, 86);
             uiTextBox1.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiTextBox1.ForeColor = Color.White;
-            uiTextBox1.Location = new Point(293, 158);
+            uiTextBox1.Location = new Point(454, 208);
             uiTextBox1.Margin = new Padding(4, 5, 4, 5);
             uiTextBox1.MinimumSize = new Size(1, 10);
             uiTextBox1.Name = "uiTextBox1";
             uiTextBox1.Padding = new Padding(4, 3, 4, 3);
-            uiTextBox1.RectColor = Color.FromArgb(28, 53, 94);
+            uiTextBox1.RectColor = Color.White;
             uiTextBox1.ShowText = false;
             uiTextBox1.Size = new Size(58, 18);
             uiTextBox1.TabIndex = 25;
@@ -400,6 +405,28 @@
             lblType.TabIndex = 3;
             lblType.Text = "VIRTUAL CARD";
             // 
+            // lblcvv
+            // 
+            lblcvv.AutoSize = true;
+            lblcvv.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+            lblcvv.ForeColor = Color.White;
+            lblcvv.Location = new Point(365, 160);
+            lblcvv.Name = "lblcvv";
+            lblcvv.Size = new Size(22, 15);
+            lblcvv.TabIndex = 28;
+            lblcvv.Text = "***";
+            // 
+            // labelexpire
+            // 
+            labelexpire.AutoSize = true;
+            labelexpire.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+            labelexpire.ForeColor = Color.White;
+            labelexpire.Location = new Point(296, 158);
+            labelexpire.Name = "labelexpire";
+            labelexpire.Size = new Size(46, 15);
+            labelexpire.TabIndex = 29;
+            labelexpire.Text = "25 / 30";
+            // 
             // CardControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -438,5 +465,7 @@
         private Label label5;
         private Label label4;
         private Label lblType;
+        private Label lblcvv;
+        private Label labelexpire;
     }
 }
