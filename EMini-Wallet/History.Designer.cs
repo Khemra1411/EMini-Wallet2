@@ -30,7 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(History));
             uiPanel1 = new Sunny.UI.UIPanel();
-            roundedPictureBox1 = new EMini_Wallet.Customcontrol.RoundedPictureBox();
             uiButton12 = new Sunny.UI.UIButton();
             uiButton4 = new Sunny.UI.UIButton();
             uiButton3 = new Sunny.UI.UIButton();
@@ -49,12 +48,13 @@
             uiButton5 = new Sunny.UI.UIButton();
             uiLabel3 = new Sunny.UI.UILabel();
             uiLabel2 = new Sunny.UI.UILabel();
+            roundedPictureBox1 = new EMini_Wallet.Customcontrol.RoundedPictureBox();
             uiPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)roundedPictureBox1).BeginInit();
             uiPanel2.SuspendLayout();
             uiPanel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTransactions).BeginInit();
             uiPanel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)roundedPictureBox1).BeginInit();
             SuspendLayout();
             // 
             // uiPanel1
@@ -81,17 +81,6 @@
             uiPanel1.Text = null;
             uiPanel1.TextAlignment = ContentAlignment.MiddleCenter;
             uiPanel1.Click += uiPanel1_Click;
-            // 
-            // roundedPictureBox1
-            // 
-            roundedPictureBox1.CornerRadius = 8;
-            roundedPictureBox1.Image = (Image)resources.GetObject("roundedPictureBox1.Image");
-            roundedPictureBox1.Location = new Point(25, 47);
-            roundedPictureBox1.Name = "roundedPictureBox1";
-            roundedPictureBox1.Size = new Size(46, 46);
-            roundedPictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
-            roundedPictureBox1.TabIndex = 27;
-            roundedPictureBox1.TabStop = false;
             // 
             // uiButton12
             // 
@@ -430,6 +419,17 @@
             uiLabel2.TabIndex = 3;
             uiLabel2.Text = "History";
             // 
+            // roundedPictureBox1
+            // 
+            roundedPictureBox1.CornerRadius = 8;
+            roundedPictureBox1.Image = (Image)resources.GetObject("roundedPictureBox1.Image");
+            roundedPictureBox1.Location = new Point(25, 47);
+            roundedPictureBox1.Name = "roundedPictureBox1";
+            roundedPictureBox1.Size = new Size(46, 46);
+            roundedPictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            roundedPictureBox1.TabIndex = 27;
+            roundedPictureBox1.TabStop = false;
+            // 
             // History
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -443,11 +443,11 @@
             Text = "History";
             Load += History_Load;
             uiPanel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)roundedPictureBox1).EndInit();
             uiPanel2.ResumeLayout(false);
             uiPanel4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvTransactions).EndInit();
             uiPanel3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)roundedPictureBox1).EndInit();
             ResumeLayout(false);
         }
 

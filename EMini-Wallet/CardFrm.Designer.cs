@@ -79,7 +79,7 @@
             bigLabel1.AutoSize = true;
             bigLabel1.BackColor = Color.Transparent;
             bigLabel1.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            bigLabel1.ForeColor = Color.FromArgb(28, 53, 94);
+            bigLabel1.ForeColor = Color.Black;
             bigLabel1.Location = new Point(16, 59);
             bigLabel1.Margin = new Padding(2, 0, 2, 0);
             bigLabel1.Name = "bigLabel1";
