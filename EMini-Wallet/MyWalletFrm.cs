@@ -9,7 +9,6 @@ public partial class MyWalletFrm : Form, IPage
 
     public MyWalletFrm() => InitializeComponent();
 
-
     private void SetRoundedCorners(int radius)
     {
         var path = new GraphicsPath();
@@ -28,6 +27,9 @@ public partial class MyWalletFrm : Form, IPage
     {
         store = navigation.Store;
         navigation.ConnectMenu(uiButton7, uiButton6, uiButton5, uiButton4, uiButton12);
+        AddWallet_Btn.Click += (_, _) => Open(new Addwallet());
+        depositbtn.Click += depositbtn_Click;
+        uiButton2.Click += uiButton2_Click;
         uiButton1.Click += (_, _) => Open(new Withdraw(), wallets[0].Id);
         WalletUI.Watch(this, Reload);
     }
@@ -37,15 +39,21 @@ public partial class MyWalletFrm : Form, IPage
         SetRoundedCorners(20);
         label3.Text = "Manage the wallets linked to your account.";
         MainWallet_Panel.Visible = false;
+        // Match the form's scaling instead of inheriting the panel's larger font.
+        flowWallets.Font = Font;
         uiTextBox1.ReadOnly = true;
         uiTextBox1.Width = MainWallet_Panel.Width - 2 * uiTextBox1.Left;
         uiLabel1.Width = uiLabel2.Width = uiButton3.Left - uiLabel2.Left - 8;
-        flowWallets.AutoScroll = true;
     }
+
 
     private void Reload()
     {
-        var latest = store.Wallets();
+        DisplayWallets(store.Wallets());
+    }
+
+    internal void DisplayWallets(List<Wallet> latest)
+    {
         if (wallets.SequenceEqual(latest)) return;
         wallets = latest;
         while (flowWallets.Controls.Count > 0) flowWallets.Controls[0].Dispose();
@@ -55,9 +63,10 @@ public partial class MyWalletFrm : Form, IPage
         uiLabel1.Text = main.Name;
         uiLabel2.Text = $"{main.Currency} · {main.Number}";
         uiTextBox1.Text = WalletControl.FormatBalance(main);
-        foreach (var wallet in wallets.Skip(1))
+        // The store returns wallets in creation order. Keep the main wallet fixed.
+        foreach (var wallet in wallets.Skip(1).Reverse())
         {
-            var tile = new WalletControl { Margin = Padding.Empty };
+            var tile = new WalletControl { Margin = new Padding(0, 0, 0, 6) };
             tile.Bind(wallet, dialog => Open(dialog, wallet.Id));
             flowWallets.Controls.Add(tile);
         }
@@ -66,9 +75,8 @@ public partial class MyWalletFrm : Form, IPage
     private void Open(Form dialog, int? walletId = null) =>
         WalletUI.ActionDialog(this, store, dialog, Reload, walletId);
 
-    private void depositbtn_Click(object sender, EventArgs e) => Open(new Deposit(), wallets[0].Id);
-    private void uiButton2_Click(object sender, EventArgs e) => Open(new Send(), wallets[0].Id);
-    private void uiButton8_Click(object sender, EventArgs e) => Open(new Addwallet());
+    private void depositbtn_Click(object? sender, EventArgs e) => Open(new Deposit(), wallets[0].Id);
+    private void uiButton2_Click(object? sender, EventArgs e) => Open(new Send(), wallets[0].Id);
 
     private void uiButton8_Click_1(object sender, EventArgs e)
     {

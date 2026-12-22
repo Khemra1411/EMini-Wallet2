@@ -57,7 +57,7 @@
             MainWallet_Panel.Controls.Add(depositbtn);
             MainWallet_Panel.FillColor = Color.White;
             MainWallet_Panel.Font = new Font("Microsoft Sans Serif", 12F);
-            MainWallet_Panel.Location = new Point(-6, -3);
+            MainWallet_Panel.Location = new Point(0, 0);
             MainWallet_Panel.Margin = new Padding(4, 5, 4, 5);
             MainWallet_Panel.MinimumSize = new Size(1, 1);
             MainWallet_Panel.Name = "MainWallet_Panel";
@@ -194,8 +194,7 @@
             // 
             // WalletControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             Controls.Add(MainWallet_Panel);
             Name = "WalletControl";
             Size = new Size(492, 229);

@@ -156,116 +156,12 @@ namespace EMini_Wallet
             chart1.Series.Add(spending);
         }
 
-        private void btnDeposit_Click2_Click(object sender, EventArgs e)
-        {
-
-            using (var overlay = new Form())
-            {
-                overlay.FormBorderStyle = FormBorderStyle.None;
-                overlay.BackColor = Color.Black;
-                overlay.Opacity = 0.5;
-                overlay.ShowInTaskbar = false;
-                overlay.StartPosition = FormStartPosition.Manual;
-                overlay.Bounds = this.Bounds;          // cover the dashboard
-                overlay.Show(this);
-
-                using (var f = new Deposit())
-                {
-                    if (f.ShowDialog(overlay) == DialogResult.OK)
-                    {
-                        // save and refresh
-                    }
-                }
-            }
-        }
-
-        private void uiButton8_Click(object sender, EventArgs e)
-        {
-            using (var overlay = new Form())
-            {
-                overlay.FormBorderStyle = FormBorderStyle.None;
-                overlay.BackColor = Color.Black;
-                overlay.Opacity = 0.5;
-                overlay.ShowInTaskbar = false;
-                overlay.StartPosition = FormStartPosition.Manual;
-                overlay.Bounds = this.Bounds;          // cover the dashboard
-                overlay.Show(this);
-
-                using (var f = new Send())
-                {
-                    if (f.ShowDialog(overlay) == DialogResult.OK)
-                    {
-                        // save and refresh
-                    }
-                }
-            }
-        }
-
-        private void btnSend_Click2_Click(object sender, EventArgs e)
-        {
-            using (var overlay = new Form())
-            {
-                overlay.FormBorderStyle = FormBorderStyle.None;
-                overlay.BackColor = Color.Black;
-                overlay.Opacity = 0.5;
-                overlay.ShowInTaskbar = false;
-                overlay.StartPosition = FormStartPosition.Manual;
-                overlay.Bounds = this.Bounds;          // cover the dashboard
-                overlay.Show(this);
-
-                using (var f = new Send())
-                {
-                    if (f.ShowDialog(overlay) == DialogResult.OK)
-                    {
-                        // save and refresh
-                    }
-                }
-            }
-        }
-
-        private void btnWithdrawal_Click_Click(object sender, EventArgs e)
-        {
-            using (var overlay = new Form())
-            {
-                overlay.FormBorderStyle = FormBorderStyle.None;
-                overlay.BackColor = Color.Black;
-                overlay.Opacity = 0.5;
-                overlay.ShowInTaskbar = false;
-                overlay.StartPosition = FormStartPosition.Manual;
-                overlay.Bounds = this.Bounds;          // cover the dashboard
-                overlay.Show(this);
-
-                using (var f = new Withdraw())
-                {
-                    if (f.ShowDialog(overlay) == DialogResult.OK)
-                    {
-                        // save and refresh
-                    }
-                }
-            }
-        }
-
-        private void btnAddcard_Click_Click(object sender, EventArgs e)
-        {
-            using (var overlay = new Form())
-            {
-                overlay.FormBorderStyle = FormBorderStyle.None;
-                overlay.BackColor = Color.Black;
-                overlay.Opacity = 0.5;
-                overlay.ShowInTaskbar = false;
-                overlay.StartPosition = FormStartPosition.Manual;
-                overlay.Bounds = this.Bounds;          // cover the dashboard
-                overlay.Show(this);
-
-                using (var f = new Addwallet())
-                {
-                    if (f.ShowDialog(overlay) == DialogResult.OK)
-                    {
-                        // save and refresh
-                    }
-                }
-            }
-        }
+        private void btnDeposit_Click2_Click(object sender, EventArgs e) => ShowAction(new Deposit());
+        private void btnDeposit_Click_Click(object sender, EventArgs e) => ShowAction(new Deposit());
+        private void uiButton8_Click(object sender, EventArgs e) => ShowAction(new Send());
+        private void btnSend_Click2_Click(object sender, EventArgs e) => ShowAction(new Send());
+        private void btnWithdrawal_Click_Click(object sender, EventArgs e) => ShowAction(new Withdraw());
+        private void btnAddwallet_Click_Click(object sender, EventArgs e) => ShowAction(new Addwallet());
 
         private void chart1_Click(object sender, EventArgs e)
         {
@@ -294,28 +190,6 @@ namespace EMini_Wallet
 
         }
 
-        private void uiButton12_Click(object sender, EventArgs e)
-        {
-            using (var overlay = new Form())
-            {
-                overlay.FormBorderStyle = FormBorderStyle.None;
-                overlay.BackColor = Color.Black;
-                overlay.Opacity = 0.5;
-                overlay.ShowInTaskbar = false;
-                overlay.StartPosition = FormStartPosition.Manual;
-                overlay.Bounds = this.Bounds;          // cover the dashboard
-                overlay.Show(this);
-
-                using (var f = new LogOutFrm())
-                {
-                    if (f.ShowDialog(overlay) == DialogResult.OK)
-                    {
-                        // save and refresh
-                    }
-                }
-            }
-        }
-
         private void uiPanel1_Click_1(object sender, EventArgs e)
         {
 
@@ -329,7 +203,6 @@ namespace EMini_Wallet
         private void uiLabel1_Click(object sender, EventArgs e) { }
         private void uiLabel3_Click(object sender, EventArgs e) { }
         private void uiLabel18_Click(object sender, EventArgs e) { }
-        private void btnDeposit_Click_Click(object sender, EventArgs e) { }
 
         private void uiButton2_Click(object sender, EventArgs e)
         {

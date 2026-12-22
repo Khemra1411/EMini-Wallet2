@@ -85,6 +85,7 @@
             LogOutBtn.TabIndex = 24;
             LogOutBtn.Text = "Log out";
             LogOutBtn.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            LogOutBtn.Click += LogOutBtn_Click;
             // 
             // uiButton1
             // 

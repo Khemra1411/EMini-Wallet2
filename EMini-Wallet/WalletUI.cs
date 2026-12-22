@@ -84,8 +84,14 @@ internal static class WalletUI
             });
             if (saved)
             {
-                MessageBox.Show(page, "Saved to Mini_Ewallet.", "PayPocket");
                 Try(page, refresh);
+                if (dialog is Addwallet { InitialDeposit: 0 })
+                    MessageBox.Show(page, "Wallet created.", "PayPocket");
+                while (store.NextNotification() is { } notice)
+                {
+                    string action = notice.Type == "Withdraw" ? "Withdrawal" : notice.Type;
+                    MessageBox.Show(page, $"{action} completed for {notice.Amount:N2} {notice.Currency}.", "PayPocket");
+                }
             }
         }
     }

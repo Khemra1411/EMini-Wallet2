@@ -250,7 +250,6 @@
             btnlogin.Text = "Log in";
             btnlogin.TipsFont = new Font("Microsoft Sans Serif", 9F);
             btnlogin.TipsForeColor = Color.MediumBlue;
-            btnlogin.Click += btnlogin_Click;
             // 
             // sbtnsignup
             // 

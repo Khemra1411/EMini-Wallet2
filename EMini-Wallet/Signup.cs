@@ -52,13 +52,6 @@ namespace EMini_Wallet
 
         }
 
-        private void btnlogin_Click(object sender, EventArgs e)
-        {
-            Login login = new Login();
-            login.Show();
-            this.Hide();
-        }
-
         private void uiButton1_Click(object sender, EventArgs e)
         {
             this.Close();

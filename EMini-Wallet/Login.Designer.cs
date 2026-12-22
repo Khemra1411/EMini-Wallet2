@@ -125,7 +125,6 @@
             Lbtnsignup.Text = "Create one";
             Lbtnsignup.TipsFont = new Font("Microsoft Sans Serif", 9F);
             Lbtnsignup.TipsForeColor = Color.MediumBlue;
-            Lbtnsignup.Click += Lbtnsignup_Click;
             // 
             // Lbtnlogin
             // 

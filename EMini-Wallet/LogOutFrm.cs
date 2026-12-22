@@ -39,7 +39,7 @@ namespace EMini_Wallet
 
         private void uiButton1_Click(object sender, EventArgs e)
         {
-            this.Close();
+            DialogResult = DialogResult.Cancel;
         }
 
         private void LogOutFrm_Load(object sender, EventArgs e)
@@ -49,7 +49,12 @@ namespace EMini_Wallet
 
         private void CancelBtn_Click(object sender, EventArgs e)
         {
+            DialogResult = DialogResult.Cancel;
+        }
 
+        private void LogOutBtn_Click(object sender, EventArgs e)
+        {
+            DialogResult = DialogResult.OK;
         }
     }
 }

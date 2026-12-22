@@ -53,7 +53,6 @@ internal sealed class Navigation : ApplicationContext
         logout.Click += (_, _) =>
         {
             using var dialog = new LogOutFrm();
-            dialog.ConnectButtons();
             if (DialogHelper.ShowWithDim(MainForm!, dialog) == DialogResult.OK)
             {
                 Store = null!;
@@ -76,32 +75,28 @@ public partial class Login : IPage
 
 public partial class Signup : IPage
 {
+    private readonly Sunny.UI.UITextBox email = new()
+    {
+        Name = "stxtemail", Watermark = "Email address", MaxLength = 50, TabIndex = 0
+    };
+
+    internal void RegisterAccount() =>
+        WalletStore.Register(stxtname.Text, stxtphonenum.Text, email.Text, stxtpin.Text, stxtconfirmpin.Text);
+
     void IPage.Connect(Navigation navigation)
     {
         uiLabel8.Visible = false;
         uiLabel7.Top = 5;
-        var email = new Sunny.UI.UITextBox
-        {
-            Bounds = new Rectangle(stxtname.Left, uiLabel7.Bottom + 4, stxtname.Width, stxtname.Height),
-            Watermark = "Email address", Font = stxtname.Font, MaxLength = 50, TabIndex = 0
-        };
+        email.Bounds = new Rectangle(stxtname.Left, uiLabel7.Bottom + 4, stxtname.Width, stxtname.Height);
+        email.Font = stxtname.Font;
         uiPanel4.Controls.Add(email);
         email.BringToFront();
         btnlogin.Click += (_, _) => navigation.Open<Login>();
         sbtnsignup.Click += (_, _) => WalletUI.Try(this, () =>
         {
-            WalletStore.Register(stxtname.Text, stxtphonenum.Text, email.Text, stxtpin.Text, stxtconfirmpin.Text);
+            RegisterAccount();
             MessageBox.Show(this, "Account created with a USD wallet. Log in to continue.");
             navigation.Open<Login>();
         });
-    }
-}
-
-public partial class LogOutFrm
-{
-    internal void ConnectButtons()
-    {
-        CancelBtn.Click += (_, _) => DialogResult = DialogResult.Cancel;
-        LogOutBtn.Click += (_, _) => DialogResult = DialogResult.OK;
     }
 }

@@ -20,9 +20,15 @@ internal record ActivityRow(int WalletId, string Wallet, string Currency, DateTi
 internal record Card(int Id, int WalletId, string Label, string Type, string Digits, string Status,
     decimal Limit, bool Online, bool International, DateTime Expiry);
 
+internal record TransactionNotice(string Type, decimal Amount, string Currency);
+
 internal sealed class WalletStore(Account account)
 {
     public Account User => account;
+    private readonly Queue<TransactionNotice> notifications = new();
+
+    internal TransactionNotice? NextNotification() =>
+        notifications.TryDequeue(out var notice) ? notice : null;
 
     // All commands in a write operation enlist in the same transaction.
     private static T Run<T>(Func<SqlConnection, T> action)
@@ -138,18 +144,21 @@ internal sealed class WalletStore(Account account)
     {
         if (name.Trim().Length is 0 or > 50 || currency is not ("USD" or "KHR"))
             throw new ArgumentException("Choose a currency and a wallet name up to 50 characters.");
-        Run(db =>
+        var openingDeposit = Run(db =>
         {
             int id = InsertWallet(db, User.Id, name.Trim(), currency);
-            if (initial != 0) Post(db, id, "Deposit", initial, "", "Opening deposit", null);
-            return id;
+            return initial == 0 ? null : Post(db, id, "Deposit", initial, "", "Opening deposit", null);
         });
+        if (openingDeposit != null) notifications.Enqueue(openingDeposit);
     }
 
     internal void Move(int walletId, string type, decimal amount, string recipient, string note, int? method = null)
-        => Run(db => Post(db, walletId, type, amount, recipient.Trim(), note.Trim(), method));
+    {
+        var notice = Run(db => Post(db, walletId, type, amount, recipient.Trim(), note.Trim(), method));
+        notifications.Enqueue(notice);
+    }
 
-    private long Post(SqlConnection db, int walletId, string type, decimal amount, string recipient,
+    private TransactionNotice Post(SqlConnection db, int walletId, string type, decimal amount, string recipient,
         string note, int? method)
     {
         if (amount <= 0 || amount > 9999999999999999.99m || decimal.Round(amount,2) != amount)
@@ -207,7 +216,7 @@ internal sealed class WalletStore(Account account)
         }
         if (from.HasValue) Apply(from.Value,-amount);
         if (to.HasValue) Apply(to.Value,amount);
-        return id;
+        return new TransactionNotice(type, amount, currency);
     }
 
     internal List<Card> Cards() => Read("""

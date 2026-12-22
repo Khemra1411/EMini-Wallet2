@@ -102,7 +102,6 @@
             uiButton12.Text = "Log out";
             uiButton12.TipsFont = new Font("Microsoft Sans Serif", 9F);
             uiButton12.TipsForeColor = Color.Transparent;
-            uiButton12.Click += uiButton12_Click;
             // 
             // uiButton4
             // 

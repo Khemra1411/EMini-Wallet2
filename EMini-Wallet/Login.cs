@@ -67,13 +67,6 @@ namespace EMini_Wallet
             btnTogglePin_Click.Symbol = isPinVisible ? 61552 : 61550;
         }
 
-        private void Lbtnsignup_Click(object sender, EventArgs e)
-        {
-            Signup signupForm = new Signup();
-            signupForm.ShowDialog();
-            this.Hide();
-        }
-
         private void uiButton1_Click(object sender, EventArgs e)
         {
             this.Close();

@@ -42,7 +42,7 @@
             uiButton12 = new Sunny.UI.UIButton();
             uiPanel2 = new Sunny.UI.UIPanel();
             uiButton8 = new Sunny.UI.UIButton();
-            flowWallets = new Sunny.UI.UIFlowLayoutPanel();
+            flowWallets = new FlowLayoutPanel();
             uiPanel3 = new Sunny.UI.UIPanel();
             AddWallet_Btn = new Sunny.UI.UIButton();
             label4 = new Label();
@@ -77,6 +77,7 @@
             // 
             uiContextMenuStrip1.BackColor = Color.FromArgb(243, 249, 255);
             uiContextMenuStrip1.Font = new Font("Microsoft Sans Serif", 12F);
+            uiContextMenuStrip1.ImageScalingSize = new Size(24, 24);
             uiContextMenuStrip1.Name = "uiContextMenuStrip1";
             uiContextMenuStrip1.Size = new Size(61, 4);
             // 
@@ -203,12 +204,12 @@
             uiPanel1.FillColor = Color.FromArgb(28, 53, 94);
             uiPanel1.Font = new Font("Microsoft Sans Serif", 12F);
             uiPanel1.Location = new Point(0, 0);
-            uiPanel1.Margin = new Padding(4, 5, 4, 5);
-            uiPanel1.MaximumSize = new Size(300, 0);
-            uiPanel1.MinimumSize = new Size(200, 0);
+            uiPanel1.Margin = new Padding(6, 8, 6, 8);
+            uiPanel1.MaximumSize = new Size(429, 0);
+            uiPanel1.MinimumSize = new Size(286, 0);
             uiPanel1.Name = "uiPanel1";
             uiPanel1.RectColor = Color.Transparent;
-            uiPanel1.Size = new Size(252, 637);
+            uiPanel1.Size = new Size(360, 1062);
             uiPanel1.TabIndex = 7;
             uiPanel1.Text = null;
             uiPanel1.TextAlignment = ContentAlignment.MiddleCenter;
@@ -244,12 +245,12 @@
             uiPanel2.Controls.Add(label2);
             uiPanel2.FillColor = Color.WhiteSmoke;
             uiPanel2.Font = new Font("Microsoft Sans Serif", 12F);
-            uiPanel2.Location = new Point(253, 0);
-            uiPanel2.Margin = new Padding(4, 5, 4, 5);
-            uiPanel2.MinimumSize = new Size(1, 1);
+            uiPanel2.Location = new Point(361, 0);
+            uiPanel2.Margin = new Padding(6, 8, 6, 8);
+            uiPanel2.MinimumSize = new Size(1, 2);
             uiPanel2.Name = "uiPanel2";
             uiPanel2.RectColor = Color.Transparent;
-            uiPanel2.Size = new Size(1095, 637);
+            uiPanel2.Size = new Size(1564, 1062);
             uiPanel2.TabIndex = 8;
             uiPanel2.Text = null;
             uiPanel2.TextAlignment = ContentAlignment.MiddleCenter;
@@ -274,23 +275,15 @@
             // 
             // flowWallets
             // 
-            flowWallets.AutoScroll = false;
+            flowWallets.AutoScroll = true;
             flowWallets.BackColor = Color.Transparent;
-            flowWallets.FillColor = Color.White;
             flowWallets.FlowDirection = FlowDirection.TopDown;
-            flowWallets.Font = new Font("Microsoft Sans Serif", 12F);
             flowWallets.Location = new Point(49, 385);
             flowWallets.Margin = new Padding(4, 5, 4, 5);
             flowWallets.MinimumSize = new Size(1, 1);
             flowWallets.Name = "flowWallets";
-            flowWallets.Padding = new Padding(2);
-            flowWallets.Radius = 16;
-            flowWallets.RectColor = Color.Gray;
-            flowWallets.ShowText = false;
-            flowWallets.Size = new Size(491, 226);
+            flowWallets.Size = new Size(520, 238);
             flowWallets.TabIndex = 29;
-            flowWallets.Text = null;
-            flowWallets.TextAlignment = ContentAlignment.MiddleCenter;
             flowWallets.WrapContents = false;
             // 
             // uiPanel3
@@ -337,7 +330,7 @@
             label4.Location = new Point(133, 132);
             label4.Margin = new Padding(2, 0, 2, 0);
             label4.Name = "label4";
-            label4.Size = new Size(251, 21);
+            label4.Size = new Size(386, 32);
             label4.TabIndex = 1;
             label4.Text = "Create a wallet in another currency";
             // 
@@ -350,7 +343,7 @@
             label1.Location = new Point(183, 111);
             label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
-            label1.Size = new Size(128, 21);
+            label1.Size = new Size(196, 32);
             label1.TabIndex = 1;
             label1.Text = "Add a new wallet";
             // 
@@ -524,7 +517,7 @@
             label3.Location = new Point(47, 93);
             label3.Margin = new Padding(2, 0, 2, 0);
             label3.Name = "label3";
-            label3.Size = new Size(266, 17);
+            label3.Size = new Size(398, 28);
             label3.TabIndex = 25;
             label3.Text = "Manager the wallet linked to your account";
             // 
@@ -537,21 +530,20 @@
             label2.Location = new Point(42, 59);
             label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
-            label2.Size = new Size(136, 32);
+            label2.Size = new Size(200, 48);
             label2.TabIndex = 26;
             label2.Text = "My wallets";
             // 
             // MyWalletFrm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 249, 252);
-            ClientSize = new Size(1347, 637);
+            ClientSize = new Size(1924, 1062);
             Controls.Add(uiPanel2);
             Controls.Add(uiPanel1);
             ForeColor = Color.Blue;
             FormBorderStyle = FormBorderStyle.None;
-            Margin = new Padding(2);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "MyWalletFrm";
@@ -582,7 +574,7 @@
         private Sunny.UI.UIButton uiButton12;
         private Sunny.UI.UIPanel uiPanel2;
         private Sunny.UI.UIButton uiButton8;
-        private Sunny.UI.UIFlowLayoutPanel flowWallets;
+        private FlowLayoutPanel flowWallets;
         private Sunny.UI.UIPanel uiPanel3;
         private Sunny.UI.UIButton AddWallet_Btn;
         private Label label4;

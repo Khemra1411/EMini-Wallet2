@@ -153,7 +153,6 @@
             uiButton12.Text = "Log out";
             uiButton12.TipsFont = new Font("Microsoft Sans Serif", 9F);
             uiButton12.TipsForeColor = Color.Transparent;
-            uiButton12.Click += uiButton12_Click;
             // 
             // uiButton4
             // 
@@ -536,7 +535,7 @@
             btnAddwallet_Click.TabIndex = 1;
             btnAddwallet_Click.Text = "Add Wallet";
             btnAddwallet_Click.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            btnAddwallet_Click.Click += btnAddcard_Click_Click;
+            btnAddwallet_Click.Click += btnAddwallet_Click_Click;
             // 
             // btnWithdrawal_Click
             // 

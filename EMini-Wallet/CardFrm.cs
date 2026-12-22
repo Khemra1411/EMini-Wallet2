@@ -55,8 +55,9 @@ public partial class CardFrm : Form, IPage
         roundedPanel1.Visible = cards.Count > 0;
         if (cards.Count == 0) return;
 
+        Dictionary<int, Wallet> walletsById = wallets.ToDictionary(w => w.Id);
         var card = cards[0];
-        var wallet = wallets.Find(w => w.Id == card.WalletId);
+        var wallet = walletsById.GetValueOrDefault(card.WalletId);
         lblHolder.Text = card.Label;
         lblWallet.Text = wallet == null ? "Wallet unavailable" : $"{wallet.Name} ({wallet.Currency})";
         lblType.Text = card.Type.ToUpperInvariant() + " CARD";
@@ -68,7 +69,7 @@ public partial class CardFrm : Form, IPage
         foreach (var extra in cards.Skip(1))
         {
             var tile = new CardControl { Margin = Padding.Empty };
-            tile.Bind(extra, wallets.Find(w => w.Id == extra.WalletId), Change);
+            tile.Bind(extra, walletsById.GetValueOrDefault(extra.WalletId), Change);
             flowCards.Controls.Add(tile);
         }
     }
