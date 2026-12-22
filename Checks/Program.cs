@@ -20,7 +20,21 @@ internal static class Program
     }
 
     [STAThread]
-    static void Main()
+    static int Main()
+    {
+        try
+        {
+            RunChecks();
+            return 0;
+        }
+        catch (Exception error)
+        {
+            Console.Error.WriteLine(error);
+            return 1;
+        }
+    }
+
+    private static void RunChecks()
     {
         ApplicationConfiguration.Initialize();
         CheckWalletDisplay();
@@ -101,6 +115,48 @@ internal static class Program
             // Deliberately never complete the outer scope.
         }
         Check(Count("SELECT COUNT(*) FROM dbo.users WHERE email=@key",first)==0,"test data rolled back");
+
+        // A rejected operation aborts its ambient transaction. Give each case its own fixture.
+        void CheckRejected(string description, Func<WalletStore, Wallet, Action> arrange)
+        {
+            using var rollback = new TransactionScope(TransactionScopeOption.RequiresNew,
+                new TransactionOptions { IsolationLevel = IsolationLevel.ReadCommitted });
+            WalletStore.Register("Test", phone, first, "0123", "0123");
+            var store = WalletStore.Login(first, "0123");
+            var source = store.Wallets().Single();
+            store.Move(source.Id, "Deposit", 10, "", "");
+            var operation = arrange(store, source);
+            try { operation(); }
+            catch (ArgumentException)
+            {
+                Console.WriteLine($"Passed: rejected {description}");
+                return;
+            }
+            throw new Exception($"Unexpectedly accepted {description}");
+        }
+
+        CheckRejected("another user's wallet", (store, source) =>
+        {
+            WalletStore.Register("Other", "02" + phone, second, "4567", "4567");
+            var other = WalletStore.Login(second, "4567").Wallets().Single();
+            return () => store.Move(other.Id, "Deposit", 1, "", "");
+        });
+        CheckRejected("same wallet transfer", (store, source) =>
+            () => store.Move(source.Id, "Transfer", 1, source.Number, ""));
+        CheckRejected("fractional cent", (store, source) =>
+            () => store.Move(source.Id, "Deposit", 0.001m, "", ""));
+        CheckRejected("cross-currency transfer", (store, source) =>
+        {
+            store.AddWallet("Holiday", "KHR", 0);
+            var destination = store.Wallets().Last();
+            return () => store.Move(source.Id, "Transfer", 1, destination.Number, "");
+        });
+        CheckRejected("frozen card deposit", (store, source) =>
+        {
+            var id = store.Issue(source.Id, "Test", "Virtual", 50);
+            store.UpdateCard(store.Cards().Single() with { Status = "frozen" });
+            return () => store.Move(source.Id, "Deposit", 1, "", "", id);
+        });
     }
 
     private static void Click(Form form, string name)

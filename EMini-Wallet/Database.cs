@@ -9,7 +9,7 @@ namespace EMini_Wallet
 {
     internal class Database
     {
-        private const string ConnectionString =
+        private const string DefaultConnectionString =
             @"Server=DESKTOP-S9AMSQL\SQLEXPRESS;" +
             "Database=Mini_Ewallet;" +
             "Integrated Security=True;" +
@@ -18,7 +18,8 @@ namespace EMini_Wallet
 
         public static SqlConnection CreateConnection()
         {
-            return new SqlConnection(ConnectionString);
+            var configured = Environment.GetEnvironmentVariable("EMINI_WALLET_CONNECTION_STRING");
+            return new SqlConnection(string.IsNullOrWhiteSpace(configured) ? DefaultConnectionString : configured);
         }
     }
 }

@@ -14,6 +14,7 @@
     <InternalsVisibleTo Include="Checks" />
     <PackageReference Include="Bootstrap.Switch" Version="3.3.4" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="ReaLTaiizor" Version="3.8.2.1" />
     <PackageReference Include="SunnyUI" Version="3.9.9" />
     <PackageReference Include="WinForms.DataVisualization" Version="1.10.2" />
