@@ -8,14 +8,14 @@ using System.Windows.Forms;
 
 namespace EMini_Wallet
 {
-   
+
     public partial class Signup : Form
     {
         public Signup()
         {
             InitializeComponent();
         }
-      
+
         private bool isPinVisible = false;
 
         private void btnTogglePin_Click_Click(object sender, EventArgs e)
@@ -42,12 +42,24 @@ namespace EMini_Wallet
 
         private void stxtconfirmpin_TextChanged(object sender, EventArgs e)
         {
-         
+
         }
 
         private void stxtpin_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnlogin_Click(object sender, EventArgs e)
+        {
+            Login login = new Login();
+            login.Show();
+            this.Hide();
+        }
+
+        private void uiButton1_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

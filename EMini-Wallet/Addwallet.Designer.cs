@@ -47,7 +47,8 @@
             // 
             btnConfirm_Click.BackColor = Color.Transparent;
             btnConfirm_Click.FillColor = Color.FromArgb(28, 53, 94);
-            btnConfirm_Click.FillHoverColor = Color.MediumBlue;
+            btnConfirm_Click.FillHoverColor = Color.LightSlateGray;
+            btnConfirm_Click.FillPressColor = Color.LightSlateGray;
             btnConfirm_Click.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnConfirm_Click.Location = new Point(239, 339);
             btnConfirm_Click.MinimumSize = new Size(1, 1);
@@ -65,14 +66,18 @@
             btnCancel_Click.BackColor = Color.Transparent;
             btnCancel_Click.FillColor = Color.White;
             btnCancel_Click.FillHoverColor = Color.WhiteSmoke;
+            btnCancel_Click.FillPressColor = Color.WhiteSmoke;
             btnCancel_Click.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnCancel_Click.ForeColor = Color.FromArgb(28, 53, 94);
             btnCancel_Click.ForeHoverColor = Color.FromArgb(28, 53, 94);
-            btnCancel_Click.Location = new Point(128, 339);
+            btnCancel_Click.ForePressColor = Color.FromArgb(28, 53, 94);
+            btnCancel_Click.Location = new Point(128, 355);
             btnCancel_Click.MinimumSize = new Size(1, 1);
             btnCancel_Click.Name = "btnCancel_Click";
             btnCancel_Click.Radius = 16;
             btnCancel_Click.RectColor = Color.Gainsboro;
+            btnCancel_Click.RectHoverColor = Color.Gainsboro;
+            btnCancel_Click.RectPressColor = Color.Gainsboro;
             btnCancel_Click.Size = new Size(105, 39);
             btnCancel_Click.TabIndex = 35;
             btnCancel_Click.Text = "Cancel";

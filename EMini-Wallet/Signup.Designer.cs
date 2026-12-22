@@ -31,14 +31,15 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Signup));
             panel1 = new Panel();
             uiPanel1 = new Sunny.UI.UIPanel();
+            roundedPictureBox1 = new EMini_Wallet.Customcontrol.RoundedPictureBox();
             uiLabel6 = new Sunny.UI.UILabel();
             uiLabel5 = new Sunny.UI.UILabel();
             uiLabel4 = new Sunny.UI.UILabel();
             uiLabel3 = new Sunny.UI.UILabel();
             uiLabel2 = new Sunny.UI.UILabel();
-            roundedPictureBox1 = new EMini_Wallet.Customcontrol.RoundedPictureBox();
             uiLabel1 = new Sunny.UI.UILabel();
             uiPanel4 = new Sunny.UI.UIPanel();
+            uiButton1 = new Sunny.UI.UIButton();
             btnlogin = new Sunny.UI.UIButton();
             sbtnsignup = new Sunny.UI.UIButton();
             stxtphonenum = new Sunny.UI.UITextBox();
@@ -75,12 +76,12 @@
             // uiPanel1
             // 
             uiPanel1.BackColor = Color.FromArgb(28, 53, 94);
+            uiPanel1.Controls.Add(roundedPictureBox1);
             uiPanel1.Controls.Add(uiLabel6);
             uiPanel1.Controls.Add(uiLabel5);
             uiPanel1.Controls.Add(uiLabel4);
             uiPanel1.Controls.Add(uiLabel3);
             uiPanel1.Controls.Add(uiLabel2);
-            uiPanel1.Controls.Add(roundedPictureBox1);
             uiPanel1.Controls.Add(uiLabel1);
             uiPanel1.FillColor = Color.Transparent;
             uiPanel1.FillColor2 = Color.Transparent;
@@ -88,16 +89,27 @@
             uiPanel1.Font = new Font("Microsoft Sans Serif", 12F);
             uiPanel1.ForeColor = Color.DodgerBlue;
             uiPanel1.ForeDisableColor = Color.FromArgb(255, 128, 0);
-            uiPanel1.Location = new Point(-3, -4);
+            uiPanel1.Location = new Point(0, 0);
             uiPanel1.Margin = new Padding(4, 5, 4, 5);
             uiPanel1.MinimumSize = new Size(1, 1);
             uiPanel1.Name = "uiPanel1";
             uiPanel1.Radius = 20;
             uiPanel1.RectColor = Color.Transparent;
-            uiPanel1.Size = new Size(396, 462);
+            uiPanel1.Size = new Size(404, 456);
             uiPanel1.TabIndex = 2;
             uiPanel1.Text = null;
             uiPanel1.TextAlignment = ContentAlignment.MiddleCenter;
+            // 
+            // roundedPictureBox1
+            // 
+            roundedPictureBox1.CornerRadius = 8;
+            roundedPictureBox1.Image = (Image)resources.GetObject("roundedPictureBox1.Image");
+            roundedPictureBox1.Location = new Point(35, 28);
+            roundedPictureBox1.Name = "roundedPictureBox1";
+            roundedPictureBox1.Size = new Size(46, 46);
+            roundedPictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            roundedPictureBox1.TabIndex = 27;
+            roundedPictureBox1.TabStop = false;
             // 
             // uiLabel6
             // 
@@ -154,24 +166,13 @@
             uiLabel2.TabIndex = 3;
             uiLabel2.Text = "Simple, secure";
             // 
-            // roundedPictureBox1
-            // 
-            roundedPictureBox1.CornerRadius = 8;
-            roundedPictureBox1.Image = (Image)resources.GetObject("roundedPictureBox1.Image");
-            roundedPictureBox1.Location = new Point(47, 28);
-            roundedPictureBox1.Name = "roundedPictureBox1";
-            roundedPictureBox1.Size = new Size(34, 38);
-            roundedPictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
-            roundedPictureBox1.TabIndex = 2;
-            roundedPictureBox1.TabStop = false;
-            // 
             // uiLabel1
             // 
             uiLabel1.BackColor = Color.Transparent;
             uiLabel1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiLabel1.ForeColor = Color.Gold;
             uiLabel1.ImageAlign = ContentAlignment.MiddleLeft;
-            uiLabel1.Location = new Point(87, 37);
+            uiLabel1.Location = new Point(87, 40);
             uiLabel1.Name = "uiLabel1";
             uiLabel1.Size = new Size(100, 23);
             uiLabel1.TabIndex = 1;
@@ -180,6 +181,7 @@
             // uiPanel4
             // 
             uiPanel4.BackColor = Color.Transparent;
+            uiPanel4.Controls.Add(uiButton1);
             uiPanel4.Controls.Add(btnlogin);
             uiPanel4.Controls.Add(sbtnsignup);
             uiPanel4.Controls.Add(stxtphonenum);
@@ -196,44 +198,73 @@
             uiPanel4.FillColor = Color.White;
             uiPanel4.FillDisableColor = Color.Transparent;
             uiPanel4.Font = new Font("Microsoft Sans Serif", 12F);
-            uiPanel4.Location = new Point(392, -4);
+            uiPanel4.Location = new Point(405, 0);
             uiPanel4.Margin = new Padding(4, 5, 4, 5);
             uiPanel4.MinimumSize = new Size(1, 1);
             uiPanel4.Name = "uiPanel4";
             uiPanel4.Radius = 20;
             uiPanel4.RectColor = Color.Transparent;
             uiPanel4.RectDisableColor = Color.Transparent;
-            uiPanel4.Size = new Size(415, 462);
+            uiPanel4.Size = new Size(396, 454);
             uiPanel4.TabIndex = 3;
             uiPanel4.Text = null;
             uiPanel4.TextAlignment = ContentAlignment.MiddleCenter;
+            // 
+            // uiButton1
+            // 
+            uiButton1.BackColor = Color.Transparent;
+            uiButton1.BackgroundImage = (Image)resources.GetObject("uiButton1.BackgroundImage");
+            uiButton1.BackgroundImageLayout = ImageLayout.Stretch;
+            uiButton1.FillColor = Color.Transparent;
+            uiButton1.Font = new Font("Microsoft Sans Serif", 12F);
+            uiButton1.Location = new Point(346, 18);
+            uiButton1.MinimumSize = new Size(1, 1);
+            uiButton1.Name = "uiButton1";
+            uiButton1.RectColor = Color.Transparent;
+            uiButton1.RectHoverColor = Color.WhiteSmoke;
+            uiButton1.RectPressColor = Color.WhiteSmoke;
+            uiButton1.Size = new Size(25, 25);
+            uiButton1.TabIndex = 31;
+            uiButton1.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            uiButton1.Click += uiButton1_Click;
             // 
             // btnlogin
             // 
             btnlogin.FillColor = Color.Transparent;
             btnlogin.FillDisableColor = Color.Transparent;
+            btnlogin.FillHoverColor = Color.Transparent;
+            btnlogin.FillPressColor = Color.Transparent;
             btnlogin.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnlogin.ForeColor = Color.Navy;
+            btnlogin.ForeColor = Color.FromArgb(28, 53, 94);
+            btnlogin.ForeHoverColor = Color.LightSlateGray;
+            btnlogin.ForePressColor = Color.LightSlateGray;
             btnlogin.Location = new Point(230, 416);
             btnlogin.MinimumSize = new Size(1, 1);
             btnlogin.Name = "btnlogin";
             btnlogin.RectColor = Color.White;
+            btnlogin.RectHoverColor = Color.White;
+            btnlogin.RectPressColor = Color.White;
             btnlogin.Size = new Size(47, 20);
             btnlogin.TabIndex = 4;
             btnlogin.Text = "Log in";
             btnlogin.TipsFont = new Font("Microsoft Sans Serif", 9F);
             btnlogin.TipsForeColor = Color.MediumBlue;
+            btnlogin.Click += btnlogin_Click;
             // 
             // sbtnsignup
             // 
             sbtnsignup.FillColor = Color.FromArgb(28, 53, 94);
             sbtnsignup.FillColor2 = Color.FromArgb(255, 128, 0);
+            sbtnsignup.FillHoverColor = Color.LightSlateGray;
+            sbtnsignup.FillPressColor = Color.LightSlateGray;
             sbtnsignup.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             sbtnsignup.Location = new Point(71, 368);
             sbtnsignup.MinimumSize = new Size(1, 1);
             sbtnsignup.Name = "sbtnsignup";
             sbtnsignup.Radius = 15;
             sbtnsignup.RectColor = Color.WhiteSmoke;
+            sbtnsignup.RectHoverColor = Color.WhiteSmoke;
+            sbtnsignup.RectPressColor = Color.WhiteSmoke;
             sbtnsignup.Size = new Size(298, 42);
             sbtnsignup.TabIndex = 5;
             sbtnsignup.Text = "Sign up";
@@ -443,7 +474,9 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(panel1);
+            FormBorderStyle = FormBorderStyle.None;
             Name = "Signup";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Signup";
             panel1.ResumeLayout(false);
             uiPanel1.ResumeLayout(false);
@@ -463,7 +496,6 @@
         private Sunny.UI.UILabel uiLabel4;
         private Sunny.UI.UILabel uiLabel3;
         private Sunny.UI.UILabel uiLabel2;
-        private Customcontrol.RoundedPictureBox roundedPictureBox1;
         private Sunny.UI.UILabel uiLabel1;
         private Sunny.UI.UIPanel uiPanel4;
         private Sunny.UI.UIButton btnlogin;
@@ -481,5 +513,7 @@
         private Sunny.UI.UILabel uiLabel9;
         private Sunny.UI.UISymbolButton btnTogglePin_Click;
         private Sunny.UI.UISymbolButton uiSymbolButton1;
+        private Customcontrol.RoundedPictureBox roundedPictureBox1;
+        private Sunny.UI.UIButton uiButton1;
     }
 }

@@ -12,7 +12,7 @@ namespace EMini_Wallet.Customcontrol
             [Category("Custom Appearance")]
             [Description("Controls the corner radius.")]
             [DefaultValue(20)]
-            public int CornerRadius { get; set; } = 8;
+            public int CornerRadius { get; set; } = 16;
 
             public RoundedPictureBox()
             {

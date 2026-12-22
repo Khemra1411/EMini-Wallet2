@@ -49,13 +49,16 @@
             // 
             btnIssueCard.BackColor = Color.Transparent;
             btnIssueCard.FillColor = Color.FromArgb(28, 53, 94);
-            btnIssueCard.FillHoverColor = Color.MediumBlue;
+            btnIssueCard.FillHoverColor = Color.LightSlateGray;
+            btnIssueCard.FillPressColor = Color.LightSlateGray;
             btnIssueCard.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnIssueCard.Location = new Point(239, 338);
             btnIssueCard.MinimumSize = new Size(1, 1);
             btnIssueCard.Name = "btnIssueCard";
             btnIssueCard.Radius = 16;
             btnIssueCard.RectColor = Color.WhiteSmoke;
+            btnIssueCard.RectHoverColor = Color.WhiteSmoke;
+            btnIssueCard.RectPressColor = Color.WhiteSmoke;
             btnIssueCard.Size = new Size(144, 39);
             btnIssueCard.TabIndex = 46;
             btnIssueCard.Text = "Issue card";
@@ -67,6 +70,7 @@
             Canel_btn.BackColor = Color.Transparent;
             Canel_btn.FillColor = Color.White;
             Canel_btn.FillHoverColor = Color.WhiteSmoke;
+            Canel_btn.FillPressColor = Color.WhiteSmoke;
             Canel_btn.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             Canel_btn.ForeColor = Color.FromArgb(28, 53, 94);
             Canel_btn.ForeHoverColor = Color.FromArgb(28, 53, 94);
@@ -75,6 +79,9 @@
             Canel_btn.Name = "Canel_btn";
             Canel_btn.Radius = 16;
             Canel_btn.RectColor = Color.Gainsboro;
+            Canel_btn.RectDisableColor = Color.Gainsboro;
+            Canel_btn.RectHoverColor = Color.Gainsboro;
+            Canel_btn.RectPressColor = Color.Gainsboro;
             Canel_btn.Size = new Size(105, 39);
             Canel_btn.TabIndex = 47;
             Canel_btn.Text = "Cancel";
@@ -140,7 +147,7 @@
             uiLabel4.Name = "uiLabel4";
             uiLabel4.Size = new Size(247, 22);
             uiLabel4.TabIndex = 41;
-            uiLabel4.Text = "Wallet name";
+            uiLabel4.Text = "Card label";
             // 
             // uiLabel3
             // 
@@ -150,7 +157,7 @@
             uiLabel3.Name = "uiLabel3";
             uiLabel3.Size = new Size(119, 23);
             uiLabel3.TabIndex = 42;
-            uiLabel3.Text = "From wallet";
+            uiLabel3.Text = "Link wallet";
             // 
             // uiPanel1
             // 

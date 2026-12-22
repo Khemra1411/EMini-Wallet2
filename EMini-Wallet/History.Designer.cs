@@ -30,13 +30,12 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(History));
             uiPanel1 = new Sunny.UI.UIPanel();
-            uiButton12 = new Sunny.UI.UIButton();
+            btnLogout_Click = new Sunny.UI.UIButton();
             uiButton4 = new Sunny.UI.UIButton();
             uiButton3 = new Sunny.UI.UIButton();
             uiButton2 = new Sunny.UI.UIButton();
             uiButton1 = new Sunny.UI.UIButton();
             uiLabel1 = new Sunny.UI.UILabel();
-            pictureBox2 = new PictureBox();
             uiPanel2 = new Sunny.UI.UIPanel();
             uiButton6 = new Sunny.UI.UIButton();
             uiPanel4 = new Sunny.UI.UIPanel();
@@ -49,24 +48,25 @@
             uiButton5 = new Sunny.UI.UIButton();
             uiLabel3 = new Sunny.UI.UILabel();
             uiLabel2 = new Sunny.UI.UILabel();
+            roundedPictureBox1 = new EMini_Wallet.Customcontrol.RoundedPictureBox();
             uiPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             uiPanel2.SuspendLayout();
             uiPanel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTransactions).BeginInit();
             uiPanel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)roundedPictureBox1).BeginInit();
             SuspendLayout();
             // 
             // uiPanel1
             // 
             uiPanel1.BackColor = Color.FromArgb(28, 53, 94);
-            uiPanel1.Controls.Add(uiButton12);
+            uiPanel1.Controls.Add(roundedPictureBox1);
+            uiPanel1.Controls.Add(btnLogout_Click);
             uiPanel1.Controls.Add(uiButton4);
             uiPanel1.Controls.Add(uiButton3);
             uiPanel1.Controls.Add(uiButton2);
             uiPanel1.Controls.Add(uiButton1);
             uiPanel1.Controls.Add(uiLabel1);
-            uiPanel1.Controls.Add(pictureBox2);
             uiPanel1.Dock = DockStyle.Left;
             uiPanel1.FillColor = Color.FromArgb(28, 53, 94);
             uiPanel1.Font = new Font("Microsoft Sans Serif", 12F);
@@ -80,26 +80,29 @@
             uiPanel1.TabIndex = 3;
             uiPanel1.Text = null;
             uiPanel1.TextAlignment = ContentAlignment.MiddleCenter;
+            uiPanel1.Click += uiPanel1_Click;
             // 
-            // uiButton12
+            // btnLogout_Click
             // 
-            uiButton12.FillColor = Color.FromArgb(28, 53, 94);
-            uiButton12.FillHoverColor = Color.Gold;
-            uiButton12.FillPressColor = Color.Gold;
-            uiButton12.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            uiButton12.ForeHoverColor = Color.FromArgb(28, 53, 94);
-            uiButton12.ForePressColor = Color.FromArgb(28, 53, 94);
-            uiButton12.Location = new Point(0, 552);
-            uiButton12.MinimumSize = new Size(1, 1);
-            uiButton12.Name = "uiButton12";
-            uiButton12.Radius = 15;
-            uiButton12.RectColor = Color.Transparent;
-            uiButton12.RectHoverColor = Color.Transparent;
-            uiButton12.Size = new Size(252, 40);
-            uiButton12.TabIndex = 8;
-            uiButton12.Text = "Log out";
-            uiButton12.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            uiButton12.TipsForeColor = Color.Transparent;
+            btnLogout_Click.FillColor = Color.FromArgb(28, 53, 94);
+            btnLogout_Click.FillHoverColor = Color.Gold;
+            btnLogout_Click.FillPressColor = Color.Gold;
+            btnLogout_Click.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLogout_Click.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            btnLogout_Click.ForePressColor = Color.FromArgb(28, 53, 94);
+            btnLogout_Click.Location = new Point(0, 552);
+            btnLogout_Click.MinimumSize = new Size(1, 1);
+            btnLogout_Click.Name = "btnLogout_Click";
+            btnLogout_Click.Radius = 15;
+            btnLogout_Click.RectColor = Color.Transparent;
+            btnLogout_Click.RectHoverColor = Color.Transparent;
+            btnLogout_Click.RectPressColor = Color.Transparent;
+            btnLogout_Click.Size = new Size(252, 40);
+            btnLogout_Click.TabIndex = 8;
+            btnLogout_Click.Text = "Log out";
+            btnLogout_Click.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            btnLogout_Click.TipsForeColor = Color.Transparent;
+            btnLogout_Click.Click += uiButton12_Click;
             // 
             // uiButton4
             // 
@@ -115,6 +118,7 @@
             uiButton4.Radius = 15;
             uiButton4.RectColor = Color.Transparent;
             uiButton4.RectHoverColor = Color.Transparent;
+            uiButton4.RectPressColor = Color.Transparent;
             uiButton4.Size = new Size(252, 40);
             uiButton4.TabIndex = 8;
             uiButton4.Text = "Card";
@@ -136,6 +140,7 @@
             uiButton3.Radius = 15;
             uiButton3.RectColor = Color.Transparent;
             uiButton3.RectHoverColor = Color.Transparent;
+            uiButton3.RectPressColor = Color.Transparent;
             uiButton3.Size = new Size(252, 40);
             uiButton3.TabIndex = 8;
             uiButton3.Text = "History";
@@ -156,6 +161,7 @@
             uiButton2.Radius = 15;
             uiButton2.RectColor = Color.Transparent;
             uiButton2.RectHoverColor = Color.Transparent;
+            uiButton2.RectPressColor = Color.Transparent;
             uiButton2.Size = new Size(252, 40);
             uiButton2.TabIndex = 8;
             uiButton2.Text = "My Wallet";
@@ -176,6 +182,7 @@
             uiButton1.Radius = 15;
             uiButton1.RectColor = Color.Transparent;
             uiButton1.RectHoverColor = Color.Transparent;
+            uiButton1.RectPressColor = Color.Transparent;
             uiButton1.Size = new Size(252, 40);
             uiButton1.TabIndex = 8;
             uiButton1.Text = "Dashboard";
@@ -192,17 +199,6 @@
             uiLabel1.Size = new Size(127, 35);
             uiLabel1.TabIndex = 7;
             uiLabel1.Text = "PayPocket";
-            // 
-            // pictureBox2
-            // 
-            pictureBox2.BackgroundImageLayout = ImageLayout.Stretch;
-            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
-            pictureBox2.Location = new Point(25, 47);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(41, 41);
-            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox2.TabIndex = 6;
-            pictureBox2.TabStop = false;
             // 
             // uiPanel2
             // 
@@ -420,37 +416,47 @@
             uiLabel2.TabIndex = 3;
             uiLabel2.Text = "History";
             // 
+            // roundedPictureBox1
+            // 
+            roundedPictureBox1.CornerRadius = 8;
+            roundedPictureBox1.Image = (Image)resources.GetObject("roundedPictureBox1.Image");
+            roundedPictureBox1.Location = new Point(25, 47);
+            roundedPictureBox1.Name = "roundedPictureBox1";
+            roundedPictureBox1.Size = new Size(46, 46);
+            roundedPictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            roundedPictureBox1.TabIndex = 27;
+            roundedPictureBox1.TabStop = false;
+            // 
             // History
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1347, 637);
-            Controls.Add(uiPanel2);
             Controls.Add(uiPanel1);
+            Controls.Add(uiPanel2);
             FormBorderStyle = FormBorderStyle.None;
             Name = "History";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "History";
             Load += History_Load;
             uiPanel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             uiPanel2.ResumeLayout(false);
             uiPanel4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvTransactions).EndInit();
             uiPanel3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)roundedPictureBox1).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
         private Sunny.UI.UIPanel uiPanel1;
-        private Sunny.UI.UIButton uiButton12;
+        private Sunny.UI.UIButton btnLogout_Click;
         private Sunny.UI.UIButton uiButton4;
         private Sunny.UI.UIButton uiButton3;
         private Sunny.UI.UIButton uiButton2;
         private Sunny.UI.UIButton uiButton1;
         private Sunny.UI.UILabel uiLabel1;
-        private PictureBox pictureBox2;
         private Sunny.UI.UIPanel uiPanel2;
         private Sunny.UI.UIButton uiButton5;
         private Sunny.UI.UILabel uiLabel3;
@@ -463,5 +469,6 @@
         private Sunny.UI.UIPanel uiPanel4;
         private DataGridView dgvTransactions;
         private Sunny.UI.UIButton uiButton6;
+        private Customcontrol.RoundedPictureBox roundedPictureBox1;
     }
 }

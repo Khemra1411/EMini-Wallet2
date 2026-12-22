@@ -52,7 +52,7 @@ namespace EMini_Wallet
 
         private void ltxtpin_TextChanged(object sender, EventArgs e)
         {
-          
+
         }
 
         private void uiSymbolButton1_Click(object sender, EventArgs e)
@@ -64,6 +64,23 @@ namespace EMini_Wallet
 
             // Swap icon between eye (61550) and eye-slash (61552)
             btnTogglePin_Click.Symbol = isPinVisible ? 61552 : 61550;
+        }
+
+        private void Lbtnsignup_Click(object sender, EventArgs e)
+        {
+            Signup signupForm = new Signup();
+            signupForm.ShowDialog();
+            this.Hide();
+        }
+
+        private void uiButton1_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void uiLabel4_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -225,14 +225,18 @@
             btnCancel_Click.BackColor = Color.Transparent;
             btnCancel_Click.FillColor = Color.White;
             btnCancel_Click.FillHoverColor = Color.WhiteSmoke;
+            btnCancel_Click.FillPressColor = Color.WhiteSmoke;
             btnCancel_Click.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnCancel_Click.ForeColor = Color.FromArgb(28, 53, 94);
             btnCancel_Click.ForeHoverColor = Color.FromArgb(28, 53, 94);
+            btnCancel_Click.ForePressColor = Color.FromArgb(28, 53, 94);
             btnCancel_Click.Location = new Point(138, 375);
             btnCancel_Click.MinimumSize = new Size(1, 1);
             btnCancel_Click.Name = "btnCancel_Click";
             btnCancel_Click.Radius = 16;
             btnCancel_Click.RectColor = Color.Gainsboro;
+            btnCancel_Click.RectHoverColor = Color.Gainsboro;
+            btnCancel_Click.RectPressColor = Color.Gainsboro;
             btnCancel_Click.Size = new Size(105, 39);
             btnCancel_Click.TabIndex = 7;
             btnCancel_Click.Text = "Cancel";
@@ -243,13 +247,16 @@
             // 
             btnConfirm_Click.BackColor = Color.Transparent;
             btnConfirm_Click.FillColor = Color.FromArgb(28, 53, 94);
-            btnConfirm_Click.FillHoverColor = Color.MediumBlue;
+            btnConfirm_Click.FillHoverColor = Color.LightSlateGray;
+            btnConfirm_Click.FillPressColor = Color.LightSlateGray;
             btnConfirm_Click.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnConfirm_Click.Location = new Point(249, 375);
             btnConfirm_Click.MinimumSize = new Size(1, 1);
             btnConfirm_Click.Name = "btnConfirm_Click";
             btnConfirm_Click.Radius = 16;
             btnConfirm_Click.RectColor = Color.WhiteSmoke;
+            btnConfirm_Click.RectHoverColor = Color.WhiteSmoke;
+            btnConfirm_Click.RectPressColor = Color.WhiteSmoke;
             btnConfirm_Click.Size = new Size(144, 39);
             btnConfirm_Click.TabIndex = 7;
             btnConfirm_Click.Text = "Confirm Deposit";
