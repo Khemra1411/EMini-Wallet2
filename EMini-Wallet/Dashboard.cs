@@ -39,6 +39,7 @@ namespace EMini_Wallet
 
         private void Dashboard_Load(object sender, EventArgs e)
         {
+            SetRoundedCorners(20);
             uiLabel3.Visible = false;
             uiLabel4.Text = "Total balance";
             uiLabel16.Text = "Quick actions";
@@ -321,13 +322,27 @@ namespace EMini_Wallet
         }
         private void uiButton11_Click(object sender, EventArgs e)
         {
-            History history = new History();
-            history.Show();
-            this.Hide();
+            //History history = new History();
+            //history.Show();
+            //this.Hide();
         }
         private void uiLabel1_Click(object sender, EventArgs e) { }
         private void uiLabel3_Click(object sender, EventArgs e) { }
         private void uiLabel18_Click(object sender, EventArgs e) { }
         private void btnDeposit_Click_Click(object sender, EventArgs e) { }
+
+        private void uiButton2_Click(object sender, EventArgs e)
+        {
+            //MyWalletFrm myWalletFrm = new MyWalletFrm();
+            //myWalletFrm.Show();
+            //this.Hide();
+        }
+
+        private void uiButton4_Click(object sender, EventArgs e)
+        {
+            //CardFrm cardFrm = new CardFrm();
+            //cardFrm.Show();
+            //this.Hide();
+        }
     }   // closes class Dashboard
 }       // closes namespace EMini_Wallet

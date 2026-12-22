@@ -14,6 +14,7 @@ namespace EMini_Wallet
         public Login()
         {
             InitializeComponent();
+            btnTogglePin_Click.BringToFront();
         }
 
         private void uiPanel1_Click(object sender, EventArgs e)
@@ -79,6 +80,11 @@ namespace EMini_Wallet
         }
 
         private void uiLabel4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void uiPanel4_Click(object sender, EventArgs e)
         {
 
         }

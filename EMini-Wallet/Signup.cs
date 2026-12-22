@@ -14,6 +14,8 @@ namespace EMini_Wallet
         public Signup()
         {
             InitializeComponent();
+            btnTogglePin_Click.BringToFront();
+            btnTogglePin_Click1.BringToFront();
         }
 
         private bool isPinVisible = false;
@@ -60,6 +62,11 @@ namespace EMini_Wallet
         private void uiButton1_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void uiPanel4_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

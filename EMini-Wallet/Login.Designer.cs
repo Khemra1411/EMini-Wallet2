@@ -84,6 +84,7 @@
             uiPanel4.TabIndex = 3;
             uiPanel4.Text = null;
             uiPanel4.TextAlignment = ContentAlignment.MiddleCenter;
+            uiPanel4.Click += uiPanel4_Click;
             // 
             // uiButton1
             // 
@@ -236,6 +237,7 @@
             // btnTogglePin_Click
             // 
             btnTogglePin_Click.Anchor = AnchorStyles.Right;
+            btnTogglePin_Click.BackColor = Color.Transparent;
             btnTogglePin_Click.Cursor = Cursors.Hand;
             btnTogglePin_Click.FillColor = Color.WhiteSmoke;
             btnTogglePin_Click.FillColor2 = Color.FromArgb(110, 190, 40);
@@ -248,13 +250,15 @@
             btnTogglePin_Click.MinimumSize = new Size(1, 1);
             btnTogglePin_Click.Name = "btnTogglePin_Click";
             btnTogglePin_Click.RectColor = Color.WhiteSmoke;
-            btnTogglePin_Click.RectHoverColor = Color.FromArgb(139, 203, 83);
-            btnTogglePin_Click.RectPressColor = Color.FromArgb(88, 152, 32);
+            btnTogglePin_Click.RectHoverColor = Color.WhiteSmoke;
+            btnTogglePin_Click.RectPressColor = Color.WhiteSmoke;
             btnTogglePin_Click.RectSelectedColor = Color.FromArgb(88, 152, 32);
             btnTogglePin_Click.Size = new Size(19, 19);
             btnTogglePin_Click.Style = Sunny.UI.UIStyle.Custom;
             btnTogglePin_Click.Symbol = 61550;
             btnTogglePin_Click.SymbolColor = Color.DimGray;
+            btnTogglePin_Click.SymbolHoverColor = Color.DimGray;
+            btnTogglePin_Click.SymbolPressColor = Color.DimGray;
             btnTogglePin_Click.TabIndex = 3;
             btnTogglePin_Click.TipsFont = new Font("Microsoft Sans Serif", 9F);
             btnTogglePin_Click.Click += uiSymbolButton1_Click;

@@ -47,7 +47,7 @@
             stxtconfirmpin = new Sunny.UI.UITextBox();
             btnTogglePin_Click = new Sunny.UI.UISymbolButton();
             stxtpin = new Sunny.UI.UITextBox();
-            uiSymbolButton1 = new Sunny.UI.UISymbolButton();
+            btnTogglePin_Click1 = new Sunny.UI.UISymbolButton();
             uiLabel9 = new Sunny.UI.UILabel();
             uiLabel10 = new Sunny.UI.UILabel();
             stxtname = new Sunny.UI.UITextBox();
@@ -209,6 +209,7 @@
             uiPanel4.TabIndex = 3;
             uiPanel4.Text = null;
             uiPanel4.TextAlignment = ContentAlignment.MiddleCenter;
+            uiPanel4.Click += uiPanel4_Click;
             // 
             // uiButton1
             // 
@@ -333,20 +334,22 @@
             btnTogglePin_Click.MinimumSize = new Size(1, 1);
             btnTogglePin_Click.Name = "btnTogglePin_Click";
             btnTogglePin_Click.RectColor = Color.WhiteSmoke;
-            btnTogglePin_Click.RectHoverColor = Color.FromArgb(139, 203, 83);
-            btnTogglePin_Click.RectPressColor = Color.FromArgb(88, 152, 32);
+            btnTogglePin_Click.RectHoverColor = Color.WhiteSmoke;
+            btnTogglePin_Click.RectPressColor = Color.WhiteSmoke;
             btnTogglePin_Click.RectSelectedColor = Color.FromArgb(88, 152, 32);
             btnTogglePin_Click.Size = new Size(19, 19);
             btnTogglePin_Click.Style = Sunny.UI.UIStyle.Custom;
             btnTogglePin_Click.Symbol = 61550;
             btnTogglePin_Click.SymbolColor = Color.DimGray;
+            btnTogglePin_Click.SymbolHoverColor = Color.DimGray;
+            btnTogglePin_Click.SymbolPressColor = Color.DimGray;
             btnTogglePin_Click.TabIndex = 4;
             btnTogglePin_Click.TipsFont = new Font("Microsoft Sans Serif", 9F);
             btnTogglePin_Click.Click += btnTogglePin_Click_Click;
             // 
             // stxtpin
             // 
-            stxtpin.Controls.Add(uiSymbolButton1);
+            stxtpin.Controls.Add(btnTogglePin_Click1);
             stxtpin.FillColor = Color.WhiteSmoke;
             stxtpin.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             stxtpin.ImeMode = ImeMode.Disable;
@@ -365,31 +368,33 @@
             stxtpin.Watermark = "Enter 4-6 digits";
             stxtpin.TextChanged += stxtpin_TextChanged;
             // 
-            // uiSymbolButton1
+            // btnTogglePin_Click1
             // 
-            uiSymbolButton1.Anchor = AnchorStyles.Right;
-            uiSymbolButton1.Cursor = Cursors.Hand;
-            uiSymbolButton1.FillColor = Color.WhiteSmoke;
-            uiSymbolButton1.FillColor2 = Color.FromArgb(110, 190, 40);
-            uiSymbolButton1.FillHoverColor = Color.WhiteSmoke;
-            uiSymbolButton1.FillPressColor = Color.WhiteSmoke;
-            uiSymbolButton1.FillSelectedColor = Color.FromArgb(88, 152, 32);
-            uiSymbolButton1.Font = new Font("Microsoft Sans Serif", 12F);
-            uiSymbolButton1.LightColor = Color.FromArgb(245, 251, 241);
-            uiSymbolButton1.Location = new Point(273, 8);
-            uiSymbolButton1.MinimumSize = new Size(1, 1);
-            uiSymbolButton1.Name = "uiSymbolButton1";
-            uiSymbolButton1.RectColor = Color.WhiteSmoke;
-            uiSymbolButton1.RectHoverColor = Color.FromArgb(139, 203, 83);
-            uiSymbolButton1.RectPressColor = Color.FromArgb(88, 152, 32);
-            uiSymbolButton1.RectSelectedColor = Color.FromArgb(88, 152, 32);
-            uiSymbolButton1.Size = new Size(19, 19);
-            uiSymbolButton1.Style = Sunny.UI.UIStyle.Custom;
-            uiSymbolButton1.Symbol = 61550;
-            uiSymbolButton1.SymbolColor = Color.DimGray;
-            uiSymbolButton1.TabIndex = 4;
-            uiSymbolButton1.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            uiSymbolButton1.Click += uiSymbolButton1_Click;
+            btnTogglePin_Click1.Anchor = AnchorStyles.Right;
+            btnTogglePin_Click1.Cursor = Cursors.Hand;
+            btnTogglePin_Click1.FillColor = Color.WhiteSmoke;
+            btnTogglePin_Click1.FillColor2 = Color.FromArgb(110, 190, 40);
+            btnTogglePin_Click1.FillHoverColor = Color.WhiteSmoke;
+            btnTogglePin_Click1.FillPressColor = Color.WhiteSmoke;
+            btnTogglePin_Click1.FillSelectedColor = Color.FromArgb(88, 152, 32);
+            btnTogglePin_Click1.Font = new Font("Microsoft Sans Serif", 12F);
+            btnTogglePin_Click1.LightColor = Color.FromArgb(245, 251, 241);
+            btnTogglePin_Click1.Location = new Point(273, 8);
+            btnTogglePin_Click1.MinimumSize = new Size(1, 1);
+            btnTogglePin_Click1.Name = "btnTogglePin_Click1";
+            btnTogglePin_Click1.RectColor = Color.WhiteSmoke;
+            btnTogglePin_Click1.RectHoverColor = Color.WhiteSmoke;
+            btnTogglePin_Click1.RectPressColor = Color.WhiteSmoke;
+            btnTogglePin_Click1.RectSelectedColor = Color.FromArgb(88, 152, 32);
+            btnTogglePin_Click1.Size = new Size(19, 19);
+            btnTogglePin_Click1.Style = Sunny.UI.UIStyle.Custom;
+            btnTogglePin_Click1.Symbol = 61550;
+            btnTogglePin_Click1.SymbolColor = Color.DimGray;
+            btnTogglePin_Click1.SymbolHoverColor = Color.DimGray;
+            btnTogglePin_Click1.SymbolPressColor = Color.DimGray;
+            btnTogglePin_Click1.TabIndex = 4;
+            btnTogglePin_Click1.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            btnTogglePin_Click1.Click += uiSymbolButton1_Click;
             // 
             // uiLabel9
             // 
@@ -512,7 +517,7 @@
         private Sunny.UI.UITextBox stxtconfirmpin;
         private Sunny.UI.UILabel uiLabel9;
         private Sunny.UI.UISymbolButton btnTogglePin_Click;
-        private Sunny.UI.UISymbolButton uiSymbolButton1;
+        private Sunny.UI.UISymbolButton btnTogglePin_Click1;
         private Customcontrol.RoundedPictureBox roundedPictureBox1;
         private Sunny.UI.UIButton uiButton1;
     }

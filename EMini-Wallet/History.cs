@@ -39,7 +39,7 @@ namespace EMini_Wallet
         private void History_Load(object sender, EventArgs e)
         {
             SetupGrid();
-            dgvTransactions.Columns.Add("colNote","Note");
+            dgvTransactions.Columns.Add("colNote", "Note");
             dgvTransactions.DefaultCellStyle.Padding = new Padding(3);
             dgvTransactions.ColumnHeadersDefaultCellStyle.Padding = new Padding(3);
             foreach (DataGridViewColumn column in dgvTransactions.Columns) column.MinimumWidth = 110;
@@ -131,7 +131,7 @@ namespace EMini_Wallet
             {
                 var latest = navigation.Store.Wallets();
                 var history = navigation.Store.History();
-                if (latest.SequenceEqual(wallets) && history.SequenceEqual(rows) && uiComboBox1.Items.Count == wallets.Count+1) return;
+                if (latest.SequenceEqual(wallets) && history.SequenceEqual(rows) && uiComboBox1.Items.Count == wallets.Count + 1) return;
                 loading = true;
                 int index = uiComboBox1.SelectedIndex;
                 wallets = latest;
@@ -149,12 +149,12 @@ namespace EMini_Wallet
             var search = uiTextBox1.Text.Trim();
             foreach (var row in rows)
             {
-                if (uiComboBox1.SelectedIndex > 0 && wallets[uiComboBox1.SelectedIndex-1].Id != row.WalletId) continue;
-                if (uiComboBox2.SelectedIndex > 0 && !row.Type.Equals(uiComboBox2.Text,StringComparison.OrdinalIgnoreCase)) continue;
-                if (uiComboBox3.SelectedIndex > 0 && !row.Status.Equals(uiComboBox3.Text,StringComparison.OrdinalIgnoreCase)) continue;
-                if (!$"{row.Note} {row.Reference} {row.Type} {row.Wallet}".Contains(search,StringComparison.OrdinalIgnoreCase)) continue;
-                var i = dgvTransactions.Rows.Add(row.Date.ToString("yyyy-MM-dd HH:mm"),row.Reference,
-                    row.Wallet,row.Type,row.Amount,row.Status,row.Note);
+                if (uiComboBox1.SelectedIndex > 0 && wallets[uiComboBox1.SelectedIndex - 1].Id != row.WalletId) continue;
+                if (uiComboBox2.SelectedIndex > 0 && !row.Type.Equals(uiComboBox2.Text, StringComparison.OrdinalIgnoreCase)) continue;
+                if (uiComboBox3.SelectedIndex > 0 && !row.Status.Equals(uiComboBox3.Text, StringComparison.OrdinalIgnoreCase)) continue;
+                if (!$"{row.Note} {row.Reference} {row.Type} {row.Wallet}".Contains(search, StringComparison.OrdinalIgnoreCase)) continue;
+                var i = dgvTransactions.Rows.Add(row.Date.ToString("yyyy-MM-dd HH:mm"), row.Reference,
+                    row.Wallet, row.Type, row.Amount, row.Status, row.Note);
                 if (row.Delta > 0) dgvTransactions.Rows[i].Cells["colAmount"].Style.ForeColor = Color.SeaGreen;
             }
             dgvTransactions.ClearSelection();
@@ -171,14 +171,14 @@ namespace EMini_Wallet
             }
             try
             {
-                using var file = new StreamWriter(dialog.FileName,false,Encoding.UTF8);
+                using var file = new StreamWriter(dialog.FileName, false, Encoding.UTF8);
                 file.WriteLine("Date,Reference,Wallet,Type,Amount,Status,Note");
                 foreach (DataGridViewRow row in dgvTransactions.Rows)
-                    file.WriteLine(string.Join(",",row.Cells.Cast<DataGridViewCell>().Select(c => Escape(c.Value?.ToString() ?? ""))));
+                    file.WriteLine(string.Join(",", row.Cells.Cast<DataGridViewCell>().Select(c => Escape(c.Value?.ToString() ?? ""))));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                MessageBox.Show(this,ex.Message);
+                MessageBox.Show(this, ex.Message);
             }
         }
 
@@ -194,6 +194,9 @@ namespace EMini_Wallet
 
         private void uiButton1_Click(object sender, EventArgs e)
         {
+            //Dashboard dashboard = new Dashboard();
+            //dashboard.Show();
+            //this.Hide();
             // Handled by Navigation.
         }
 
@@ -229,10 +232,18 @@ namespace EMini_Wallet
 
         }
 
-    
+        private void uiButton4_Click(object sender, EventArgs e)
+        {
+        //    CardFrm card = new CardFrm();
+        //    card.Show();
+        //    this.Hide();
+        }
 
-       
-
-      
+        private void uiButton2_Click(object sender, EventArgs e)
+        {
+            //MyWalletFrm myWalletFrm = new MyWalletFrm();
+            //myWalletFrm.Show();
+            //this.Hide();
+        }
     }
 }

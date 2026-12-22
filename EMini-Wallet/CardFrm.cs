@@ -1,4 +1,6 @@
-﻿namespace EMini_Wallet;
+﻿using System.Drawing.Drawing2D;
+
+namespace EMini_Wallet;
 
 public partial class CardFrm : Form, IPage
 {
@@ -9,6 +11,20 @@ public partial class CardFrm : Form, IPage
 
     public CardFrm() => InitializeComponent();
 
+    private void SetRoundedCorners(int radius)
+    {
+        var path = new GraphicsPath();
+        int d = radius * 2;
+        var r = new Rectangle(0, 0, this.Width, this.Height);
+
+        path.AddArc(r.X, r.Y, d, d, 180, 90);                      // top-left
+        path.AddArc(r.Right - d, r.Y, d, d, 270, 90);              // top-right
+        path.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);       // bottom-right
+        path.AddArc(r.X, r.Bottom - d, d, d, 90, 90);              // bottom-left
+        path.CloseFigure();
+
+        this.Region = new Region(path);
+    }
     void IPage.Connect(Navigation navigation)
     {
         store = navigation.Store;
@@ -20,7 +36,8 @@ public partial class CardFrm : Form, IPage
 
     private void NewCardFrm_Load(object sender, EventArgs e)
     {
-        txtExpiry.Visible = uiTextBox2.Visible = roundedPanel1.Visible = false;
+        SetRoundedCorners(20);
+        //txtExpiry.Visible = uiTextBox2.Visible = roundedPanel1.Visible = false;
         label2.Text = "Manage your demo cards or create a new one.";
         flowCards.AutoScroll = true;
         flowCards.WrapContents = false;
@@ -76,5 +93,41 @@ public partial class CardFrm : Form, IPage
             dialog.Issue(store);
             Reload();
         });
+    }
+
+    private void pnlMain_Paint(object sender, PaintEventArgs e)
+    {
+
+    }
+
+    private void uiButton5_Click(object sender, EventArgs e)
+    {
+        this.Close();
+    }
+
+    private void uiPanel1_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void uiButton3_Click(object sender, EventArgs e)
+    {
+        //History history = new History();
+        //history.Show();
+        //this.Hide();
+    }
+
+    private void uiButton2_Click(object sender, EventArgs e)
+    {
+        //MyWalletFrm myWalletFrm = new MyWalletFrm();
+        //myWalletFrm.Show();
+        //this.Hide();
+    }
+
+    private void uiButton1_Click(object sender, EventArgs e)
+    {
+        //Dashboard dashboard = new Dashboard();
+        //dashboard.Show();
+        //this.Hide();
     }
 }
