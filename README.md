@@ -27,6 +27,14 @@ The example trusts the local development server certificate. Keep credentials ou
 
 **Example** — Alice deposits $125.25, sends Bob $25.25 and withdraws $10. Alice ends with $90 and Bob has $25.25. The transfer has one reference and two wallet entries, −$25.25 and +$25.25. Deposits and withdrawals have one entry each. A transfer between two wallets owned by Alice appears twice in her history because each wallet has its own side.
 
+## Close a card or delete a wallet
+
+On **Card**, choose **Close card** and check the label and last four digits before confirming. Closing an active or frozen card is permanent. The linked wallet keeps its balance. Use **Freeze card** for a temporary pause.
+
+On **My Wallet**, choose **Delete wallet** and check the wallet number. Transfer or withdraw the full balance, close any linked cards and wait for pending transactions to finish. Keep at least one active wallet. If you delete the main wallet, the oldest remaining wallet takes its place.
+
+Both actions preserve the database records. Closed cards cannot be used again. Deleted wallets no longer accept transfers, and their transactions remain available in **History** under the filter marked **(deleted)**.
+
 ## Database and data structures
 
 | Table | Responsibility |

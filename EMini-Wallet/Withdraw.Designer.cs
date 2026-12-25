@@ -35,6 +35,8 @@
             txtAmount = new Sunny.UI.UITextBox();
             txtBankAccount = new Sunny.UI.UITextBox();
             cboWallet = new Sunny.UI.UIComboBox();
+            cboCard = new Sunny.UI.UIComboBox();
+            lblCard = new Sunny.UI.UILabel();
             uiLabel6 = new Sunny.UI.UILabel();
             uiLabel5 = new Sunny.UI.UILabel();
             uiLabel4 = new Sunny.UI.UILabel();
@@ -52,7 +54,7 @@
             btnConfirm_Click.FillHoverColor = Color.LightSlateGray;
             btnConfirm_Click.FillPressColor = Color.LightSlateGray;
             btnConfirm_Click.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnConfirm_Click.Location = new Point(239, 355);
+            btnConfirm_Click.Location = new Point(239, 421);
             btnConfirm_Click.MinimumSize = new Size(1, 1);
             btnConfirm_Click.Name = "btnConfirm_Click";
             btnConfirm_Click.Radius = 16;
@@ -75,7 +77,7 @@
             btnCancel_Click.ForeColor = Color.FromArgb(28, 53, 94);
             btnCancel_Click.ForeHoverColor = Color.FromArgb(28, 53, 94);
             btnCancel_Click.ForePressColor = Color.FromArgb(28, 53, 94);
-            btnCancel_Click.Location = new Point(128, 355);
+            btnCancel_Click.Location = new Point(128, 421);
             btnCancel_Click.MinimumSize = new Size(1, 1);
             btnCancel_Click.Name = "btnCancel_Click";
             btnCancel_Click.Radius = 16;
@@ -91,7 +93,7 @@
             // txtNote
             // 
             txtNote.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtNote.Location = new Point(28, 301);
+            txtNote.Location = new Point(28, 367);
             txtNote.Margin = new Padding(4, 5, 4, 5);
             txtNote.MinimumSize = new Size(1, 16);
             txtNote.Name = "txtNote";
@@ -100,14 +102,14 @@
             txtNote.RectColor = Color.DimGray;
             txtNote.ShowText = false;
             txtNote.Size = new Size(355, 34);
-            txtNote.TabIndex = 31;
+            txtNote.TabIndex = 33;
             txtNote.TextAlignment = ContentAlignment.MiddleLeft;
             txtNote.Watermark = "e.g. ATM withdrawal";
             // 
             // txtAmount
             // 
             txtAmount.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtAmount.Location = new Point(28, 236);
+            txtAmount.Location = new Point(28, 302);
             txtAmount.Margin = new Padding(4, 5, 4, 5);
             txtAmount.MinimumSize = new Size(1, 16);
             txtAmount.Name = "txtAmount";
@@ -123,7 +125,7 @@
             // txtBankAccount
             // 
             txtBankAccount.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtBankAccount.Location = new Point(28, 174);
+            txtBankAccount.Location = new Point(28, 240);
             txtBankAccount.Margin = new Padding(4, 5, 4, 5);
             txtBankAccount.MinimumSize = new Size(1, 16);
             txtBankAccount.Name = "txtBankAccount";
@@ -132,7 +134,7 @@
             txtBankAccount.RectColor = Color.DimGray;
             txtBankAccount.ShowText = false;
             txtBankAccount.Size = new Size(355, 34);
-            txtBankAccount.TabIndex = 33;
+            txtBankAccount.TabIndex = 31;
             txtBankAccount.TextAlignment = ContentAlignment.MiddleCenter;
             txtBankAccount.Watermark = "e.g. ABA Bank ****4821";
             // 
@@ -146,7 +148,7 @@
             cboWallet.ItemRectColor = Color.WhiteSmoke;
             cboWallet.Items.AddRange(new object[] { "Main Wallet (USD)--$150.67" });
             cboWallet.ItemSelectBackColor = Color.WhiteSmoke;
-            cboWallet.ItemSelectForeColor = Color.WhiteSmoke;
+            cboWallet.ItemSelectForeColor = Color.Black;
             cboWallet.Location = new Point(28, 108);
             cboWallet.Margin = new Padding(4, 5, 4, 5);
             cboWallet.MinimumSize = new Size(63, 0);
@@ -157,16 +159,33 @@
             cboWallet.RectDisableColor = Color.WhiteSmoke;
             cboWallet.Size = new Size(355, 34);
             cboWallet.SymbolSize = 24;
-            cboWallet.TabIndex = 30;
+            cboWallet.TabIndex = 29;
             cboWallet.TextAlignment = ContentAlignment.MiddleLeft;
             cboWallet.Watermark = "Main Wallet (USD)--$150.67";
             cboWallet.WatermarkColor = Color.Black;
+            //
+            // cboCard
+            //
+            cboCard.Name = "cboCard";
+            cboCard.Font = cboWallet.Font;
+            cboCard.FillColor = Color.White;
+            cboCard.RectColor = Color.DimGray;
+            cboCard.Radius = 12;
+            cboCard.Location = new Point(28, 174);
+            cboCard.Size = new Size(355, 34);
+            cboCard.TabIndex = 30;
+            cboCard.TextAlignment = ContentAlignment.MiddleLeft;
+            lblCard.Name = "lblCard";
+            lblCard.Text = "Linked card";
+            lblCard.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
+            lblCard.Location = new Point(25, 149);
+            lblCard.Size = new Size(355, 23);
             // 
             // uiLabel6
             // 
             uiLabel6.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiLabel6.ForeColor = Color.Black;
-            uiLabel6.Location = new Point(25, 278);
+            uiLabel6.Location = new Point(25, 344);
             uiLabel6.Name = "uiLabel6";
             uiLabel6.Size = new Size(108, 22);
             uiLabel6.TabIndex = 26;
@@ -176,7 +195,7 @@
             // 
             uiLabel5.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiLabel5.ForeColor = Color.Black;
-            uiLabel5.Location = new Point(25, 212);
+            uiLabel5.Location = new Point(25, 278);
             uiLabel5.Name = "uiLabel5";
             uiLabel5.Size = new Size(119, 23);
             uiLabel5.TabIndex = 27;
@@ -186,7 +205,7 @@
             // 
             uiLabel4.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiLabel4.ForeColor = Color.Black;
-            uiLabel4.Location = new Point(25, 149);
+            uiLabel4.Location = new Point(25, 215);
             uiLabel4.Name = "uiLabel4";
             uiLabel4.Size = new Size(247, 22);
             uiLabel4.TabIndex = 28;
@@ -260,7 +279,9 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(418, 402);
+            ClientSize = new Size(418, 468);
+            Controls.Add(lblCard);
+            Controls.Add(cboCard);
             Controls.Add(btnConfirm_Click);
             Controls.Add(btnCancel_Click);
             Controls.Add(txtNote);
@@ -291,6 +312,8 @@
         private Sunny.UI.UITextBox txtAmount;
         private Sunny.UI.UITextBox txtBankAccount;
         private Sunny.UI.UIComboBox cboWallet;
+        private Sunny.UI.UIComboBox cboCard;
+        private Sunny.UI.UILabel lblCard;
         private Sunny.UI.UILabel uiLabel6;
         private Sunny.UI.UILabel uiLabel5;
         private Sunny.UI.UILabel uiLabel4;

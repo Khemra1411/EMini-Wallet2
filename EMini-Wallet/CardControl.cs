@@ -9,7 +9,7 @@ public partial class CardControl : UserControl
 
     public CardControl() => InitializeComponent();
 
-    internal void Bind(Card card, Wallet? wallet, Action<Card> save)
+    internal void Bind(Card card, Wallet? wallet, Action<Card> save, Action<Card> close)
     {
         uiTextBox1.Visible = uiTextBox2.Visible = false;
         lblHolder.Text = card.Label;
@@ -18,8 +18,8 @@ public partial class CardControl : UserControl
         lblNumber.Text = "•••• •••• •••• " + card.Digits;
         labelexpire.Text = card.Expiry.ToString("MM/yy");
         lblcvv.Text = "—";
-        settings = new CardSettings(roundedPanel1, CardPanel, FreezeCardBtn, DailySpendtxt,
-            Dailyspend_trackbar, OnlinePayment_ToggleBtn, International_PaymentToggle, save);
+        settings = new CardSettings(roundedPanel1, CardPanel, FreezeCardBtn, Showdetail_btn, DailySpendtxt,
+            Dailyspend_trackbar, OnlinePayment_ToggleBtn, International_PaymentToggle, save, close);
         settings.Bind(card, wallet);
         Showdetail_btn.Click += (_, _) => settings.Details();
     }
@@ -41,8 +41,9 @@ internal sealed class CardSettings
     private Card card = null!;
     private Wallet? wallet;
 
-    internal CardSettings(Control parent, Control panel, Control freeze, UITextBox limit,
-        DungeonTrackBar slider, DungeonToggleButton online, DungeonToggleButton international, Action<Card> save)
+    internal CardSettings(Control parent, Control panel, Control freeze, Control details, UITextBox limit,
+        DungeonTrackBar slider, DungeonToggleButton online, DungeonToggleButton international,
+        Action<Card> save, Action<Card> close)
     {
         this.panel = panel;
         this.freeze = freeze;
@@ -51,6 +52,13 @@ internal sealed class CardSettings
         this.online = online;
         this.international = international;
         this.save = save;
+        int gap = panel.Width / 40;
+        int width = (panel.Width - 2 * gap) / 3;
+        freeze.SetBounds(panel.Left, freeze.Top, width, freeze.Height);
+        details.SetBounds(freeze.Right + gap, freeze.Top, width, freeze.Height);
+        freeze.Font = details.Font = new Font("Segoe UI Semibold", 10);
+        RemovalDialog.AddButton(parent, "CloseCard", "Close card",
+            new Rectangle(details.Right + gap, freeze.Top, width, freeze.Height), () => close(card));
         var apply = new System.Windows.Forms.Button { Text = "Save", Width = 65, Height = 28,
             Top = limit.Top, Left = limit.Left - 145 };
         limit.Left -= 65;

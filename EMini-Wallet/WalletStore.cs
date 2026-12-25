@@ -1,12 +1,10 @@
 ﻿using Microsoft.Data.SqlClient;
-using System.Net.Mail;
 using System.Security.Cryptography;
-using System.Text.RegularExpressions;
 using System.Transactions;
 
 namespace EMini_Wallet;
 
-internal record Account(int Id, string Name);
+internal record Account(int Id, string Name, string Email, string Phone);
 internal record Wallet(int Id, string Name, string Number, string Currency, decimal Balance)
 {
     public string Caption => $"{Name} ({Currency}) · {Number}";
@@ -22,9 +20,10 @@ internal record Card(int Id, int WalletId, string Label, string Type, string Dig
 
 internal record TransactionNotice(string Type, decimal Amount, string Currency);
 
-internal sealed class WalletStore(Account account)
+internal sealed class WalletStore(Account account, WalletPreferences? preferences = null)
 {
-    public Account User => account;
+    public Account User { get; private set; } = account;
+    internal WalletPreferences Preferences { get; } = preferences ?? new(account.Id);
     private readonly Queue<TransactionNotice> notifications = new();
 
     internal TransactionNotice? NextNotification() =>
@@ -50,9 +49,10 @@ internal sealed class WalletStore(Account account)
         return command;
     }
 
-    private static List<T> Read<T>(string sql, int user, Func<SqlDataReader,T> map) => Run(db =>
+    private static List<T> Read<T>(string sql, int user, Func<SqlDataReader,T> map,
+        params (string Key, object? Value)[] args) => Run(db =>
     {
-        using var cmd = Query(db, sql, ("@user", user));
+        using var cmd = Query(db, sql, [("@user", user), .. args]);
         using var reader = cmd.ExecuteReader();
         var rows = new List<T>();
         while (reader.Read()) rows.Add(map(reader));
@@ -62,63 +62,134 @@ internal sealed class WalletStore(Account account)
     private static byte[] Derive(string pin, byte[] salt) =>
         Rfc2898DeriveBytes.Pbkdf2(pin, salt, 600000, HashAlgorithmName.SHA256, 32);
 
+    private static string HashPin(string pin)
+    {
+        var salt = RandomNumberGenerator.GetBytes(16);
+        return $"v1:{Convert.ToBase64String(salt)}:{Convert.ToBase64String(Derive(pin, salt))}";
+    }
+
+    private static bool MatchesPin(string pin, string stored)
+    {
+        if (stored.Split(':') is not ["v1", var salt, var hash]) return false;
+        try
+        {
+            return CryptographicOperations.FixedTimeEquals(Derive(pin, Convert.FromBase64String(salt)),
+                Convert.FromBase64String(hash));
+        }
+        catch (FormatException) { return false; }
+    }
+
     internal static void Register(string name, string phone, string email, string pin, string confirm)
     {
         name = name.Trim();
         phone = phone.Trim();
+        var error = AccountValidation.Email(email) ?? AccountValidation.FullName(name)
+            ?? AccountValidation.Phone(phone) ?? AccountValidation.Pin(pin)
+            ?? AccountValidation.Confirm(pin, confirm);
+        if (error != null) throw new ArgumentException(error);
         email = email.Trim().ToLowerInvariant();
-        if (name.Length is 0 or > 50 || !Regex.IsMatch(phone, @"^\+?[0-9]{7,15}$"))
-            throw new ArgumentException("Enter a name and a phone number with 7–15 digits.");
-        if (email.Length > 50 || !email.All(char.IsAscii) ||
-            !MailAddress.TryCreate(email, out var address) || address.Address != email)
-            throw new ArgumentException("Enter a valid email address up to 50 characters.");
-        if (!Regex.IsMatch(pin, @"\A[0-9]{4,6}\z") || pin != confirm)
-            throw new ArgumentException("Enter the same 4–6 digit PIN in both fields.");
-        var salt = RandomNumberGenerator.GetBytes(16);
-        var hash = $"v1:{Convert.ToBase64String(salt)}:{Convert.ToBase64String(Derive(pin, salt))}";
+        var hash = HashPin(pin);
         Run(db =>
         {
             using var cmd = Query(db, """
                 INSERT dbo.users(full_name,phone_number,email,pin_hash)
-                OUTPUT inserted.user_id VALUES(@name,@phone,@email,@hash)
+                OUTPUT inserted.user_id
+                SELECT @name,@phone,@email,@hash
+                WHERE NOT EXISTS (
+                    SELECT 1 FROM dbo.users WITH (UPDLOCK, HOLDLOCK)
+                    WHERE phone_number=@phone OR email=@email
+                )
                 """, ("@name", name), ("@phone", phone), ("@email", email), ("@hash", hash));
-            return InsertWallet(db, (int)cmd.ExecuteScalar()!, "Main Wallet", "USD");
+            if (cmd.ExecuteScalar() is not int id)
+                throw new ArgumentException("That phone number or email is already registered.");
+            return InsertWallet(db, id, "Main Wallet", "USD");
         });
     }
 
     internal static WalletStore Login(string identifier, string pin)
     {
+        var error = AccountValidation.Identifier(identifier) ?? AccountValidation.Pin(pin);
+        if (error != null) throw new ArgumentException(error);
         var matches = Run(db =>
         {
             using var cmd = Query(db, """
-                SELECT TOP (2) user_id, full_name, pin_hash FROM dbo.users
+                SELECT TOP (2) user_id, full_name, pin_hash, email, phone_number FROM dbo.users
                 WHERE status='Active' AND (phone_number=@key OR email=@key OR
                     (full_name=@key AND NOT EXISTS (
                         SELECT 1 FROM dbo.users WHERE phone_number=@key OR email=@key)))
                 """, ("@key", identifier.Trim()));
             using var reader = cmd.ExecuteReader();
             var rows = new List<(Account User,string Hash)>();
-            while (reader.Read()) rows.Add((new(reader.GetInt32(0), reader.GetString(1)), reader.GetString(2)));
+            while (reader.Read())
+                rows.Add((new(reader.GetInt32(0), reader.GetString(1),
+                    reader.IsDBNull(3) ? "" : reader.GetString(3), reader.GetString(4)), reader.GetString(2)));
             return rows;
         });
         if (matches.Count > 1)
             throw new ArgumentException("Multiple matches. Use a unique phone number or email.");
-        if (matches.Count == 1 && matches[0].Hash.Split(':') is ["v1", var salt, var hash])
-        {
-            try
-            {
-                if (CryptographicOperations.FixedTimeEquals(Derive(pin, Convert.FromBase64String(salt)),
-                    Convert.FromBase64String(hash))) return new(matches[0].User);
-            }
-            catch (FormatException) { /* Invalid stored hash. */ }
-        }
+        if (matches.Count == 1 && MatchesPin(pin, matches[0].Hash)) return new(matches[0].User);
         throw new ArgumentException("Incorrect login or PIN, or inactive account.");
     }
 
-    internal List<Wallet> Wallets() => Read("""
-        SELECT wallet_id,wallet_name,wallet_number,currency,balance FROM dbo.wallets
-        WHERE user_id=@user AND status='Active' ORDER BY wallet_id
-        """, User.Id, r => new Wallet(r.GetInt32(0),r.GetString(1),r.GetString(2),r.GetString(3),r.GetDecimal(4)));
+    internal Action<string, string> BeginPinChange(string currentPin)
+    {
+        if (AccountValidation.Pin(currentPin) is string error) throw new ArgumentException(error);
+        var stored = Run(db =>
+        {
+            using var cmd = Query(db, "SELECT pin_hash FROM dbo.users WHERE user_id=@id AND status='Active'",
+                ("@id", User.Id));
+            return cmd.ExecuteScalar() as string;
+        });
+        if (stored == null || !MatchesPin(currentPin, stored))
+            throw new ArgumentException("The current PIN is incorrect or the account is inactive.");
+
+        // Keep only the verified hash between steps. A concurrent PIN change invalidates this update.
+        return (newPin, confirm) =>
+        {
+            var invalid = AccountValidation.Pin(newPin) ?? AccountValidation.Confirm(newPin, confirm);
+            if (invalid != null) throw new ArgumentException(invalid);
+            if (MatchesPin(newPin, stored)) throw new ArgumentException("Choose a different PIN.");
+            var replacement = HashPin(newPin);
+            var changed = Run(db =>
+            {
+                using var cmd = Query(db, """
+                    UPDATE dbo.users SET pin_hash=@replacement
+                    WHERE user_id=@id AND status='Active' AND pin_hash=@verified
+                    """, ("@id", User.Id), ("@verified", stored), ("@replacement", replacement));
+                return cmd.ExecuteNonQuery();
+            });
+            if (changed != 1)
+                throw new ArgumentException("Your account changed. Reopen Change PIN and verify your current PIN again.");
+        };
+    }
+
+    internal void UpdateProfile(string name, string email)
+    {
+        var error = AccountValidation.FullName(name) ?? AccountValidation.Email(email);
+        if (error != null) throw new ArgumentException(error);
+        name = name.Trim();
+        email = email.Trim().ToLowerInvariant();
+        User = Run(db =>
+        {
+            using var cmd = Query(db, """
+                UPDATE dbo.users SET full_name=@name, email=@email
+                WHERE user_id=@id AND status='Active'
+                  AND full_name=@oldName AND COALESCE(email, '')=@oldEmail
+                """, ("@id", User.Id), ("@name", name), ("@email", email),
+                ("@oldName", User.Name), ("@oldEmail", User.Email));
+            if (cmd.ExecuteNonQuery() != 1)
+                throw new ArgumentException("Your account has changed. Sign in again before editing your profile.");
+            return User with { Name = name, Email = email };
+        });
+    }
+
+    internal List<Wallet> Wallets(bool includeDeleted = false) => Read("""
+        SELECT wallet_id, CASE WHEN status='Deleted' THEN CONCAT(wallet_name,' (deleted)') ELSE wallet_name END,
+               wallet_number,currency,balance FROM dbo.wallets
+        WHERE user_id=@user AND (status='Active' OR (@deleted=1 AND status='Deleted'))
+        ORDER BY wallet_id
+        """, User.Id, r => new Wallet(r.GetInt32(0),r.GetString(1),r.GetString(2),r.GetString(3),r.GetDecimal(4)),
+        ("@deleted", includeDeleted));
 
     internal List<ActivityRow> History() => Read("""
         SELECT w.wallet_id,w.wallet_name,w.currency,t.created_at,t.reference_number,t.transaction_type,
@@ -151,6 +222,45 @@ internal sealed class WalletStore(Account account)
         });
         if (openingDeposit != null) notifications.Enqueue(openingDeposit);
     }
+
+    internal void DeleteWallet(int walletId) => Run(db =>
+    {
+        // Lock the active set so two simultaneous deletions cannot remove the last wallet.
+        using var wallets = Query(db, """
+            SELECT wallet_id,balance FROM dbo.wallets WITH (UPDLOCK)
+            WHERE user_id=@user AND status='Active' ORDER BY wallet_id
+            """, ("@user", User.Id));
+        int count = 0;
+        decimal? balance = null;
+        using (var reader = wallets.ExecuteReader())
+        {
+            while (reader.Read())
+            {
+                count++;
+                if (reader.GetInt32(0) == walletId) balance = reader.GetDecimal(1);
+            }
+        }
+        if (balance == null) throw new ArgumentException("Wallet unavailable.");
+        if (count == 1) throw new ArgumentException("Create another wallet before deleting your last wallet.");
+        if (balance != 0) throw new ArgumentException("Transfer or withdraw the remaining balance first.");
+
+        using var cards = Query(db, """
+            SELECT TOP (1) payment_method_id FROM dbo.payment_methods
+            WHERE wallet_id=@wallet AND card_label IS NOT NULL AND status<>'closed'
+            """, ("@wallet", walletId));
+        if (cards.ExecuteScalar() != null)
+            throw new ArgumentException("Close all cards linked to this wallet, including frozen cards, first.");
+
+        using var remove = Query(db, """
+            UPDATE dbo.wallets SET status='Deleted'
+            WHERE wallet_id=@wallet AND user_id=@user AND status='Active' AND balance=0
+              AND NOT EXISTS (SELECT 1 FROM dbo.transactions
+                  WHERE (sender_wallet_id=@wallet OR receiver_wallet_id=@wallet) AND status='Pending')
+            """, ("@user", User.Id), ("@wallet", walletId));
+        if (remove.ExecuteNonQuery() != 1)
+            throw new ArgumentException("Wait for pending transactions to finish before deleting this wallet.");
+        return walletId;
+    });
 
     internal void Move(int walletId, string type, decimal amount, string recipient, string note, int? method = null)
     {
@@ -185,13 +295,35 @@ internal sealed class WalletStore(Account account)
             if (reader.Read()) throw new ArgumentException("Multiple wallets found. Enter the exact wallet number.");
             if (to == from) throw new ArgumentException("Select a different destination wallet.");
         }
+        if (type == "Withdraw")
+        {
+            var error = WithdrawalError(recipient, method.HasValue);
+            if (error != null) throw new ArgumentException(error);
+            note = $"{recipient} · {note}";
+            if (note.Length > 255) throw new ArgumentException("Shorten the note to fit the withdrawal details.");
+        }
         if (method.HasValue)
         {
             using var check = Query(db, """
                 SELECT payment_method_id FROM dbo.payment_methods WITH (UPDLOCK)
-                WHERE user_id=@user AND wallet_id=@wallet AND payment_method_id=@method AND status='active' AND expires_on>=CONVERT(date,GETUTCDATE())
-                """, ("@user",User.Id),("@wallet",walletId),("@method",method));
-            if (type != "Deposit" || check.ExecuteScalar() == null)
+                WHERE user_id=@user AND wallet_id=@wallet AND payment_method_id=@method
+                  AND card_label IS NOT NULL AND status='active' AND expires_on>=CONVERT(date,GETUTCDATE())
+                  AND (@digits IS NULL OR last_four=@digits)
+                """, ("@user",User.Id),("@wallet",walletId),("@method",method),
+                ("@digits", type == "Withdraw" ? recipient : null));
+            if (type == "Transfer" || check.ExecuteScalar() == null)
+                throw new ArgumentException(type == "Withdraw"
+                    ? "Check the last four digits and select an active card linked to this wallet."
+                    : "Select an active card linked to this wallet.");
+        }
+        else if (type == "Withdraw")
+        {
+            // Direct withdrawals are only available on wallets without cards.
+            using var linked = Query(db, """
+                SELECT TOP (1) payment_method_id FROM dbo.payment_methods WITH (UPDLOCK, HOLDLOCK)
+                WHERE user_id=@user AND wallet_id=@wallet AND card_label IS NOT NULL AND status<>'closed'
+                """, ("@user", User.Id), ("@wallet", walletId));
+            if (linked.ExecuteScalar() != null)
                 throw new ArgumentException("Select an active card linked to this wallet.");
         }
         using var insert = Query(db, """
@@ -219,10 +351,19 @@ internal sealed class WalletStore(Account account)
         return new TransactionNotice(type, amount, currency);
     }
 
+    internal static string? WithdrawalError(string value, bool usesCard)
+    {
+        if (usesCard)
+            return value.Length == 4 && value.All(char.IsAsciiDigit) ? null : "Enter the card's last four digits.";
+        return value.Any(char.IsLetter) && !value.Any(char.IsDigit)
+            ? null : "Enter a bank nickname without card digits.";
+    }
+
     internal List<Card> Cards() => Read("""
         SELECT payment_method_id,wallet_id,card_label,provider,last_four,status,daily_limit,
                online_enabled,international_enabled,expires_on
-        FROM dbo.payment_methods WHERE user_id=@user AND card_label IS NOT NULL ORDER BY payment_method_id
+        FROM dbo.payment_methods WHERE user_id=@user AND card_label IS NOT NULL AND status<>'closed'
+        ORDER BY payment_method_id
         """, User.Id, r => new Card(r.GetInt32(0),r.GetInt32(1),r.GetString(2),r.GetString(3),
             r.GetString(4),r.GetString(5),r.GetDecimal(6),r.GetBoolean(7),r.GetBoolean(8),r.GetDateTime(9)));
 
@@ -237,12 +378,23 @@ internal sealed class WalletStore(Account account)
                 INSERT dbo.payment_methods(user_id,wallet_id,card_label,provider,last_four,daily_limit,expires_on)
                 OUTPUT inserted.payment_method_id
                 SELECT @user,wallet_id,@label,@type,@digits,@limit,DATEADD(year,3,GETUTCDATE())
-                FROM dbo.wallets WHERE wallet_id=@wallet AND user_id=@user AND status='Active'
+                FROM dbo.wallets WITH (UPDLOCK) WHERE wallet_id=@wallet AND user_id=@user AND status='Active'
                 """,("@user",User.Id),("@wallet",wallet),("@label",label.Trim()),("@type",type),
                 ("@digits",RandomNumberGenerator.GetInt32(10000).ToString("D4")),("@limit",limit));
             return cmd.ExecuteScalar() as int? ?? throw new ArgumentException("Wallet unavailable.");
         });
     }
+
+    internal void CloseCard(int cardId) => Run(db =>
+    {
+        using var cmd = Query(db, """
+            UPDATE dbo.payment_methods SET status='closed'
+            WHERE user_id=@user AND payment_method_id=@id AND card_label IS NOT NULL
+              AND status IN ('active','frozen')
+            """, ("@user", User.Id), ("@id", cardId));
+        if (cmd.ExecuteNonQuery() != 1) throw new ArgumentException("This card is already closed or unavailable.");
+        return cardId;
+    });
 
     internal void UpdateCard(Card card) => Run(db =>
     {
@@ -252,6 +404,7 @@ internal sealed class WalletStore(Account account)
             UPDATE dbo.payment_methods SET status=@status,daily_limit=@limit,
                 online_enabled=@online,international_enabled=@international
             WHERE user_id=@user AND payment_method_id=@id AND card_label IS NOT NULL
+              AND status IN ('active','frozen')
             """,("@status",card.Status),("@limit",card.Limit),("@online",card.Online),
             ("@international",card.International),("@user",User.Id),("@id",card.Id));
         if (cmd.ExecuteNonQuery()!=1) throw new ArgumentException("Card unavailable.");

@@ -6,7 +6,8 @@ namespace EMini_Wallet
 {
     public static class DialogHelper
     {
-        public static DialogResult ShowWithDim(Form owner, Form dialog, double opacity = 0.5)
+        public static DialogResult ShowWithDim(Form owner, Form dialog, double opacity = 0.5,
+            Control? highlight = null)
         {
             using var overlay = new Form
             {
@@ -18,6 +19,15 @@ namespace EMini_Wallet
                 ShowInTaskbar = false
             };
 
+            if (highlight != null)
+            {
+                // Keep the selected sidebar item gold while the rest of the page is dimmed.
+                var bounds = highlight.RectangleToScreen(highlight.ClientRectangle);
+                bounds.Offset(-overlay.Left, -overlay.Top);
+                var dimmed = new Region(overlay.ClientRectangle);
+                dimmed.Exclude(bounds);
+                overlay.Region = dimmed;
+            }
             overlay.Show(owner);
 
             dialog.StartPosition = FormStartPosition.CenterParent;

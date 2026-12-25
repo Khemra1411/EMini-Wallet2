@@ -6,6 +6,7 @@ public partial class MyWalletFrm : Form, IPage
 {
     private WalletStore store = null!;
     private List<Wallet> wallets = new();
+    private bool hideBalances;
 
     public MyWalletFrm() => InitializeComponent();
 
@@ -26,12 +27,21 @@ public partial class MyWalletFrm : Form, IPage
     void IPage.Connect(Navigation navigation)
     {
         store = navigation.Store;
+        WalletUI.AddBalanceToggle(uiPanel2, new Rectangle(913, 82, 140, 32), store.Preferences, hidden =>
+        {
+            if (hidden == hideBalances) return;
+            hideBalances = hidden;
+            if (wallets.Count == 0) return;
+            uiTextBox1.Text = WalletControl.FormatBalance(wallets[0], hidden);
+            foreach (WalletControl tile in flowWallets.Controls) tile.DisplayBalance(hidden);
+        });
         navigation.ConnectMenu(uiButton7, uiButton6, uiButton5, uiButton4, uiButton12);
         AddWallet_Btn.Click += (_, _) => Open(new Addwallet());
         depositbtn.Click += depositbtn_Click;
         uiButton2.Click += uiButton2_Click;
         uiButton1.Click += (_, _) => Open(new Withdraw(), wallets[0].Id);
-        WalletUI.Watch(this, Reload);
+        WalletControl.AddDeleteButton(MainWallet_Panel, uiButton1, depositbtn, () => DeleteWallet(wallets[0]));
+        WalletUI.Watch(this, store.Preferences, Reload);
     }
 
     private void MyWalletFrm_Load(object sender, EventArgs e)
@@ -62,14 +72,21 @@ public partial class MyWalletFrm : Form, IPage
         var main = wallets[0];
         uiLabel1.Text = main.Name;
         uiLabel2.Text = $"{main.Currency} · {main.Number}";
-        uiTextBox1.Text = WalletControl.FormatBalance(main);
-        // The store returns wallets in creation order. Keep the main wallet fixed.
+        uiTextBox1.Text = WalletControl.FormatBalance(main, hideBalances);
+        // The oldest remaining wallet occupies the main panel.
         foreach (var wallet in wallets.Skip(1).Reverse())
         {
             var tile = new WalletControl { Margin = new Padding(0, 0, 0, 6) };
-            tile.Bind(wallet, dialog => Open(dialog, wallet.Id));
+            tile.Bind(wallet, hideBalances, dialog => Open(dialog, wallet.Id), () => DeleteWallet(wallet));
             flowWallets.Controls.Add(tile);
         }
+    }
+
+    private void DeleteWallet(Wallet wallet)
+    {
+        using var dialog = RemovalDialog.ForWallet(store, wallet);
+        if (DialogHelper.ShowWithDim(this, dialog) == DialogResult.OK)
+            WalletUI.Try(this, Reload);
     }
 
     private void Open(Form dialog, int? walletId = null) =>

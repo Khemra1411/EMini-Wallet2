@@ -29,16 +29,15 @@ public partial class CardFrm : Form, IPage
     {
         store = navigation.Store;
         navigation.ConnectMenu(uiButton1, uiButton2, uiButton3, uiButton4, uiButton12);
-        settings = new CardSettings(roundedPanel1, CardPanel, FreezeCardBtn, DailySpendtxt,
-            Dailyspend_trackbar, OnlinePayment_ToggleBtn, International_PaymentToggle, Change);
-        WalletUI.Watch(this, Reload);
+        settings = new CardSettings(roundedPanel1, CardPanel, FreezeCardBtn, Showdetail_btn, DailySpendtxt,
+            Dailyspend_trackbar, OnlinePayment_ToggleBtn, International_PaymentToggle, Change, CloseCard);
+        WalletUI.Watch(this, store.Preferences, Reload);
     }
 
     private void NewCardFrm_Load(object sender, EventArgs e)
     {
         SetRoundedCorners(20);
-        //txtExpiry.Visible = uiTextBox2.Visible = roundedPanel1.Visible = false;
-        label2.Text = "Manage your demo cards or create a new one.";
+        roundedPanel1.Visible = false;
         flowCards.AutoScroll = true;
         flowCards.WrapContents = false;
         flowCards.FlowDirection = FlowDirection.TopDown;
@@ -53,6 +52,8 @@ public partial class CardFrm : Form, IPage
         wallets = linked;
         while (flowCards.Controls.Count > 0) flowCards.Controls[0].Dispose();
         roundedPanel1.Visible = cards.Count > 0;
+        label2.Text = cards.Count == 0 ? "No open cards. Choose Create Card to add one."
+            : "Manage your demo cards or create a new one.";
         if (cards.Count == 0) return;
 
         Dictionary<int, Wallet> walletsById = wallets.ToDictionary(w => w.Id);
@@ -69,9 +70,16 @@ public partial class CardFrm : Form, IPage
         foreach (var extra in cards.Skip(1))
         {
             var tile = new CardControl { Margin = Padding.Empty };
-            tile.Bind(extra, walletsById.GetValueOrDefault(extra.WalletId), Change);
+            tile.Bind(extra, walletsById.GetValueOrDefault(extra.WalletId), Change, CloseCard);
             flowCards.Controls.Add(tile);
         }
+    }
+
+    private void CloseCard(Card card)
+    {
+        using var dialog = RemovalDialog.ForCard(store, card);
+        if (DialogHelper.ShowWithDim(this, dialog) == DialogResult.OK)
+            WalletUI.Try(this, Reload);
     }
 
     private void Change(Card updated)

@@ -127,9 +127,9 @@ namespace EMini_Wallet
             uiComboBox2.SelectedIndexChanged += (_, _) => Filter();
             uiComboBox3.SelectedIndexChanged += (_, _) => Filter();
             uiButton5.Click += (_, _) => Export();
-            WalletUI.Watch(this, () =>
+            WalletUI.Watch(this, navigation.Store.Preferences, () =>
             {
-                var latest = navigation.Store.Wallets();
+                var latest = navigation.Store.Wallets(includeDeleted: true);
                 var history = navigation.Store.History();
                 if (latest.SequenceEqual(wallets) && history.SequenceEqual(rows) && uiComboBox1.Items.Count == wallets.Count + 1) return;
                 loading = true;

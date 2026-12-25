@@ -34,10 +34,53 @@ internal static class Program
         }
     }
 
+    private static void CheckAccountFields()
+    {
+        void Reject(Action submit, string expected)
+        {
+            try { submit(); }
+            catch (ArgumentException ex) when (ex.Message == expected)
+            {
+                Console.WriteLine("Passed: " + expected);
+                return;
+            }
+            throw new Exception("Expected rejection: " + expected);
+        }
+
+        Reject(() => WalletStore.Login("   ", "0123"), "Enter your name, email or phone number.");
+        Reject(() => WalletStore.Login("Sam", ""), "Enter your PIN.");
+        foreach (var pin in new[] { "123", "1234567", "1a23", "１２３４" })
+            Reject(() => WalletStore.Login("Sam", pin), "Use 4–6 digits for your PIN.");
+        Reject(() => WalletStore.Register("Sam", "01234567", "sam@example.com", "0123", "1234"),
+            "The PINs do not match.");
+        Check(AccountValidation.FullName("123!") != null && AccountValidation.FullName("  ") != null
+            && AccountValidation.FullName(new string('a', 51)) != null
+            && AccountValidation.FullName("Sok Dara") == null, "name validation");
+        Check(AccountValidation.Email("bad") != null && AccountValidation.Email("  ") != null
+            && AccountValidation.Email(" Sam@example.com ") == null, "email validation");
+        Check(AccountValidation.Phone("+123456789012345") == null && AccountValidation.Phone("0123456") == null
+            && AccountValidation.Phone("123456") != null && AccountValidation.Phone("1234567890123456") != null
+            && AccountValidation.Phone("123456a") != null, "phone validation");
+        using var form = new Form();
+        var pinBox = new Sunny.UI.UITextBox();
+        var confirm = new Sunny.UI.UITextBox();
+        form.Controls.AddRange([pinBox, confirm]);
+        var fields = new AccountFields(form);
+        fields.AddPin(pinBox, confirm);
+        Check(pinBox.MaxLength == 6 && confirm.MaxLength == 6, "PIN field limits");
+        pinBox.Text = "012345";
+        confirm.Text = "0123";
+        Reject(fields.Validate, "The PINs do not match.");
+        pinBox.Text = "0123";
+        fields.Validate();
+    }
+
     private static void RunChecks()
     {
         ApplicationConfiguration.Initialize();
+        CheckAccountFields();
         CheckWalletDisplay();
+        CheckSettings();
         string suffix = Guid.NewGuid().ToString("N")[..10];
         string first = $"one{suffix}@example.com", second = $"two{suffix}@example.com";
         string phone = "01" + Random.Shared.Next(10000000,99999999);
@@ -51,6 +94,24 @@ internal static class Program
             Check(a.User.Id != b.User.Id && a.Wallets().Single().Balance == 0,"signup and login");
             try { WalletStore.Login(first,"1111"); throw new Exception("Bad PIN accepted"); }
             catch (ArgumentException) { Console.WriteLine("Passed: incorrect PIN rejected"); }
+            string updated = $"new{suffix}@example.com";
+            using (var profile = new ProfileFrm(a))
+            {
+                var name = profile.Controls.Find("FullName", true).Single();
+                var email = profile.Controls.Find("Email", true).Single();
+                Check(name.Text == a.User.Name && email.Text == first, "profile loads account details");
+                name.Text = " Updated Name ";
+                email.Text = updated.ToUpperInvariant();
+                Click(profile, "SaveChanges");
+                Check(profile.DialogResult == DialogResult.OK && a.User.Name == "Updated Name"
+                    && a.User.Email == updated, "profile updates session");
+            }
+            Check(WalletStore.Login(updated, "0123").User == a.User &&
+                WalletStore.Login(second, "4567").User == b.User &&
+                Count("SELECT COUNT(*) FROM dbo.users WHERE email=@key", first) == 0,
+                "new login email replaces old email for only the signed-in user");
+            CheckPinChange(a);
+            Check(WalletStore.Login(second, "4567").User == b.User, "PIN change leaves other accounts alone");
             var source = a.Wallets().Single();
             var target = b.Wallets().Single();
             a.AddWallet("Holiday","KHR",15000);
@@ -61,7 +122,31 @@ internal static class Program
             a.UpdateCard(card with { Status = "frozen", Online = true, Limit = 80 });
             Check(a.Cards().Single() is { Status:"frozen", Online:true, Limit:80 } && b.Cards().Count == 0,"card settings");
             a.Move(source.Id,"Transfer",25.25m,target.Number,"test");
-            a.Move(source.Id,"Withdraw",10,"","demo");
+            using (var frozen = new Withdraw())
+            {
+                frozen.Configure(a, a.Wallets(), 0);
+                frozen.Controls["txtBankAccount"]!.Text = card.Digits;
+                Check(!frozen.Controls["btnConfirm_Click"]!.Enabled &&
+                    frozen.Controls["lblCard"]!.Text.Contains("frozen"), "frozen card disables withdrawal");
+                ((Sunny.UI.UIComboBox)frozen.Controls["cboWallet"]!).SelectedIndex = 1;
+                frozen.Controls["txtBankAccount"]!.Text = card.Digits;
+                Check(!frozen.Controls["btnConfirm_Click"]!.Enabled, "cardless wallet rejects card digits");
+                frozen.Controls["txtBankAccount"]!.Text = "demo";
+                Check(frozen.Controls["btnConfirm_Click"]!.Enabled && !frozen.Controls["cboCard"]!.Enabled,
+                    "cardless wallet still allows direct withdrawal");
+            }
+            a.UpdateCard(a.Cards().Single() with { Status = "active" });
+            using (var withdraw = new Withdraw())
+            {
+                var submit = withdraw.Configure(a, a.Wallets(), 0);
+                withdraw.Controls["txtBankAccount"]!.Text = card.Digits;
+                Check(withdraw.Controls["btnConfirm_Click"]!.Enabled, "unfreezing restores withdrawal");
+                withdraw.Controls["txtAmount"]!.Text = "10";
+                Click(withdraw, "btnConfirm_Click");
+                submit();
+                Check(Count("SELECT COUNT(*) FROM dbo.transactions WHERE transaction_type='Withdraw' AND payment_method_id=@key", id.ToString()) == 1,
+                    "withdrawal records selected card");
+            }
             Check(b.NextNotification() == null, "notifications stay with the initiating session");
             Check(a.NextNotification() == new TransactionNotice("Deposit", 15000, "KHR") &&
                 a.NextNotification() == new TransactionNotice("Deposit", 125.25m, "USD") &&
@@ -86,11 +171,16 @@ internal static class Program
             using var add = new Addwallet();
             add.Configure(a);
             Check(add.Currency == "USD" && deposit.Wallet.Contains(source.Number),"dialog defaults");
+            CheckBalanceVisibility(a.User);
             using (var navigation = new Navigation(a))
             {
                 using var login = navigation.MainForm!;
                 using var dashboard = LoadPage<Dashboard>(navigation);
+                Check(dashboard.Controls.Find("ProfileButton", true).Single().Visible &&
+                    dashboard.Controls.Find("SettingsButton", true).Single().Visible &&
+                    dashboard.Controls.Find("uiLabel22", true).Single().Text == a.User.Name, "dashboard account menu and name");
                 Check(dashboard.Controls.Find("uiLabel5",true).Single().Text == 90m.ToString("N2"),"dashboard balance");
+                CheckMenuHighlight<ProfileFrm>(dashboard, "uiButton1", "ProfileButton");
                 using var history = LoadPage<History>(navigation);
                 var grid = (DataGridView)history.Controls.Find("dgvTransactions",true).Single();
                 Check(grid.Rows.Count == 4,"history grid");
@@ -99,6 +189,7 @@ internal static class Program
                 using var wallet = LoadPage<MyWalletFrm>(navigation);
                 Check(wallet.Controls.Find("uiTextBox1",true).Single().Text == "$" + 90m.ToString("N2"),"wallet balance");
                 Check(wallet.Controls.Find("lblWalletName",true).Single().Text == "Holiday","additional wallet tile");
+                CheckMenuHighlight<SettingsFrm>(wallet, "uiButton6", "SettingsButton");
                 using var cards = LoadPage<CardFrm>(navigation);
                 var cardWallets = cards.Controls.Find("lblHolder", true)
                     .ToDictionary(label => label.Text, label => label.Parent!.Controls["lblWallet"]!.Text);
@@ -108,13 +199,14 @@ internal static class Program
                 CheckLogout(navigation, dashboard);
                 navigation.MainForm?.Dispose();
             }
-            try { a.Move(source.Id,"Withdraw",1000,"","test"); throw new Exception("Overdraft accepted"); }
+            try { a.Move(source.Id,"Withdraw",1000,card.Digits,"test",id); throw new Exception("Overdraft accepted"); }
             catch (ArgumentException ex) when (ex.Message.StartsWith("Insufficient"))
             { Console.WriteLine("Passed: overdraft rejected"); }
             Check(a.NextNotification() == null, "failed withdrawal creates no notification");
             // Deliberately never complete the outer scope.
         }
-        Check(Count("SELECT COUNT(*) FROM dbo.users WHERE email=@key",first)==0,"test data rolled back");
+        Check(Count("SELECT COUNT(*) FROM dbo.users WHERE phone_number=@key",phone)==0,"test data rolled back");
+        CheckRemovals(phone, first);
 
         // A rejected operation aborts its ambient transaction. Give each case its own fixture.
         void CheckRejected(string description, Func<WalletStore, Wallet, Action> arrange)
@@ -135,6 +227,92 @@ internal static class Program
             throw new Exception($"Unexpectedly accepted {description}");
         }
 
+        CheckRejected("deleting the last wallet", (store, source) =>
+        {
+            store.Move(source.Id, "Withdraw", 10, "Bank", "");
+            return () => store.DeleteWallet(source.Id);
+        });
+        CheckRejected("deleting a funded wallet", (store, source) =>
+        {
+            store.AddWallet("Other", "USD", 0);
+            return () => store.DeleteWallet(source.Id);
+        });
+        CheckRejected("deleting a wallet with a pending transfer", (store, source) =>
+        {
+            store.AddWallet("Waiting", "USD", 0);
+            int destination = store.Wallets().Last().Id;
+            using var db = Database.CreateConnection();
+            db.Open();
+            using var pending = new SqlCommand("""
+                INSERT dbo.transactions(reference_number,sender_wallet_id,receiver_wallet_id,transaction_type,amount,status)
+                VALUES(@ref,@source,@destination,'Transfer',1,'Pending')
+                """, db);
+            pending.Parameters.AddWithValue("@ref", Guid.NewGuid().ToString("N"));
+            pending.Parameters.AddWithValue("@source", source.Id);
+            pending.Parameters.AddWithValue("@destination", destination);
+            pending.ExecuteNonQuery();
+            return () => store.DeleteWallet(destination);
+        });
+        CheckRejected("deleting a wallet with a frozen card", (store, _) =>
+        {
+            store.AddWallet("Other", "USD", 0);
+            int wallet = store.Wallets().Last().Id;
+            store.Issue(wallet, "Test", "Virtual", 50);
+            store.UpdateCard(store.Cards().Single() with { Status = "frozen" });
+            return () => store.DeleteWallet(wallet);
+        });
+        CheckRejected("reopening a closed card through stale settings", (store, source) =>
+        {
+            store.Issue(source.Id, "Test", "Virtual", 50);
+            var card = store.Cards().Single();
+            store.CloseCard(card.Id);
+            return () => store.UpdateCard(card);
+        });
+        CheckRejected("withdrawal with a closed card", (store, source) =>
+        {
+            store.Issue(source.Id, "Test", "Virtual", 50);
+            var card = store.Cards().Single();
+            store.CloseCard(card.Id);
+            return () => store.Move(source.Id, "Withdraw", 1, card.Digits, "", card.Id);
+        });
+        CheckRejected("transfer to a deleted wallet", (store, source) =>
+        {
+            store.AddWallet("Other", "USD", 0);
+            var wallet = store.Wallets().Last();
+            store.DeleteWallet(wallet.Id);
+            return () => store.Move(source.Id, "Transfer", 1, wallet.Number, "");
+        });
+        CheckRejected("closing another user's card", (store, _) =>
+        {
+            WalletStore.Register("Other", "02" + phone, second, "4567", "4567");
+            var other = WalletStore.Login(second, "4567");
+            int id = other.Issue(other.Wallets().Single().Id, "Test", "Virtual", 50);
+            return () => store.CloseCard(id);
+        });
+        CheckRejected("deleting another user's wallet", (store, _) =>
+        {
+            WalletStore.Register("Other", "02" + phone, second, "4567", "4567");
+            var other = WalletStore.Login(second, "4567");
+            other.AddWallet("Other", "USD", 0);
+            int id = other.Wallets().Last().Id;
+            return () => store.DeleteWallet(id);
+        });
+        CheckRejected("duplicate phone", (_, _) =>
+            () => WalletStore.Register("Other", phone, second, "4567", "4567"));
+        CheckRejected("duplicate profile email", (store, _) =>
+        {
+            WalletStore.Register("Other", "02" + phone, second, "4567", "4567");
+            return () =>
+            {
+                try { store.UpdateProfile("Changed", second); }
+                catch (SqlException ex) when (ex.Number is 2601 or 2627 && store.User.Email == first)
+                {
+                    throw new ArgumentException("Duplicate email", ex);
+                }
+            };
+        });
+        CheckRejected("duplicate email", (_, _) =>
+            () => WalletStore.Register("Other", "02" + phone, first, "4567", "4567"));
         CheckRejected("another user's wallet", (store, source) =>
         {
             WalletStore.Register("Other", "02" + phone, second, "4567", "4567");
@@ -151,6 +329,41 @@ internal static class Program
             var destination = store.Wallets().Last();
             return () => store.Move(source.Id, "Transfer", 1, destination.Number, "");
         });
+        CheckRejected("frozen digits with another active card selected", (store, source) =>
+        {
+            store.Issue(source.Id, "Frozen", "Virtual", 50);
+            var frozen = store.Cards().Single();
+            store.UpdateCard(frozen with { Status = "frozen" });
+            int activeId;
+            do { activeId = store.Issue(source.Id, "Active", "Virtual", 50); }
+            while (store.Cards().Single(c => c.Id == activeId).Digits == frozen.Digits);
+            var dialog = new Withdraw();
+            var submit = dialog.Configure(store, store.Wallets(), 0);
+            ((Sunny.UI.UIComboBox)dialog.Controls["cboCard"]!).SelectedIndex = store.Cards().Count - 2;
+            dialog.Controls["txtAmount"]!.Text = "1";
+            dialog.Controls["txtBankAccount"]!.Text = frozen.Digits;
+            Check(!dialog.Controls["btnConfirm_Click"]!.Enabled && dialog.Controls["uiLabel4"]!.Text.Contains("frozen"),
+                "frozen digits block the active card in the form");
+            Click(dialog, "btnConfirm_Click");
+            return () => { using (dialog) submit(); };
+        });
+        CheckRejected("withdrawal after card frozen while dialog open", (store, source) =>
+        {
+            store.Issue(source.Id, "Test", "Virtual", 50);
+            var dialog = new Withdraw();
+            var submit = dialog.Configure(store, store.Wallets(), 0);
+            dialog.Controls["txtAmount"]!.Text = "1";
+            dialog.Controls["txtBankAccount"]!.Text = store.Cards().Single().Digits;
+            Click(dialog, "btnConfirm_Click");
+            store.UpdateCard(store.Cards().Single() with { Status = "frozen" });
+            return () => { using (dialog) submit(); };
+        });
+        CheckRejected("withdrawal omitting a frozen card", (store, source) =>
+        {
+            store.Issue(source.Id, "Test", "Virtual", 50);
+            store.UpdateCard(store.Cards().Single() with { Status = "frozen" });
+            return () => store.Move(source.Id, "Withdraw", 1, "demo", "");
+        });
         CheckRejected("frozen card deposit", (store, source) =>
         {
             var id = store.Issue(source.Id, "Test", "Virtual", 50);
@@ -159,7 +372,70 @@ internal static class Program
         });
     }
 
-    private static void Click(Form form, string name)
+    private static void CheckRemovals(string phone, string email)
+    {
+        using var rollback = new TransactionScope(TransactionScopeOption.RequiresNew,
+            new TransactionOptions { IsolationLevel = IsolationLevel.ReadCommitted });
+        WalletStore.Register("Test", phone, email, "0123", "0123");
+        var store = WalletStore.Login(email, "0123");
+        var first = store.Wallets().Single();
+        store.AddWallet("Keep", "USD", 0);
+        store.AddWallet("Extra", "KHR", 0);
+        int primary = store.Issue(first.Id, "Primary", "Virtual", 50);
+        store.Move(first.Id, "Deposit", 5, "", "", primary);
+        var card = store.Cards().Single();
+        store.UpdateCard(card with { Status = "frozen" });
+        store.Issue(store.Wallets().Last().Id, "Spare", "Physical", 50);
+        using var navigation = new Navigation(store);
+        using var login = navigation.MainForm!;
+
+        static void Choose(Control parent, string button, bool confirm)
+        {
+            var target = parent.Controls.Find(button, true).Single();
+            Check(target.Visible && target.Parent!.ClientRectangle.Contains(target.Bounds), button + " is visible");
+            using var timer = new System.Windows.Forms.Timer { Interval = 60 };
+            bool clicked = false;
+            timer.Tick += (_, _) =>
+            {
+                var dialog = Application.OpenForms.OfType<RemovalDialog>().FirstOrDefault();
+                if (dialog == null) return;
+                if (clicked) { dialog.Close(); return; }
+                clicked = true;
+                Click(dialog, confirm ? "ConfirmRemoval" : "Cancel");
+            };
+            timer.Start();
+            Click(parent, button);
+            Check(clicked, button + " asks for confirmation");
+        }
+
+        using var cards = LoadPage<CardFrm>(navigation);
+        var extraCard = cards.Controls.Find("flowCards", true).Single();
+        Choose(extraCard, "CloseCard", false);
+        Check(store.Cards().Count == 2, "cancel keeps card");
+        Choose(extraCard, "CloseCard", true);
+        Check(store.Cards().Single().Id == primary && extraCard.Controls.Count == 0, "close additional card");
+        Choose(cards, "CloseCard", true);
+        Check(store.Cards().Count == 0 && store.Wallets().First().Balance == 5 &&
+            !cards.Controls.Find("roundedPanel1", true).Single().Visible, "closing frozen card preserves funds");
+        store.Move(first.Id, "Withdraw", 5, "Bank", "");
+        using var wallets = LoadPage<MyWalletFrm>(navigation);
+        var extraWallets = wallets.Controls.Find("flowWallets", true).Single();
+        Choose(extraWallets.Controls[0], "DeleteWallet", false);
+        Check(store.Wallets().Count == 3, "cancel keeps wallet");
+        Choose(extraWallets.Controls[0], "DeleteWallet", true);
+        Check(store.Wallets().Count == 2 && extraWallets.Controls.Count == 1, "delete additional wallet");
+        var main = wallets.Controls.Find("uiLabel1", true).Single(c => c.Parent!.Name == "MainWallet_Panel");
+        Choose(main.Parent!, "DeleteWallet", true);
+        Check(store.Wallets().Single().Name == "Keep" && main.Text == "Keep", "next wallet becomes primary");
+        using var history = LoadPage<History>(navigation);
+        var filter = (Sunny.UI.UIComboBox)history.Controls.Find("uiComboBox1", true).Single();
+        filter.SelectedIndex = 1;
+        Check(filter.Text.Contains("(deleted)") &&
+            ((DataGridView)history.Controls.Find("dgvTransactions", true).Single()).Rows.Count == 2,
+            "history retains transactions for the deleted wallet");
+    }
+
+    private static void Click(Control form, string name)
     {
         var click = typeof(Control).GetMethod("OnClick",
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
@@ -182,6 +458,30 @@ internal static class Program
         Click(signup, "btnlogin");
         using var next = navigation.MainForm!;
         Check(next is Login && signup.IsDisposed, "signup returns to login");
+    }
+
+    private static void CheckMenuHighlight<T>(Form page, string pageName, string menuName) where T : Form
+    {
+        var current = (Sunny.UI.UIButton)page.Controls.Find(pageName, true).Single();
+        var menu = (Sunny.UI.UIButton)page.Controls.Find(menuName, true).Single();
+        var navy = Color.FromArgb(28, 53, 94);
+        bool highlighted = false;
+        using var timer = new System.Windows.Forms.Timer { Interval = 50 };
+        timer.Tick += (_, _) =>
+        {
+            var dialog = Application.OpenForms.OfType<T>().FirstOrDefault();
+            if (dialog == null) return;
+            timer.Stop();
+            var overlay = dialog.Owner!;
+            var center = menu.PointToScreen(new Point(menu.Width / 2, menu.Height / 2));
+            highlighted = menu.FillColor == Color.Gold && menu.ForeColor == navy &&
+                current.FillColor == navy && overlay.Region?.IsVisible(overlay.PointToClient(center)) == false;
+            Click(dialog, "Cancel");
+        };
+        timer.Start();
+        Click(page, menuName);
+        Check(highlighted && current.FillColor == Color.Gold && menu.FillColor == navy,
+            menuName + " stays gold above the overlay and restores the page highlight on close");
     }
 
     private static void CheckLogout(Navigation navigation, Dashboard dashboard)
@@ -209,6 +509,123 @@ internal static class Program
         Choose("LogOutBtn");
         Check(navigation.MainForm is Login && navigation.Store == null && dashboard.IsDisposed,
             "logout clears session and returns to login");
+    }
+
+    private static void CheckPinChange(WalletStore store)
+    {
+        static void Reject(Action action, string description)
+        {
+            try { action(); }
+            catch (ArgumentException) { Check(true, description); return; }
+            throw new Exception("Unexpectedly accepted " + description);
+        }
+
+        Reject(() => store.BeginPinChange("1111"), "incorrect current PIN rejected");
+        var stale = store.BeginPinChange("0123");
+        Reject(() => stale("123", "123"), "short new PIN rejected");
+        Reject(() => stale("0123", "0123"), "unchanged PIN rejected");
+        Reject(() => stale("000012", "000013"), "mismatched new PIN rejected");
+
+        using (var cancelled = new ChangePinFrm(store))
+        {
+            cancelled.Controls["CurrentPin"]!.Text = "0123";
+            Click(cancelled, "SaveChanges");
+            Click(cancelled, "Cancel");
+            Check(WalletStore.Login(store.User.Email, "0123").User == store.User, "cancel preserves current PIN");
+        }
+
+        using var settings = new SettingsFrm(store) { ShowInTaskbar = false, Opacity = 0 };
+        settings.Show();
+        bool locked = false, verified = false;
+        using var timer = new System.Windows.Forms.Timer { Interval = 50 };
+        timer.Tick += (_, _) =>
+        {
+            var dialog = Application.OpenForms.OfType<ChangePinFrm>().FirstOrDefault();
+            if (dialog == null) return;
+            timer.Stop();
+            var current = (Sunny.UI.UITextBox)dialog.Controls["CurrentPin"]!;
+            var next = (Sunny.UI.UITextBox)dialog.Controls["NewPin"]!;
+            var confirm = (Sunny.UI.UITextBox)dialog.Controls["ConfirmPin"]!;
+            locked = current.Enabled && !next.Enabled && !confirm.Enabled &&
+                new[] { current, next, confirm }.All(box => box.PasswordChar != '\0' && box.MaxLength == 6);
+            current.Text = "0123";
+            Click(dialog, "SaveChanges");
+            verified = !current.Enabled && current.Text == "" && next.Enabled && confirm.Enabled;
+            next.Text = confirm.Text = "000012";
+            Click(dialog, "SaveChanges");
+        };
+        timer.Start();
+        Click(settings, "ChangePin");
+        Check(locked && verified, "Settings masks PINs and requires verification before editing");
+        Reject(() => WalletStore.Login(store.User.Email, "0123"), "old PIN no longer signs in");
+        Reject(() => stale("456789", "456789"), "stale PIN verification cannot overwrite a later change");
+        Check(WalletStore.Login(store.User.Email, "000012").User == store.User, "new PIN preserves leading zeros");
+    }
+
+    private static void CheckBalanceVisibility(Account account)
+    {
+        var path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        try
+        {
+            var store = new WalletStore(account, new WalletPreferences(path));
+            using var navigation = new Navigation(store);
+            using var login = navigation.MainForm!;
+            using var dashboard = LoadPage<Dashboard>(navigation);
+            Click(dashboard, "ToggleBalance");
+            using var wallet = LoadPage<MyWalletFrm>(navigation);
+            var total = dashboard.Controls.Find("uiLabel5", true).Single();
+            var main = wallet.Controls.Find("uiTextBox1", true).Single();
+            var extra = wallet.Controls.Find("txtBalance", true).Single();
+            Check(total.Text == WalletUI.HiddenBalance && main.Text == total.Text && extra.Text == total.Text &&
+                new WalletPreferences(path).Current.HideBalances, "hidden balances persist across pages and sessions");
+            using var removal = RemovalDialog.ForWallet(store, store.Wallets().First());
+            Check(removal.Controls.OfType<Label>().Any(l => l.Text.Contains(WalletUI.HiddenBalance)),
+                "delete confirmation masks the balance");
+            Click(wallet, "ToggleBalance");
+            Check(total.Text == 90m.ToString("N2") && main.Text == "$" + total.Text &&
+                extra.Text != WalletUI.HiddenBalance && !new WalletPreferences(path).Current.HideBalances,
+                "show restores dashboard and wallet balances");
+        }
+        finally { File.Delete(path); }
+    }
+
+    private static void CheckSettings()
+    {
+        var path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        try
+        {
+            var preferences = new WalletPreferences(path);
+            var account = new Account(1, "Test", "test@example.com", "01234567");
+            using (var settings = new SettingsFrm(new WalletStore(account, preferences)))
+            {
+                settings.Opacity = 0;
+                settings.Show();
+                Check(settings.Controls["CurrencyValue"]!.Visible && settings.Controls["RefreshValue"]!.Visible &&
+                    !settings.Controls["Currency"]!.Visible && !settings.Controls["Refresh"]!.Visible &&
+                    !settings.Controls["SaveChanges"]!.Visible && settings.Controls["Edit"]!.Visible &&
+                    settings.Controls["Cancel"]!.Text == "Close", "settings open read-only");
+                Click(settings, "Edit");
+                Check(settings.Controls["Currency"]!.Visible && settings.Controls["Refresh"]!.Visible &&
+                    settings.Controls["SaveChanges"]!.Visible && settings.Controls["Cancel"]!.Text == "Cancel" &&
+                    !File.Exists(path), "Edit reveals preferences without saving");
+                ((Sunny.UI.UIComboBox)settings.Controls["Currency"]!).SelectedIndex = 1;
+                ((Sunny.UI.UIComboBox)settings.Controls["Refresh"]!).SelectedIndex = 2;
+                Click(settings, "SaveChanges");
+            }
+            var saved = new WalletPreferences(path);
+            using var reopened = new SettingsFrm(new WalletStore(account, saved));
+            Check(reopened.Controls["CurrencyValue"]!.Text == "KHR — Cambodian Riel" &&
+                reopened.Controls["RefreshValue"]!.Text == "Every 60 seconds", "summary shows saved settings");
+            Click(reopened, "Edit");
+            var refresh = (Sunny.UI.UIComboBox)reopened.Controls["Refresh"]!;
+            Check(refresh.SelectedIndex == 2 && ((Sunny.UI.UIComboBox)reopened.Controls["Currency"]!).SelectedIndex == 1,
+                "saved currency and refresh interval reopen");
+            refresh.SelectedIndex = 0;
+            Click(reopened, "Cancel");
+            Check(saved.Current.RefreshSeconds == 60 && new WalletPreferences(path).Current == saved.Current,
+                "cancel discards settings");
+        }
+        finally { File.Delete(path); }
     }
 
     private static void CheckWalletDisplay()

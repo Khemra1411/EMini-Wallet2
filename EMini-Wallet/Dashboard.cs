@@ -11,15 +11,18 @@ namespace EMini_Wallet
         private readonly AlertsList alertsList = new();
         private readonly ComboBox currency = new() { DropDownStyle = ComboBoxStyle.DropDownList };
         private WalletStore store = null!;
+        private decimal? totalBalance;
 
         public Dashboard() => InitializeComponent();
 
         void IPage.Connect(Navigation navigation)
         {
             store = navigation.Store;
-            navigation.ConnectMenu(uiButton1, uiButton2, uiButton3, uiButton4, uiButton12);
+            WalletUI.AddBalanceToggle(uiPanel3, new Rectangle(151, 12, 70, 28), store.Preferences, DisplayBalance);
+            navigation.ConnectMenu(uiButton1, uiButton2, uiButton3, uiButton4, uiButton12,
+                DisplayProfile, () => currency.SelectedItem = store.Preferences.Current.Currency);
             uiButton11.Click += (_, _) => navigation.Open<History>();
-            WalletUI.Watch(this, RefreshData);
+            WalletUI.Watch(this, store.Preferences, RefreshData);
         }
 
         private void SetRoundedCorners(int radius)
@@ -46,14 +49,25 @@ namespace EMini_Wallet
             uiLabel21.Text = "Recent activity";
             currency.SetBounds(uiLabel3.Left, uiLabel3.Top, 125, 30);
             currency.Items.AddRange(new object[] { "USD", "KHR" });
-            currency.SelectedIndex = 0;
+            currency.SelectedItem = store.Preferences.Current.Currency;
             uiPanel2.Controls.Add(currency);
             currency.SelectedIndexChanged += (_, _) => WalletUI.Try(this, RefreshData);
             alertsList.Location = dataGridView1.Location;
             alertsList.Size = new Size(295, 224);
             uiPanel9.Controls.Add(alertsList);
             dataGridView1.Visible = false;
-            uiLabel5.Text = uiLabel8.Text = uiLabel11.Text = uiLabel22.Text = uiPanel10.Text = "";
+            uiLabel8.Text = uiLabel11.Text = uiLabel22.Text = uiPanel10.Text = "";
+        }
+
+        private void DisplayBalance(bool hidden) =>
+            uiLabel5.Text = hidden ? WalletUI.HiddenBalance : totalBalance?.ToString("N2") ?? "";
+
+        private void DisplayProfile()
+        {
+            uiLabel22.AutoEllipsis = true;
+            uiLabel22.UseMnemonic = false;
+            uiLabel22.Text = store.User.Name;
+            uiPanel10.Text = store.User.Name[..1].ToUpperInvariant();
         }
 
         private void RefreshData()
@@ -62,9 +76,9 @@ namespace EMini_Wallet
             var wallets = store.Wallets().Where(w => w.Currency == unit).ToList();
             var rows = store.History().Where(r => r.Currency == unit).ToList();
             var month = rows.Where(r => r.Posted && r.Date >= new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1));
-            uiLabel22.Text = store.User.Name;
-            uiPanel10.Text = store.User.Name[..1].ToUpperInvariant();
-            uiLabel5.Text = wallets.Sum(w => w.Balance).ToString("N2");
+            DisplayProfile();
+            totalBalance = wallets.Sum(w => w.Balance);
+            DisplayBalance(store.Preferences.Current.HideBalances);
             uiLabel6.Text = $"{wallets.Count} wallets · {unit}";
             uiLabel8.Text = month.Where(r => r.Type == "Deposit").Sum(r => r.Delta).ToString("N2");
             uiLabel11.Text = month.Where(r => r.Delta < 0).Sum(r => -r.Delta).ToString("N2");

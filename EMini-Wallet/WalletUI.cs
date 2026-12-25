@@ -5,6 +5,40 @@ namespace EMini_Wallet;
 
 internal static class WalletUI
 {
+    internal const string HiddenBalance = "••••••";
+
+    internal static void AddBalanceToggle(Control parent, Rectangle bounds, WalletPreferences preferences,
+        Action<bool> display)
+    {
+        var toggle = new UIButton
+        {
+            Name = "ToggleBalance", Bounds = bounds, Font = new Font("Segoe UI Semibold", 10),
+            FillColor = Color.White, ForeColor = Color.FromArgb(28, 53, 94),
+            RectColor = Color.Gainsboro, Radius = 12, Cursor = Cursors.Hand
+        };
+        void UpdateDisplay()
+        {
+            bool hidden = preferences.Current.HideBalances;
+            string action = hidden ? "Show" : "Hide";
+            toggle.AccessibleName = action + " balances";
+            toggle.Text = bounds.Width >= 120 ? toggle.AccessibleName : action;
+            display(hidden);
+        }
+        toggle.Click += (_, _) =>
+        {
+            var current = preferences.Current;
+            try { preferences.Save(current with { HideBalances = !current.HideBalances }); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show(parent, "Could not change balance visibility on this device.", "PayPocket");
+            }
+        };
+        preferences.Changed += UpdateDisplay;
+        toggle.Disposed += (_, _) => preferences.Changed -= UpdateDisplay;
+        parent.Controls.Add(toggle);
+        UpdateDisplay();
+    }
+
     internal static bool Try(Form owner, Action action)
     {
         try { action(); return true; }
@@ -25,9 +59,12 @@ internal static class WalletUI
         return false;
     }
 
-    internal static void Watch(Form page, Action refresh)
+    internal static void Watch(Form page, WalletPreferences preferences, Action refresh)
     {
-        var timer = new System.Windows.Forms.Timer { Interval = 15000 };
+        var timer = new System.Windows.Forms.Timer();
+        void SetInterval() => timer.Interval = preferences.Current.RefreshSeconds * 1000;
+        SetInterval();
+        preferences.Changed += SetInterval;
         bool busy = false;
         void Reload()
         {
@@ -41,7 +78,11 @@ internal static class WalletUI
         page.KeyPreview = true;
         page.KeyDown += (_, e) => { if (e.KeyCode == Keys.F5) Reload(); };
         timer.Tick += (_, _) => { if (Form.ActiveForm == page) Reload(); };
-        page.Disposed += (_, _) => timer.Dispose();
+        page.Disposed += (_, _) =>
+        {
+            preferences.Changed -= SetInterval;
+            timer.Dispose();
+        };
     }
 
     internal static void Fill(UIComboBox box, IEnumerable<string> choices, int index = 0)
@@ -132,12 +173,51 @@ public partial class Withdraw
     internal Action Configure(WalletStore store, List<Wallet> wallets, int selected)
     {
         uiLabel2.Text = "Demo withdrawal · No bank funds are moved.";
-        uiLabel4.Text = "Bank nickname or last four digits";
+        uiLabel4.Width = txtBankAccount.Width;
+        var cards = store.Cards();
+        List<Card> linked = new();
+        bool Available(Card card) => card.Status == "active" && card.Expiry.Date >= DateTime.UtcNow.Date;
+        void ShowCards()
+        {
+            int wallet = WalletUI.Pick(cboWallet, wallets);
+            linked = cards.Where(c => c.WalletId == wallet).OrderByDescending(Available).ToList();
+            cboCard.Enabled = linked.Count > 0;
+            txtBankAccount.Clear();
+            txtBankAccount.Watermark = linked.Count == 0 ? "e.g. ABA Bank" : "Enter four digits";
+            if (linked.Count == 0)
+                WalletUI.Fill(cboCard, ["Direct wallet withdrawal"]);
+            else
+                WalletUI.Fill(cboCard, linked.Select(c => $"••{c.Digits}  {c.Label}"));
+            CheckCard();
+        }
+        void CheckCard()
+        {
+            var card = linked.ElementAtOrDefault(cboCard.SelectedIndex);
+            bool usable = linked.Count == 0 || (card != null && Available(card));
+            lblCard.Text = usable ? "Linked card" :
+                card?.Status == "frozen" ? "Card frozen. Unfreeze it or choose another." :
+                "Choose an active, unexpired card.";
+            lblCard.ForeColor = usable ? Color.Black : Color.Firebrick;
+            var value = Bank_Account.Trim();
+            var error = WalletStore.WithdrawalError(value, linked.Count > 0);
+            if (error == null && card != null && value != card.Digits)
+                error = cards.Any(c => c.Digits == value && c.Status == "frozen")
+                    ? "Those digits belong to a frozen card."
+                    : "Digits must match the selected card.";
+            btnConfirm_Click.Enabled = usable && error == null;
+            bool showError = value.Length > 0 && error != null && (card == null || value.Length >= 4);
+            uiLabel4.Text = showError ? error : linked.Count == 0 ? "Bank nickname" : "Last four digits of selected card";
+            uiLabel4.ForeColor = showError ? Color.Firebrick : Color.Black;
+        }
         WalletUI.Fill(cboWallet, wallets.Select(w => w.Caption), selected);
+        ShowCards();
+        cboWallet.SelectedIndexChanged += (_, _) => ShowCards();
+        cboCard.SelectedIndexChanged += (_, _) => CheckCard();
+        txtBankAccount.TextChanged += (_, _) => CheckCard();
         return () =>
         {
-            if (string.IsNullOrWhiteSpace(Bank_Account)) throw new ArgumentException("Enter a bank nickname.");
-            store.Move(WalletUI.Pick(cboWallet,wallets),"Withdraw",Amount,"", $"{Bank_Account.Trim()} · {Note}");
+            var card = linked.ElementAtOrDefault(cboCard.SelectedIndex);
+            store.Move(WalletUI.Pick(cboWallet,wallets),"Withdraw",Amount,Bank_Account,Note,card?.Id);
         };
     }
 }
