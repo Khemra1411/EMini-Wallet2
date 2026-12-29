@@ -73,6 +73,20 @@ internal static class Program
         Reject(fields.Validate, "The PINs do not match.");
         pinBox.Text = "0123";
         fields.Validate();
+
+        using var signup = new Signup { ShowInTaskbar = false, Opacity = 0 };
+        signup.Show();
+        Control Field(string id) => signup.Controls.Find(id, true).Single();
+        var email = (Sunny.UI.UITextBox)Field("stxtemail");
+        var name = (Sunny.UI.UITextBox)Field("stxtname");
+        var label = Field("emailLabel");
+        Check(email.Visible && email.Size == name.Size && email.Left == name.Left &&
+            email.FillColor == name.FillColor && email.RectColor == name.RectColor &&
+            email.Radius == name.Radius && email.Padding == name.Padding && email.Font.Equals(name.Font),
+            "signup email matches the full name input");
+        Check(label.Visible && label.Text == "Email" && label.Left == email.Left &&
+            Field("uiLabel7").Bottom <= label.Top && label.Bottom < email.Top &&
+            email.Bottom < Field("uiLabel12").Top, "email label and input fit between the heading and full name");
     }
 
     private static void RunChecks()
@@ -81,6 +95,8 @@ internal static class Program
         CheckAccountFields();
         CheckWalletDisplay();
         CheckSettings();
+        CheckPageThemes();
+        if (Environment.GetCommandLineArgs().Contains("--theme-only")) return;
         string suffix = Guid.NewGuid().ToString("N")[..10];
         string first = $"one{suffix}@example.com", second = $"two{suffix}@example.com";
         string phone = "01" + Random.Shared.Next(10000000,99999999);
@@ -95,15 +111,18 @@ internal static class Program
             try { WalletStore.Login(first,"1111"); throw new Exception("Bad PIN accepted"); }
             catch (ArgumentException) { Console.WriteLine("Passed: incorrect PIN rejected"); }
             string updated = $"new{suffix}@example.com";
-            using (var profile = new ProfileFrm(a))
+            using (var profileNavigation = new Navigation(a))
+            using (var profileLogin = profileNavigation.MainForm!)
+            using (var profile = LoadPage<ProfileFrm>(profileNavigation))
             {
                 var name = profile.Controls.Find("FullName", true).Single();
                 var email = profile.Controls.Find("Email", true).Single();
                 Check(name.Text == a.User.Name && email.Text == first, "profile loads account details");
+                Click(profile, "Edit");
                 name.Text = " Updated Name ";
                 email.Text = updated.ToUpperInvariant();
                 Click(profile, "SaveChanges");
-                Check(profile.DialogResult == DialogResult.OK && a.User.Name == "Updated Name"
+                Check(profile.Visible && profile.Controls.Find("Edit", true).Single().Visible && a.User.Name == "Updated Name"
                     && a.User.Email == updated, "profile updates session");
             }
             Check(WalletStore.Login(updated, "0123").User == a.User &&
@@ -148,10 +167,13 @@ internal static class Program
                     "withdrawal records selected card");
             }
             Check(b.NextNotification() == null, "notifications stay with the initiating session");
-            Check(a.NextNotification() == new TransactionNotice("Deposit", 15000, "KHR") &&
-                a.NextNotification() == new TransactionNotice("Deposit", 125.25m, "USD") &&
-                a.NextNotification() == new TransactionNotice("Transfer", 25.25m, "USD") &&
-                a.NextNotification() == new TransactionNotice("Withdraw", 10, "USD") &&
+            var receipts = a.History().AsEnumerable().Reverse().ToList();
+            Check(receipts.Count == 4 && receipts[0] is { Type: "Deposit", Delta: 15000, Currency: "KHR" } &&
+                receipts[1] is { Type: "Deposit", Delta: 125.25m, Currency: "USD" } &&
+                receipts[2] is { Type: "Transfer", Delta: -25.25m, Currency: "USD" } &&
+                receipts[2].OtherWalletSuffix == target.Number[^4..] &&
+                receipts[3] is { Type: "Withdraw", Delta: -10, Currency: "USD" } &&
+                receipts.All(row => a.NextNotification() == row) &&
                 a.NextNotification() == null, "transaction notifications dequeue once in FIFO order");
             Check(a.Wallets().First().Balance == 90 && b.Wallets().Single().Balance == 25.25m,"balances");
             Check(a.History().Count == 4 && b.History().Single().Delta == 25.25m,"history");
@@ -180,7 +202,6 @@ internal static class Program
                     dashboard.Controls.Find("SettingsButton", true).Single().Visible &&
                     dashboard.Controls.Find("uiLabel22", true).Single().Text == a.User.Name, "dashboard account menu and name");
                 Check(dashboard.Controls.Find("uiLabel5",true).Single().Text == 90m.ToString("N2"),"dashboard balance");
-                CheckMenuHighlight<ProfileFrm>(dashboard, "uiButton1", "ProfileButton");
                 using var history = LoadPage<History>(navigation);
                 var grid = (DataGridView)history.Controls.Find("dgvTransactions",true).Single();
                 Check(grid.Rows.Count == 4,"history grid");
@@ -189,7 +210,6 @@ internal static class Program
                 using var wallet = LoadPage<MyWalletFrm>(navigation);
                 Check(wallet.Controls.Find("uiTextBox1",true).Single().Text == "$" + 90m.ToString("N2"),"wallet balance");
                 Check(wallet.Controls.Find("lblWalletName",true).Single().Text == "Holiday","additional wallet tile");
-                CheckMenuHighlight<SettingsFrm>(wallet, "uiButton6", "SettingsButton");
                 using var cards = LoadPage<CardFrm>(navigation);
                 var cardWallets = cards.Controls.Find("lblHolder", true)
                     .ToDictionary(label => label.Text, label => label.Parent!.Controls["lblWallet"]!.Text);
@@ -460,30 +480,6 @@ internal static class Program
         Check(next is Login && signup.IsDisposed, "signup returns to login");
     }
 
-    private static void CheckMenuHighlight<T>(Form page, string pageName, string menuName) where T : Form
-    {
-        var current = (Sunny.UI.UIButton)page.Controls.Find(pageName, true).Single();
-        var menu = (Sunny.UI.UIButton)page.Controls.Find(menuName, true).Single();
-        var navy = Color.FromArgb(28, 53, 94);
-        bool highlighted = false;
-        using var timer = new System.Windows.Forms.Timer { Interval = 50 };
-        timer.Tick += (_, _) =>
-        {
-            var dialog = Application.OpenForms.OfType<T>().FirstOrDefault();
-            if (dialog == null) return;
-            timer.Stop();
-            var overlay = dialog.Owner!;
-            var center = menu.PointToScreen(new Point(menu.Width / 2, menu.Height / 2));
-            highlighted = menu.FillColor == Color.Gold && menu.ForeColor == navy &&
-                current.FillColor == navy && overlay.Region?.IsVisible(overlay.PointToClient(center)) == false;
-            Click(dialog, "Cancel");
-        };
-        timer.Start();
-        Click(page, menuName);
-        Check(highlighted && current.FillColor == Color.Gold && menu.FillColor == navy,
-            menuName + " stays gold above the overlay and restores the page highlight on close");
-    }
-
     private static void CheckLogout(Navigation navigation, Dashboard dashboard)
     {
         var session = navigation.Store;
@@ -534,8 +530,9 @@ internal static class Program
             Check(WalletStore.Login(store.User.Email, "0123").User == store.User, "cancel preserves current PIN");
         }
 
-        using var settings = new SettingsFrm(store) { ShowInTaskbar = false, Opacity = 0 };
-        settings.Show();
+        using var navigation = new Navigation(store);
+        using var login = navigation.MainForm!;
+        using var settings = LoadPage<SettingsFrm>(navigation);
         bool locked = false, verified = false;
         using var timer = new System.Windows.Forms.Timer { Interval = 50 };
         timer.Tick += (_, _) =>
@@ -589,6 +586,138 @@ internal static class Program
         finally { File.Delete(path); }
     }
 
+    private static void CheckReceipts(History history, List<Wallet> wallets)
+    {
+        var transfer = new ActivityRow(1, "Main Wallet", "USD", new DateTime(2026, 12, 29, 15, 25, 30),
+            "63b428dd4913441cb2bd47a1dbad6605", "Transfer", -120.75m, "Completed", "Dinner with friends", "4432");
+        var incoming = transfer with { WalletId = 2, Wallet = "Travel savings", Delta = 120.75m, OtherWalletSuffix = "7890" };
+        var pending = transfer with { Status = "Pending", Type = "Deposit", Delta = 50, OtherWalletSuffix = null };
+        history.DisplayHistory(wallets, [pending, transfer, incoming]);
+        var grid = (DataGridView)history.Controls.Find("dgvTransactions", true).Single();
+        var button = history.Controls.Find("ViewReceipt", true).Single();
+        history.Enabled = true;
+        Check(!button.Enabled, "receipt action requires a selection");
+        grid.Rows[0].Selected = true;
+        Check(button.Text == "View details", "pending activity is labeled as details");
+        history.Controls.Find("uiTextBox1", true).Single().Text = "Travel savings";
+        grid.Rows[0].Selected = true;
+        Check(grid.Rows.Count == 1 && Equals(grid.Rows[0].Tag, incoming) && button.Enabled && button.Text == "View receipt",
+            "filtered history keeps the correct side of a transfer");
+        bool opened = false;
+        using var timer = new System.Windows.Forms.Timer { Interval = 60 };
+        timer.Tick += (_, _) =>
+        {
+            var dialog = Application.OpenForms.OfType<ReceiptForm>().FirstOrDefault();
+            if (dialog == null) return;
+            timer.Stop();
+            opened = dialog.Text == "Transaction receipt" && dialog.Controls.Find("SaveReceipt", true).Single().Visible &&
+                dialog.Controls.Find("CopyReference", true).Single().Visible && WalletTheme.IsDark(dialog);
+            Click(dialog, "CloseReceipt");
+        };
+        timer.Start();
+        Click(history, "ViewReceipt");
+        Check(opened, "History opens a themed receipt with copy and save actions");
+        using var receipt = ReceiptImage.Render(transfer, true);
+        var large = transfer with { Wallet = new string('W', 50), Note = new string('W', 255), Delta = -9999999999999999.99m };
+        using var longReceipt = ReceiptImage.Render(large, false);
+        using var png = new MemoryStream();
+        receipt.Save(png, System.Drawing.Imaging.ImageFormat.Png);
+        png.Position = 0;
+        using var decoded = Image.FromStream(png);
+        Check(decoded.Size == receipt.Size && longReceipt.Height > receipt.Height, "receipt PNG round trip and long note layout");
+        using var demo = new ReceiptForm(large, false) { Opacity = 0, ShowInTaskbar = false };
+        demo.Show();
+        var viewport = (Panel)demo.Controls["ReceiptPreview"]!;
+        Check(viewport.VerticalScroll.Visible && !viewport.HorizontalScroll.Visible,
+            "long receipts scroll vertically without hiding the footer controls");
+        using var failed = new ReceiptForm(transfer with { Status = "Failed" }, true);
+        Check(failed.Text == "Transaction details", "failed transactions do not get a completed receipt");
+    }
+
+    private static void CheckPageThemes()
+    {
+        // Disabled pages run their Load handlers without starting SQL refreshes.
+        static T LoadOffline<T>(Navigation navigation) where T : Form, IPage, new()
+        {
+            var page = new T { Enabled = false, ShowInTaskbar = false, Opacity = 0 };
+            page.Connect(navigation);
+            page.Show();
+            Application.DoEvents();
+            return page;
+        }
+
+        var path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        try
+        {
+            var store = new WalletStore(new Account(1, "Test", "test@example.com", "01234567"), new WalletPreferences(path));
+            using var navigation = new Navigation(store);
+            using var login = navigation.MainForm!;
+            using var dashboard = LoadOffline<Dashboard>(navigation);
+            store.Preferences.Save(store.Preferences.Current with { DarkMode = true });
+            using var wallet = LoadOffline<MyWalletFrm>(navigation);
+            List<Wallet> sample = [new(1, "Main Wallet", "PP1234567890", "USD", 3240.95m), new(2, "Travel savings", "PP9876543210", "KHR", 980000), new(3, "Everyday expenses", "PP3456789123", "USD", 420.50m)];
+            wallet.DisplayWallets(sample);
+            var extra = wallet.Controls.Find("txtBalance", true).First();
+            using var history = LoadOffline<History>(navigation);
+            CheckReceipts(history, sample);
+            using var cards = LoadOffline<CardFrm>(navigation);
+            var first = new Card(1, 1, "Everyday Virtual", "Virtual", "9042", "active", 500, true, false, new DateTime(2030, 8, 1));
+            var second = first with { Id = 2, WalletId = 2, Label = "Travel Card", Type = "Physical", Digits = "1234", Status = "frozen" };
+            cards.DisplayCards([first, second], sample);
+            var list = (FlowLayoutPanel)cards.Controls.Find("flowCards", true).Single();
+            Check(list.ClientRectangle.Contains(list.Controls[0].Bounds) && !list.HorizontalScroll.Visible &&
+                list.Controls.Find("FreezeCardBtn", true).Single().Text == "Unfreeze card",
+                "second card fits and shows its frozen state");
+            cards.DisplayCards([first, second, first with { Id = 3, Label = new string('W', 50) }], sample);
+            Check(list.VerticalScroll.Visible && !list.HorizontalScroll.Visible &&
+                list.Controls[1].Controls.Find("lblHolder", true).Single() is Label { AutoEllipsis: true },
+                "extra cards scroll vertically and long names stay inside the preview");
+            cards.DisplayCards([], sample);
+            Check(cards.Controls.Find("EmptyCards", true).Single().Visible && list.Controls.Count == 0,
+                "empty cards page shows guidance");
+            cards.DisplayCards([first, second], sample);
+            using var tile = new CardControl();
+            Card? saved = null;
+            Card? closed = null;
+            tile.Bind(first, sample[0], data => saved = data, data => closed = data);
+            tile.Bind(second, sample[1], data => saved = data, data => closed = data);
+            ((Sunny.UI.UISwitch)tile.Controls.Find("OnlinePayment_ToggleBtn", true).Single()).Active = false;
+            ((Sunny.UI.UISwitch)tile.Controls.Find("International_PaymentToggle", true).Single()).Active = true;
+            ((ReaLTaiizor.Controls.DungeonTrackBar)tile.Controls.Find("Dailyspend_trackbar", true).Single()).Value = 7;
+            Click(tile, "SaveCard");
+            Check(saved == (second with { Online = false, International = true, Limit = 700 }),
+                "saving applies switches and limit to the current card");
+            Click(tile, "FreezeCardBtn");
+            Click(tile, "CloseCard");
+            Check(saved == (second with { Status = "active" }) && closed == second,
+                "unfreeze and close target the current card");
+            var grid = (DataGridView)history.Controls.Find("dgvTransactions", true).Single();
+            var chart = dashboard.Controls.Find("chart1", true).Single();
+            Click(dashboard, "ProfileButton");
+            using var profile = (ProfileFrm)navigation.MainForm!;
+            Check(!profile.Modal && profile.Owner == null && profile.Visible &&
+                ((Sunny.UI.UIButton)profile.Controls.Find("ProfileButton", true).Single()).FillColor == Color.Gold,
+                "Profile opens as the active sidebar page");
+            Click(profile, "Edit");
+            var name = profile.Controls.Find("FullName", true).Single();
+            name.Text = "New name";
+            Click(profile, "Cancel");
+            Check(name.Text == store.User.Name && !name.Visible, "cancel restores profile details");
+            Click(profile, "SettingsButton");
+            using var settings = (SettingsFrm)navigation.MainForm!;
+            Check(profile.IsDisposed && !settings.Modal && settings.Visible &&
+                ((Sunny.UI.UIButton)settings.Controls.Find("SettingsButton", true).Single()).FillColor == Color.Gold,
+                "Settings replaces Profile as the active sidebar page");
+            Check(chart.BackColor == WalletTheme.Surface && grid.BackgroundColor == WalletTheme.Surface &&
+                extra.ForeColor == WalletTheme.Text && WalletTheme.IsDark(cards),
+                "dark mode covers the chart, history, extra wallets and cards");
+            store.Preferences.Save(store.Preferences.Current with { DarkMode = false });
+            Check(chart.BackColor == Color.White && grid.BackgroundColor == Color.White &&
+                extra.ForeColor == Color.Black && !WalletTheme.IsDark(cards), "open pages return to light mode");
+        }
+        finally { File.Delete(path); }
+    }
+
     private static void CheckSettings()
     {
         var path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
@@ -596,34 +725,55 @@ internal static class Program
         {
             var preferences = new WalletPreferences(path);
             var account = new Account(1, "Test", "test@example.com", "01234567");
-            using (var settings = new SettingsFrm(new WalletStore(account, preferences)))
+            using var page = new Form { BackColor = Color.White, Opacity = 0, ShowInTaskbar = false };
+            var panel = new Sunny.UI.UIPanel { FillColor = Color.WhiteSmoke };
+            var label = new Sunny.UI.UILabel { ForeColor = Color.Black };
+            panel.Controls.Add(label);
+            page.Controls.Add(panel);
+            WalletUI.Watch(page, preferences, () => { });
+            page.Show();
+            using var navigation = new Navigation(new WalletStore(account, preferences));
+            using var login = navigation.MainForm!;
+            using (var settings = LoadPage<SettingsFrm>(navigation))
             {
-                settings.Opacity = 0;
-                settings.Show();
-                Check(settings.Controls["CurrencyValue"]!.Visible && settings.Controls["RefreshValue"]!.Visible &&
-                    !settings.Controls["Currency"]!.Visible && !settings.Controls["Refresh"]!.Visible &&
-                    !settings.Controls["SaveChanges"]!.Visible && settings.Controls["Edit"]!.Visible &&
-                    settings.Controls["Cancel"]!.Text == "Close", "settings open read-only");
+                Check(settings.Controls.Find("CurrencyValue", true).Single().Visible && settings.Controls.Find("RefreshValue", true).Single().Visible &&
+                    !settings.Controls.Find("Currency", true).Single().Visible && !settings.Controls.Find("Refresh", true).Single().Visible &&
+                    !settings.Controls.Find("SaveChanges", true).Single().Visible && settings.Controls.Find("Edit", true).Single().Visible &&
+                    !settings.Controls.Find("Cancel", true).Single().Visible, "settings open read-only");
                 Click(settings, "Edit");
-                Check(settings.Controls["Currency"]!.Visible && settings.Controls["Refresh"]!.Visible &&
-                    settings.Controls["SaveChanges"]!.Visible && settings.Controls["Cancel"]!.Text == "Cancel" &&
+                Check(settings.Controls.Find("Currency", true).Single().Visible && settings.Controls.Find("Refresh", true).Single().Visible &&
+                    settings.Controls.Find("SaveChanges", true).Single().Visible && settings.Controls.Find("Cancel", true).Single().Text == "Cancel" &&
                     !File.Exists(path), "Edit reveals preferences without saving");
-                ((Sunny.UI.UIComboBox)settings.Controls["Currency"]!).SelectedIndex = 1;
-                ((Sunny.UI.UIComboBox)settings.Controls["Refresh"]!).SelectedIndex = 2;
+                ((Sunny.UI.UIComboBox)settings.Controls.Find("Currency", true).Single()).SelectedIndex = 1;
+                ((Sunny.UI.UIComboBox)settings.Controls.Find("Refresh", true).Single()).SelectedIndex = 2;
+                var darkMode = (CheckBox)settings.Controls.Find("DarkMode", true).Single();
+                Check(darkMode.Visible && !darkMode.Checked, "dark mode defaults off");
+                darkMode.Checked = true;
                 Click(settings, "SaveChanges");
+                Check(settings.Visible && WalletTheme.IsDark(settings) && panel.FillColor == WalletTheme.Canvas && label.ForeColor == WalletTheme.Text,
+                    "saving dark mode updates the open page");
             }
             var saved = new WalletPreferences(path);
-            using var reopened = new SettingsFrm(new WalletStore(account, saved));
-            Check(reopened.Controls["CurrencyValue"]!.Text == "KHR — Cambodian Riel" &&
-                reopened.Controls["RefreshValue"]!.Text == "Every 60 seconds", "summary shows saved settings");
+            using var next = new Navigation(new WalletStore(account, saved));
+            using var nextLogin = next.MainForm!;
+            using var reopened = LoadPage<SettingsFrm>(next);
+            var toggle = (CheckBox)reopened.Controls.Find("DarkMode", true).Single();
+            Check(toggle.Checked && reopened.Controls.Find("DarkModeValue", true).Single().Text == "On",
+                "dark mode persists across sessions");
+            Check(reopened.Controls.Find("CurrencyValue", true).Single().Text == "KHR — Cambodian Riel" &&
+                reopened.Controls.Find("RefreshValue", true).Single().Text == "Every 60 seconds", "summary shows saved settings");
             Click(reopened, "Edit");
-            var refresh = (Sunny.UI.UIComboBox)reopened.Controls["Refresh"]!;
-            Check(refresh.SelectedIndex == 2 && ((Sunny.UI.UIComboBox)reopened.Controls["Currency"]!).SelectedIndex == 1,
+            var refresh = (Sunny.UI.UIComboBox)reopened.Controls.Find("Refresh", true).Single();
+            Check(refresh.SelectedIndex == 2 && ((Sunny.UI.UIComboBox)reopened.Controls.Find("Currency", true).Single()).SelectedIndex == 1,
                 "saved currency and refresh interval reopen");
             refresh.SelectedIndex = 0;
+            toggle.Checked = false;
             Click(reopened, "Cancel");
-            Check(saved.Current.RefreshSeconds == 60 && new WalletPreferences(path).Current == saved.Current,
+            Check(toggle.Checked && refresh.SelectedIndex == 2 && saved.Current.DarkMode && saved.Current.RefreshSeconds == 60 && new WalletPreferences(path).Current == saved.Current,
                 "cancel discards settings");
+            preferences.Save(preferences.Current with { DarkMode = false });
+            Check(panel.FillColor == Color.WhiteSmoke && label.ForeColor == Color.Black,
+                "switching back restores light colors");
         }
         finally { File.Delete(path); }
     }
@@ -639,8 +789,8 @@ internal static class Program
         var list = (FlowLayoutPanel)page.Controls.Find("flowWallets", true).Single();
         Check(list.Controls.Count == 1 && list.Controls[0].Visible &&
             list.ClientRectangle.Contains(list.Controls[0].Bounds), "first added wallet fits the list");
-        page.DisplayWallets([main, holiday, new Wallet(3, "Travel", "PP3", "USD", 20)]);
-        Check(list.Controls.Count == 2 && list.VerticalScroll.Visible &&
+        page.DisplayWallets([main, holiday, new Wallet(3, "Savings", "PP3", "USD", 20), new Wallet(4, "Travel", "PP4", "USD", 30)]);
+        Check(list.Controls.Count == 3 && list.VerticalScroll.Visible && !list.HorizontalScroll.Visible &&
             list.Controls[0].Controls.Find("lblWalletName", true).Single().Text == "Travel" &&
             list.ClientRectangle.Contains(list.Controls[0].Bounds), "newest wallet visible above older wallets");
     }

@@ -27,6 +27,12 @@ The example trusts the local development server certificate. Keep credentials ou
 
 **Example** — Alice deposits $125.25, sends Bob $25.25 and withdraws $10. Alice ends with $90 and Bob has $25.25. The transfer has one reference and two wallet entries, −$25.25 and +$25.25. Deposits and withdrawals have one entry each. A transfer between two wallets owned by Alice appears twice in her history because each wallet has its own side.
 
+## Transaction receipts
+
+After a deposit, withdrawal, transfer or wallet opening deposit, PayPocket shows a simulated receipt. Choose **Copy ID** to copy its reference or **Save PNG** to save a local image in the current theme. The image includes the wallet name and transaction note.
+
+In **History**, select a row and choose **View receipt**, double-click the row or press Enter. Pending and failed transactions open as **View details**. For transfers between your own wallets, select the outgoing or incoming row to see that wallet's side.
+
 ## Close a card or delete a wallet
 
 On **Card**, choose **Close card** and check the label and last four digits before confirming. Closing an active or frozen card is permanent. The linked wallet keeps its balance. Use **Freeze card** for a temporary pause.
@@ -48,7 +54,7 @@ Both actions preserve the database records. Closed cards cannot be used again. D
 | Structure | Where to find it | Why it fits |
 | --- | --- | --- |
 | List<T> | MyWalletFrm, History, CardFrm | Ordered display and constant-time indexed access. Filtering scans the list in O(n). |
-| Queue<TransactionNotice> | WalletStore and WalletUI | FIFO delivery. Enqueue is amortized O(1) and dequeue is O(1). Notices disappear when consumed or the session ends. |
+| Queue<ActivityRow> | WalletStore and WalletUI | Receipts appear in FIFO order. Enqueue is amortized O(1) and dequeue is O(1). The queue is session-only. History retains the transactions. |
 | Dictionary<int, Wallet> | CardFrm | Build the index once in O(w) and look up each card's wallet in O(1) on average. Total expected work is O(w + c) for w wallets and c cards. |
 | LINQ ToLookup | Dashboard | Group posted activity by date once, then read the seven chart days. |
 | Records and SequenceEqual | WalletStore and page refresh methods | Value comparisons let pages skip rebuilding unchanged lists. Comparison still takes O(n) in the worst case. |

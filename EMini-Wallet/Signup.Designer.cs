@@ -53,7 +53,8 @@
             stxtname = new Sunny.UI.UITextBox();
             uiLabel12 = new Sunny.UI.UILabel();
             uiLabel11 = new Sunny.UI.UILabel();
-            uiLabel8 = new Sunny.UI.UILabel();
+            stxtemail = new Sunny.UI.UITextBox();
+            emailLabel = new Sunny.UI.UILabel();
             uiLabel7 = new Sunny.UI.UILabel();
             panel1.SuspendLayout();
             uiPanel1.SuspendLayout();
@@ -193,7 +194,8 @@
             uiPanel4.Controls.Add(stxtname);
             uiPanel4.Controls.Add(uiLabel12);
             uiPanel4.Controls.Add(uiLabel11);
-            uiPanel4.Controls.Add(uiLabel8);
+            uiPanel4.Controls.Add(stxtemail);
+            uiPanel4.Controls.Add(emailLabel);
             uiPanel4.Controls.Add(uiLabel7);
             uiPanel4.FillColor = Color.White;
             uiPanel4.FillDisableColor = Color.Transparent;
@@ -218,7 +220,7 @@
             uiButton1.BackgroundImageLayout = ImageLayout.Stretch;
             uiButton1.FillColor = Color.Transparent;
             uiButton1.Font = new Font("Microsoft Sans Serif", 12F);
-            uiButton1.Location = new Point(346, 18);
+            uiButton1.Location = new Point(346, 6);
             uiButton1.MinimumSize = new Size(1, 1);
             uiButton1.Name = "uiButton1";
             uiButton1.RectColor = Color.Transparent;
@@ -452,23 +454,42 @@
             uiLabel11.TabIndex = 1;
             uiLabel11.Text = "Already have an account?";
             // 
-            // uiLabel8
-            // 
-            uiLabel8.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            uiLabel8.ForeColor = Color.DimGray;
-            uiLabel8.Location = new Point(71, 66);
-            uiLabel8.Name = "uiLabel8";
-            uiLabel8.Size = new Size(255, 19);
-            uiLabel8.TabIndex = 1;
-            uiLabel8.Text = "Create your account";
+            // stxtemail
+            //
+            stxtemail.AccessibleName = "Email";
+            stxtemail.MaxLength = 50;
+            stxtemail.FillColor = Color.WhiteSmoke;
+            stxtemail.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            stxtemail.Location = new Point(70, 58);
+            stxtemail.Margin = new Padding(4, 5, 4, 5);
+            stxtemail.MinimumSize = new Size(1, 16);
+            stxtemail.Name = "stxtemail";
+            stxtemail.Padding = new Padding(5);
+            stxtemail.Radius = 15;
+            stxtemail.RectColor = Color.WhiteSmoke;
+            stxtemail.ShowText = false;
+            stxtemail.Size = new Size(299, 35);
+            stxtemail.TabIndex = 0;
+            stxtemail.TextAlignment = ContentAlignment.MiddleLeft;
+            stxtemail.Watermark = "Enter your email address";
+            //
+            // emailLabel
+            //
+            emailLabel.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            emailLabel.ForeColor = Color.DimGray;
+            emailLabel.Location = new Point(70, 34);
+            emailLabel.Name = "emailLabel";
+            emailLabel.Size = new Size(75, 19);
+            emailLabel.TabIndex = 2;
+            emailLabel.Text = "Email";
             // 
             // uiLabel7
             // 
-            uiLabel7.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiLabel7.Font = new Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiLabel7.ForeColor = Color.FromArgb(48, 48, 48);
-            uiLabel7.Location = new Point(68, 28);
+            uiLabel7.Location = new Point(68, 2);
             uiLabel7.Name = "uiLabel7";
-            uiLabel7.Size = new Size(299, 38);
+            uiLabel7.Size = new Size(270, 32);
             uiLabel7.TabIndex = 0;
             uiLabel7.Text = "Welcome to PayPocket";
             // 
@@ -507,7 +528,8 @@
         private Sunny.UI.UITextBox stxtpin;
         private Sunny.UI.UILabel uiLabel10;
         private Sunny.UI.UILabel uiLabel11;
-        private Sunny.UI.UILabel uiLabel8;
+        private Sunny.UI.UITextBox stxtemail;
+        private Sunny.UI.UILabel emailLabel;
         private Sunny.UI.UILabel uiLabel7;
         private Sunny.UI.UITextBox stxtphonenum;
         private Sunny.UI.UILabel uiLabel13;

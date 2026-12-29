@@ -79,8 +79,6 @@
             uiLabel6 = new Sunny.UI.UILabel();
             uiLabel5 = new Sunny.UI.UILabel();
             uiLabel4 = new Sunny.UI.UILabel();
-            btnSend_Click2 = new Sunny.UI.UIButton();
-            btnDeposit_Click2 = new Sunny.UI.UIButton();
             uiLabel3 = new Sunny.UI.UILabel();
             uiPanel1.SuspendLayout();
             uiPanel2.SuspendLayout();
@@ -196,7 +194,6 @@
             uiButton3.Text = "History";
             uiButton3.TipsFont = new Font("Microsoft Sans Serif", 9F);
             uiButton3.TipsForeColor = Color.Transparent;
-            uiButton3.Click += uiButton3_Click;
             // 
             // uiButton2
             // 
@@ -267,8 +264,6 @@
             uiPanel2.Controls.Add(uiPanel5);
             uiPanel2.Controls.Add(uiPanel4);
             uiPanel2.Controls.Add(uiPanel3);
-            uiPanel2.Controls.Add(btnSend_Click2);
-            uiPanel2.Controls.Add(btnDeposit_Click2);
             uiPanel2.Controls.Add(uiLabel3);
             uiPanel2.Dock = DockStyle.Fill;
             uiPanel2.FillColor = Color.WhiteSmoke;
@@ -810,47 +805,6 @@
             uiLabel4.TabIndex = 0;
             uiLabel4.Text = "Total Balacne";
             // 
-            // btnSend_Click2
-            // 
-            btnSend_Click2.Anchor = AnchorStyles.None;
-            btnSend_Click2.FillColor = Color.White;
-            btnSend_Click2.FillColor2 = Color.FromArgb(28, 53, 94);
-            btnSend_Click2.FillDisableColor = Color.FromArgb(28, 53, 94);
-            btnSend_Click2.FillHoverColor = Color.FromArgb(28, 53, 94);
-            btnSend_Click2.FillPressColor = Color.FromArgb(28, 53, 94);
-            btnSend_Click2.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSend_Click2.ForeColor = Color.FromArgb(28, 53, 94);
-            btnSend_Click2.Location = new Point(961, 74);
-            btnSend_Click2.MinimumSize = new Size(1, 1);
-            btnSend_Click2.Name = "btnSend_Click2";
-            btnSend_Click2.Radius = 14;
-            btnSend_Click2.RectColor = Color.WhiteSmoke;
-            btnSend_Click2.RectHoverColor = Color.WhiteSmoke;
-            btnSend_Click2.RectPressColor = Color.WhiteSmoke;
-            btnSend_Click2.Size = new Size(82, 35);
-            btnSend_Click2.TabIndex = 2;
-            btnSend_Click2.Text = "Send";
-            btnSend_Click2.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            btnSend_Click2.Click += btnSend_Click2_Click;
-            // 
-            // btnDeposit_Click2
-            // 
-            btnDeposit_Click2.Anchor = AnchorStyles.None;
-            btnDeposit_Click2.FillColor = Color.FromArgb(28, 53, 94);
-            btnDeposit_Click2.FillColor2 = Color.LightSlateGray;
-            btnDeposit_Click2.FillHoverColor = Color.LightSlateGray;
-            btnDeposit_Click2.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDeposit_Click2.Location = new Point(844, 74);
-            btnDeposit_Click2.MinimumSize = new Size(1, 1);
-            btnDeposit_Click2.Name = "btnDeposit_Click2";
-            btnDeposit_Click2.Radius = 16;
-            btnDeposit_Click2.RectColor = Color.WhiteSmoke;
-            btnDeposit_Click2.Size = new Size(100, 35);
-            btnDeposit_Click2.TabIndex = 2;
-            btnDeposit_Click2.Text = "Deposit";
-            btnDeposit_Click2.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            btnDeposit_Click2.Click += btnDeposit_Click2_Click;
-            // 
             // uiLabel3
             // 
             uiLabel3.Anchor = AnchorStyles.None;
@@ -902,8 +856,6 @@
         private Sunny.UI.UIButton uiButton3;
         private Sunny.UI.UIButton uiButton2;
         private Sunny.UI.UILabel uiLabel3;
-        private Sunny.UI.UIButton btnDeposit_Click2;
-        private Sunny.UI.UIButton btnSend_Click2;
         private Sunny.UI.UIPanel uiPanel3;
         private Sunny.UI.UILabel uiLabel6;
         private Sunny.UI.UILabel uiLabel5;

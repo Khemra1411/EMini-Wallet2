@@ -6,7 +6,8 @@ namespace EMini_Wallet;
 internal sealed class WalletPreferences
 {
     private readonly string path;
-    internal record Values(string Currency = "USD", int RefreshSeconds = 15, bool HideBalances = false);
+    internal record Values(string Currency = "USD", int RefreshSeconds = 15, bool HideBalances = false,
+        bool DarkMode = false);
     internal Values Current { get; private set; } = new();
     internal event Action? Changed;
 
@@ -95,112 +96,6 @@ internal abstract class AccountDialog : Form
         Controls.Add(input);
         return input;
     }
-}
-
-internal sealed class ProfileFrm : AccountDialog
-{
-    internal ProfileFrm(WalletStore store) : base("Profile", "Use your name or email address to sign in to PayPocket.")
-    {
-        var name = Field("Full name", 0, Input("FullName", store.User.Name));
-        var email = Field("Email address", 1, Input("Email", store.User.Email));
-        Controls.Add(Caption($"Phone number   {store.User.Phone}", 294, 10, Color.DimGray));
-        var fields = new AccountFields(this);
-        fields.Add(name, AccountValidation.FullName);
-        fields.Add(email, AccountValidation.Email);
-        SaveButton.Click += (_, _) =>
-        {
-            if (WalletUI.Try(this, () =>
-            {
-                fields.Validate();
-                store.UpdateProfile(name.Text, email.Text);
-            })) DialogResult = DialogResult.OK;
-        };
-    }
-
-    private static UITextBox Input(string id, string value) => new()
-    {
-        Name = id, Text = value, MaxLength = 50, Radius = 12, RectColor = Color.DimGray
-    };
-}
-
-internal sealed class SettingsFrm : AccountDialog
-{
-    internal SettingsFrm(WalletStore store) : base("Settings", "Manage your device preferences and account PIN.")
-    {
-        var preferences = store.Preferences;
-        var current = preferences.Current;
-        var currency = Field("Default dashboard currency", 0, Choice("Currency"));
-        WalletUI.Fill(currency, ["USD — US Dollar", "KHR — Cambodian Riel"], current.Currency == "KHR" ? 1 : 0);
-        int[] seconds = [15, 30, 60];
-        var refresh = Field("Refresh wallet data", 1, Choice("Refresh"));
-        WalletUI.Fill(refresh, seconds.Select(s => $"Every {s} seconds"), Array.IndexOf(seconds, current.RefreshSeconds));
-
-        Label ShowValue(UIComboBox choice)
-        {
-            var value = Caption(choice.SelectedItem!.ToString()!, choice.Top, 12, Color.Black);
-            value.Name = choice.Name + "Value";
-            value.Bounds = choice.Bounds;
-            value.AccessibleName = choice.AccessibleName + ": " + value.Text;
-            choice.Visible = false;
-            Controls.Add(value);
-            return value;
-        }
-
-        var currencyValue = ShowValue(currency);
-        var refreshValue = ShowValue(refresh);
-        var cancel = Controls["Cancel"]!;
-        cancel.Text = "Close";
-        SaveButton.Visible = false;
-        var edit = Button("Edit", 260, Navy, Color.White);
-        edit.Name = "Edit";
-        edit.TabIndex = 4;
-        edit.Click += (_, _) =>
-        {
-            currencyValue.Visible = refreshValue.Visible = edit.Visible = false;
-            currency.Visible = refresh.Visible = SaveButton.Visible = true;
-            cancel.Text = "Cancel";
-            currency.Focus();
-        };
-        Controls.Add(edit);
-
-        var pinStatus = Caption("Account security", 296, 10, Navy);
-        pinStatus.Width = 212;
-        var changePin = Button("Change PIN", 260, Color.White, Navy);
-        changePin.Name = "ChangePin";
-        changePin.SetBounds(260, 288, 212, 40);
-        changePin.TabIndex = 2;
-        cancel.TabIndex = 3;
-        SaveButton.TabIndex = 4;
-        changePin.Click += (_, _) =>
-        {
-            using var dialog = new ChangePinFrm(store);
-            if (DialogHelper.ShowWithDim(this, dialog) != DialogResult.OK) return;
-            pinStatus.Text = "PIN changed successfully";
-            pinStatus.ForeColor = Color.SeaGreen;
-        };
-        Controls.AddRange([pinStatus, changePin]);
-        SaveButton.Click += (_, _) =>
-        {
-            try
-            {
-                preferences.Save(preferences.Current with
-                {
-                    Currency = currency.SelectedIndex == 1 ? "KHR" : "USD",
-                    RefreshSeconds = seconds[refresh.SelectedIndex]
-                });
-                DialogResult = DialogResult.OK;
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                MessageBox.Show(this, "Could not save settings on this device.", "PayPocket");
-            }
-        };
-    }
-
-    private static UIComboBox Choice(string id) => new()
-    {
-        Name = id, Radius = 12, RectColor = Color.DimGray, FillColor = Color.White
-    };
 }
 
 internal sealed class ChangePinFrm : AccountDialog

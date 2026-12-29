@@ -33,7 +33,9 @@ namespace EMini_Wallet
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
-            g.Clear(Color.White);
+            bool dark = WalletTheme.IsDark(this);
+            var text = dark ? WalletTheme.Text : Color.FromArgb(30, 36, 50);
+            g.Clear(BackColor);
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
             for (int i = 0; i < items.Count; i++)
@@ -42,7 +44,7 @@ namespace EMini_Wallet
                 int y = i * RowHeight;
 
                 if (i < items.Count - 1)
-                    using (var pen = new Pen(Color.FromArgb(235, 238, 243)))
+                    using (var pen = new Pen(dark ? WalletTheme.Line : Color.FromArgb(235, 238, 243)))
                         g.DrawLine(pen, 0, y + RowHeight - 1, Width, y + RowHeight - 1);
 
                 int d = 34;
@@ -65,12 +67,12 @@ namespace EMini_Wallet
                 using (var f2 = new Font("Segoe UI", 8f))
                 {
                     TextRenderer.DrawText(g, it.Title, f1, new Point(54, y + 9),
-                        Color.FromArgb(30, 36, 50));
+                        text);
                     TextRenderer.DrawText(g, it.Date, f2, new Point(54, y + 29),
-                        Color.FromArgb(120, 130, 145));
+                        dark ? WalletTheme.Muted : Color.FromArgb(120, 130, 145));
                 }
 
-                Color c = it.IsIn ? Color.FromArgb(13, 122, 85) : Color.FromArgb(30, 36, 50);
+                Color c = it.IsIn ? (dark ? WalletTheme.Positive : Color.FromArgb(13, 122, 85)) : text;
                 using (var f = new Font("Segoe UI Semibold", 10f))
                     TextRenderer.DrawText(g, it.Amount, f,
                         new Rectangle(0, y, Width - 8, RowHeight), c,

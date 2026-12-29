@@ -1,38 +1,33 @@
-namespace EMini_Wallet;
+﻿namespace EMini_Wallet;
 
 public partial class WalletControl : UserControl
 {
+    private Wallet boundWallet = null!;
+    private Action<Form> open = null!;
+    private Action delete = null!;
+
     public WalletControl() => InitializeComponent();
 
-    private Wallet boundWallet = null!;
-
-    internal void DisplayBalance(bool hidden) => txtBalance.Text = FormatBalance(boundWallet, hidden);
+    internal void DisplayBalance(bool hidden) => balance.Text = FormatBalance(boundWallet, hidden);
 
     internal static string FormatBalance(Wallet wallet, bool hidden) =>
         hidden ? WalletUI.HiddenBalance :
         wallet.Currency == "KHR" ? $"៛{wallet.Balance:N2}" : $"${wallet.Balance:N2}";
 
-    internal static void AddDeleteButton(Control panel, Control withdraw, Control deposit, Action delete)
+    internal void Bind(Wallet wallet, bool hidden, Action<Form> open, Action delete, bool primary = false)
     {
-        int left = withdraw.Right + deposit.Left / 2;
-        RemovalDialog.AddButton(panel, "DeleteWallet", "Delete wallet",
-            new Rectangle(left, withdraw.Top, panel.Width - deposit.Left - left, withdraw.Height), delete);
-    }
-
-    internal void Bind(Wallet wallet, bool hidden, Action<Form> open, Action delete)
-    {
-        lblWalletName.Width = lblCurrency.Width = uiButton3.Left - lblCurrency.Left - 8;
-        lblWalletName.Text = wallet.Name;
-        lblCurrency.Text = $"{wallet.Currency} · {wallet.Number}";
-        txtBalance.ReadOnly = true;
-        txtBalance.Width = MainWallet_Panel.Width - 2 * txtBalance.Left;
+        this.open = open;
+        this.delete = delete;
         boundWallet = wallet;
+        if (primary)
+        {
+            walletName.Name = "uiLabel1";
+            balance.Name = "uiTextBox1";
+        }
+        unit.Text = wallet.Currency;
+        badge.BackColor = wallet.Currency == "KHR" ? Color.FromArgb(13, 113, 103) : CollectionUI.Navy;
+        walletName.Text = wallet.Name;
+        identifier.Text = primary ? $"Primary wallet   ·   {wallet.Number}" : wallet.Number;
         DisplayBalance(hidden);
-        depositbtn.Click += (_, _) => open(new Deposit());
-        uiButton2.Click += (_, _) => open(new Send());
-        uiButton1.Click += (_, _) => open(new Withdraw());
-        AddDeleteButton(MainWallet_Panel, uiButton1, depositbtn, delete);
     }
-
-    private void WalletControl_Load(object sender, EventArgs e) { }
 }

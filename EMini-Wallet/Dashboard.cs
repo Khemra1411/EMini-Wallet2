@@ -19,10 +19,9 @@ namespace EMini_Wallet
         {
             store = navigation.Store;
             WalletUI.AddBalanceToggle(uiPanel3, new Rectangle(151, 12, 70, 28), store.Preferences, DisplayBalance);
-            navigation.ConnectMenu(uiButton1, uiButton2, uiButton3, uiButton4, uiButton12,
-                DisplayProfile, () => currency.SelectedItem = store.Preferences.Current.Currency);
+            navigation.ConnectMenu(uiButton1, uiButton2, uiButton3, uiButton4, uiButton12);
             uiButton11.Click += (_, _) => navigation.Open<History>();
-            WalletUI.Watch(this, store.Preferences, RefreshData);
+            WalletUI.Watch(this, store.Preferences, RefreshData, StyleChart);
         }
 
         private void SetRoundedCorners(int radius)
@@ -104,11 +103,9 @@ namespace EMini_Wallet
             chart1.Titles.Clear();
 
             chart1.Size = new Size(659, 200);
-            chart1.BackColor = Color.White;
             chart1.BorderlineWidth = 0;
 
             var area = new ChartArea("main");
-            area.BackColor = Color.White;
 
             // X axis: 7 slots, labels come from CustomLabels below
             area.AxisX.Minimum = 0.5;
@@ -116,17 +113,14 @@ namespace EMini_Wallet
             area.AxisX.Interval = 1;
             area.AxisX.MajorGrid.Enabled = false;
             area.AxisX.MajorTickMark.Enabled = false;
-            area.AxisX.LineColor = Color.FromArgb(226, 232, 240);
             area.AxisX.LabelStyle.Enabled = true;    // FIXED: must be true or the day names are hidden
             area.AxisX.LabelStyle.Font = new Font("Segoe UI", 9f);
-            area.AxisX.LabelStyle.ForeColor = Color.FromArgb(100, 116, 139);
             area.AxisX.IsLabelAutoFit = false;
 
             // Y axis: hidden, faint dashed lines only
             area.AxisY.LabelStyle.Enabled = false;
             area.AxisY.LineColor = Color.Transparent;
             area.AxisY.MajorTickMark.Enabled = false;
-            area.AxisY.MajorGrid.LineColor = Color.FromArgb(235, 238, 243);
             area.AxisY.MajorGrid.LineDashStyle = ChartDashStyle.Dash;
 
             // leave room at the bottom for the day names
@@ -137,7 +131,6 @@ namespace EMini_Wallet
             var income = new Series("Income")
             {
                 ChartType = SeriesChartType.Column,
-                Color = Color.FromArgb(16, 42, 67),
                 ChartArea = "main"
             };
             var spending = new Series("Spending")
@@ -162,18 +155,29 @@ namespace EMini_Wallet
 
                 // day name centered under slot i+1
                 var label = new CustomLabel(i + 0.5, i + 1.5, days[i], 0, LabelMarkStyle.None);
-                label.ForeColor = Color.FromArgb(100, 116, 139);
                 area.AxisX.CustomLabels.Add(label);
             }
 
             chart1.Series.Add(income);
             chart1.Series.Add(spending);
+            StyleChart(store.Preferences.Current.DarkMode);
         }
 
-        private void btnDeposit_Click2_Click(object sender, EventArgs e) => ShowAction(new Deposit());
+        private void StyleChart(bool dark)
+        {
+            chart1.BackColor = dark ? WalletTheme.Surface : Color.White;
+            if (chart1.ChartAreas.FindByName("main") is not { } area) return;
+            area.BackColor = chart1.BackColor;
+            area.AxisX.LineColor = dark ? WalletTheme.Line : Color.FromArgb(226, 232, 240);
+            area.AxisY.MajorGrid.LineColor = dark ? WalletTheme.Line : Color.FromArgb(235, 238, 243);
+            area.AxisX.LabelStyle.ForeColor = dark ? WalletTheme.Muted : Color.FromArgb(100, 116, 139);
+            foreach (CustomLabel label in area.AxisX.CustomLabels)
+                label.ForeColor = area.AxisX.LabelStyle.ForeColor;
+            chart1.Series["Income"].Color = dark ? WalletTheme.Positive : Color.FromArgb(16, 42, 67);
+        }
+
         private void btnDeposit_Click_Click(object sender, EventArgs e) => ShowAction(new Deposit());
         private void uiButton8_Click(object sender, EventArgs e) => ShowAction(new Send());
-        private void btnSend_Click2_Click(object sender, EventArgs e) => ShowAction(new Send());
         private void btnWithdrawal_Click_Click(object sender, EventArgs e) => ShowAction(new Withdraw());
         private void btnAddwallet_Click_Click(object sender, EventArgs e) => ShowAction(new Addwallet());
 
@@ -187,12 +191,6 @@ namespace EMini_Wallet
             this.Close();
         }
 
-        private void uiButton3_Click(object sender, EventArgs e)
-        {
-            History history = new History();
-            history.Show();
-            this.Hide();
-        }
 
         private void dataGridView1_CellContentClick_1(object sender, DataGridViewCellEventArgs e)
         {

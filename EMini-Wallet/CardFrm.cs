@@ -7,9 +7,22 @@ public partial class CardFrm : Form, IPage
     private List<Card> cards = new();
     private List<Wallet> wallets = new();
     private WalletStore store = null!;
-    private CardSettings? settings;
+    private readonly Customcontrol.RoundedPanel empty = new()
+    {
+        Name = "EmptyCards", Bounds = new(40, 122, 992, 234), BackColor = Color.White, Visible = false
+    };
 
-    public CardFrm() => InitializeComponent();
+    public CardFrm()
+    {
+        InitializeComponent();
+        CollectionUI.Header(bigLabel1, label2, CreateCard_BTN);
+        label2.Text = "Manage payment options and spending limits.";
+        empty.Controls.Add(CollectionUI.Caption("EmptyHeading", "No cards yet", new(0, 72, 992, 40),
+            17, CollectionUI.Navy, true, ContentAlignment.MiddleCenter));
+        empty.Controls.Add(CollectionUI.Caption("EmptyHint", "Choose Create card to link a new card to one of your wallets.",
+            new(0, 119, 992, 32), 11, CollectionUI.Muted, false, ContentAlignment.MiddleCenter));
+        pnlMain.Controls.Add(empty);
+    }
 
     private void SetRoundedCorners(int radius)
     {
@@ -29,15 +42,13 @@ public partial class CardFrm : Form, IPage
     {
         store = navigation.Store;
         navigation.ConnectMenu(uiButton1, uiButton2, uiButton3, uiButton4, uiButton12);
-        settings = new CardSettings(roundedPanel1, CardPanel, FreezeCardBtn, Showdetail_btn, DailySpendtxt,
-            Dailyspend_trackbar, OnlinePayment_ToggleBtn, International_PaymentToggle, Change, CloseCard);
         WalletUI.Watch(this, store.Preferences, Reload);
     }
 
     private void NewCardFrm_Load(object sender, EventArgs e)
     {
         SetRoundedCorners(20);
-        roundedPanel1.Visible = false;
+        mainCard.Visible = false;
         flowCards.AutoScroll = true;
         flowCards.WrapContents = false;
         flowCards.FlowDirection = FlowDirection.TopDown;
@@ -45,33 +56,29 @@ public partial class CardFrm : Form, IPage
 
     private void Reload()
     {
-        var latest = store.Cards();
-        var linked = store.Wallets();
+        DisplayCards(store.Cards(), store.Wallets());
+    }
+
+    internal void DisplayCards(List<Card> latest, List<Wallet> linked)
+    {
+        empty.Visible = latest.Count == 0;
         if (latest.SequenceEqual(cards) && linked.SequenceEqual(wallets)) return;
         cards = latest;
         wallets = linked;
         while (flowCards.Controls.Count > 0) flowCards.Controls[0].Dispose();
-        roundedPanel1.Visible = cards.Count > 0;
-        label2.Text = cards.Count == 0 ? "No open cards. Choose Create Card to add one."
-            : "Manage your demo cards or create a new one.";
+        mainCard.Visible = cards.Count > 0;
         if (cards.Count == 0) return;
 
         Dictionary<int, Wallet> walletsById = wallets.ToDictionary(w => w.Id);
         var card = cards[0];
-        var wallet = walletsById.GetValueOrDefault(card.WalletId);
-        lblHolder.Text = card.Label;
-        lblWallet.Text = wallet == null ? "Wallet unavailable" : $"{wallet.Name} ({wallet.Currency})";
-        lblType.Text = card.Type.ToUpperInvariant() + " CARD";
-        lblnum.Text = "•••• •••• •••• " + card.Digits;
-        labelexpire.Text = card.Expiry.ToString("MM/yy");
-        lblcvv.Text = "—";
-        settings!.Bind(card, wallet);
+        mainCard.Bind(card, walletsById.GetValueOrDefault(card.WalletId), Change, CloseCard);
 
         foreach (var extra in cards.Skip(1))
         {
-            var tile = new CardControl { Margin = Padding.Empty };
+            var tile = new CardControl { Margin = new Padding(0, flowCards.Controls.Count == 0 ? 0 : 16, 0, 0) };
             tile.Bind(extra, walletsById.GetValueOrDefault(extra.WalletId), Change, CloseCard);
             flowCards.Controls.Add(tile);
+            if (WalletTheme.IsDark(this)) WalletTheme.Apply(tile, true);
         }
     }
 
@@ -87,10 +94,6 @@ public partial class CardFrm : Form, IPage
         if (WalletUI.Try(this, () => store.UpdateCard(updated)))
             WalletUI.Try(this, Reload);
     }
-
-    private void FreezeCardBtn_Click(object sender, EventArgs e) => settings?.Freeze();
-    private void Showdetail_btn_Click(object sender, EventArgs e) => settings?.Details();
-    private void Dailyspend_trackbar_ValueChanged() => settings?.Slide();
 
     private void CreateCard_BTN_Click(object sender, EventArgs e)
     {

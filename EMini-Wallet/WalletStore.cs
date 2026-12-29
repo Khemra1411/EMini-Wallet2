@@ -10,7 +10,7 @@ internal record Wallet(int Id, string Name, string Number, string Currency, deci
     public string Caption => $"{Name} ({Currency}) · {Number}";
 }
 internal record ActivityRow(int WalletId, string Wallet, string Currency, DateTime Date,
-    string Reference, string Type, decimal Delta, string Status, string Note)
+    string Reference, string Type, decimal Delta, string Status, string Note, string? OtherWalletSuffix)
 {
     public bool Posted => Status.ToLowerInvariant() is "completed" or "success";
     public string Amount => $"{Delta:+#,##0.00;-#,##0.00;0.00} {Currency}";
@@ -18,15 +18,13 @@ internal record ActivityRow(int WalletId, string Wallet, string Currency, DateTi
 internal record Card(int Id, int WalletId, string Label, string Type, string Digits, string Status,
     decimal Limit, bool Online, bool International, DateTime Expiry);
 
-internal record TransactionNotice(string Type, decimal Amount, string Currency);
-
 internal sealed class WalletStore(Account account, WalletPreferences? preferences = null)
 {
     public Account User { get; private set; } = account;
     internal WalletPreferences Preferences { get; } = preferences ?? new(account.Id);
-    private readonly Queue<TransactionNotice> notifications = new();
+    private readonly Queue<ActivityRow> notifications = new();
 
-    internal TransactionNotice? NextNotification() =>
+    internal ActivityRow? NextNotification() =>
         notifications.TryDequeue(out var notice) ? notice : null;
 
     // All commands in a write operation enlist in the same transaction.
@@ -191,15 +189,25 @@ internal sealed class WalletStore(Account account, WalletPreferences? preference
         """, User.Id, r => new Wallet(r.GetInt32(0),r.GetString(1),r.GetString(2),r.GetString(3),r.GetDecimal(4)),
         ("@deleted", includeDeleted));
 
-    internal List<ActivityRow> History() => Read("""
+    private const string ActivityQuery = """
         SELECT w.wallet_id,w.wallet_name,w.currency,t.created_at,t.reference_number,t.transaction_type,
-            CASE WHEN t.sender_wallet_id=w.wallet_id THEN -t.amount ELSE t.amount END,t.status,COALESCE(t.note,'')
+            CASE WHEN t.sender_wallet_id=w.wallet_id THEN -t.amount ELSE t.amount END,t.status,COALESCE(t.note,''),
+            RIGHT(otherWallet.wallet_number,4)
         FROM dbo.wallets w JOIN dbo.transactions t
           ON w.wallet_id=t.sender_wallet_id OR w.wallet_id=t.receiver_wallet_id
-        WHERE w.user_id=@user ORDER BY t.created_at DESC,t.transaction_id DESC
-        """, User.Id, r => new ActivityRow(r.GetInt32(0),r.GetString(1),r.GetString(2),
+        LEFT JOIN dbo.wallets otherWallet ON otherWallet.wallet_id =
+          CASE WHEN t.sender_wallet_id=w.wallet_id THEN t.receiver_wallet_id ELSE t.sender_wallet_id END
+        WHERE w.user_id=@user
+        """;
+
+    private static ActivityRow ReadActivity(SqlDataReader r) =>
+        new(r.GetInt32(0),r.GetString(1),r.GetString(2),
             DateTime.SpecifyKind(r.GetDateTime(3), DateTimeKind.Utc).ToLocalTime(),
-            r.GetString(4),r.GetString(5),r.GetDecimal(6),r.GetString(7),r.GetString(8)));
+            r.GetString(4),r.GetString(5),r.GetDecimal(6),r.GetString(7),r.GetString(8),
+            r.IsDBNull(9) ? null : r.GetString(9));
+
+    internal List<ActivityRow> History() =>
+        Read(ActivityQuery + " ORDER BY t.created_at DESC,t.transaction_id DESC", User.Id, ReadActivity);
 
     private static int InsertWallet(SqlConnection db, int user, string name, string currency)
     {
@@ -268,7 +276,7 @@ internal sealed class WalletStore(Account account, WalletPreferences? preference
         notifications.Enqueue(notice);
     }
 
-    private TransactionNotice Post(SqlConnection db, int walletId, string type, decimal amount, string recipient,
+    private ActivityRow Post(SqlConnection db, int walletId, string type, decimal amount, string recipient,
         string note, int? method)
     {
         if (amount <= 0 || amount > 9999999999999999.99m || decimal.Round(amount,2) != amount)
@@ -348,7 +356,12 @@ internal sealed class WalletStore(Account account, WalletPreferences? preference
         }
         if (from.HasValue) Apply(from.Value,-amount);
         if (to.HasValue) Apply(to.Value,amount);
-        return new TransactionNotice(type, amount, currency);
+        // Select the initiating side even when both wallets belong to this user.
+        using var receipt = Query(db, ActivityQuery + " AND t.transaction_id=@id AND w.wallet_id=@wallet",
+            ("@user", User.Id), ("@id", id), ("@wallet", walletId));
+        using var result = receipt.ExecuteReader();
+        if (!result.Read()) throw new ArgumentException("Could not record the transaction.");
+        return ReadActivity(result);
     }
 
     internal static string? WithdrawalError(string value, bool usesCard)

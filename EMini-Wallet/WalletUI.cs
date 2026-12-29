@@ -59,12 +59,19 @@ internal static class WalletUI
         return false;
     }
 
-    internal static void Watch(Form page, WalletPreferences preferences, Action refresh)
+    internal static void Watch(Form page, WalletPreferences preferences, Action refresh, Action<bool>? themeChanged = null)
     {
         var timer = new System.Windows.Forms.Timer();
-        void SetInterval() => timer.Interval = preferences.Current.RefreshSeconds * 1000;
-        SetInterval();
-        preferences.Changed += SetInterval;
+        void ApplyPreferences()
+        {
+            timer.Interval = preferences.Current.RefreshSeconds * 1000;
+            bool dark = preferences.Current.DarkMode;
+            if (dark == WalletTheme.IsDark(page)) return;
+            WalletTheme.Apply(page, dark);
+            themeChanged?.Invoke(dark);
+        }
+        page.Load += (_, _) => ApplyPreferences();
+        preferences.Changed += ApplyPreferences;
         bool busy = false;
         void Reload()
         {
@@ -80,7 +87,7 @@ internal static class WalletUI
         timer.Tick += (_, _) => { if (Form.ActiveForm == page) Reload(); };
         page.Disposed += (_, _) =>
         {
-            preferences.Changed -= SetInterval;
+            preferences.Changed -= ApplyPreferences;
             timer.Dispose();
         };
     }
@@ -128,11 +135,8 @@ internal static class WalletUI
                 Try(page, refresh);
                 if (dialog is Addwallet { InitialDeposit: 0 })
                     MessageBox.Show(page, "Wallet created.", "PayPocket");
-                while (store.NextNotification() is { } notice)
-                {
-                    string action = notice.Type == "Withdraw" ? "Withdrawal" : notice.Type;
-                    MessageBox.Show(page, $"{action} completed for {notice.Amount:N2} {notice.Currency}.", "PayPocket");
-                }
+                while (store.NextNotification() is { } transaction)
+                    ReceiptForm.Open(page, transaction);
             }
         }
     }
@@ -197,7 +201,10 @@ public partial class Withdraw
             lblCard.Text = usable ? "Linked card" :
                 card?.Status == "frozen" ? "Card frozen. Unfreeze it or choose another." :
                 "Choose an active, unexpired card.";
-            lblCard.ForeColor = usable ? Color.Black : Color.Firebrick;
+            bool dark = store.Preferences.Current.DarkMode;
+            var text = dark ? WalletTheme.Text : Color.Black;
+            var warning = dark ? WalletTheme.Error : Color.Firebrick;
+            lblCard.ForeColor = usable ? text : warning;
             var value = Bank_Account.Trim();
             var error = WalletStore.WithdrawalError(value, linked.Count > 0);
             if (error == null && card != null && value != card.Digits)
@@ -207,7 +214,7 @@ public partial class Withdraw
             btnConfirm_Click.Enabled = usable && error == null;
             bool showError = value.Length > 0 && error != null && (card == null || value.Length >= 4);
             uiLabel4.Text = showError ? error : linked.Count == 0 ? "Bank nickname" : "Last four digits of selected card";
-            uiLabel4.ForeColor = showError ? Color.Firebrick : Color.Black;
+            uiLabel4.ForeColor = showError ? warning : text;
         }
         WalletUI.Fill(cboWallet, wallets.Select(w => w.Caption), selected);
         ShowCards();

@@ -15,6 +15,35 @@ namespace EMini_Wallet
         {
             InitializeComponent();
             SetRoundedCorners(20);
+            var receipt = CollectionUI.Button("ViewReceipt", "View receipt", new(767, 74, 146, 35), true);
+            receipt.Enabled = false;
+            uiPanel2.Controls.Add(receipt);
+            uiLabel3.Text = "Select a transaction to view its receipt or details.";
+            dgvTransactions.SelectionChanged += (_, _) =>
+            {
+                var row = SelectedTransaction();
+                receipt.Enabled = row != null;
+                receipt.Text = row is { Posted: false } ? "View details" : "View receipt";
+            };
+            receipt.Click += (_, _) => OpenReceipt();
+            dgvTransactions.CellDoubleClick += (_, e) =>
+            {
+                if (e.RowIndex >= 0) OpenReceipt();
+            };
+            dgvTransactions.KeyDown += (_, e) =>
+            {
+                if (e.KeyCode != Keys.Enter) return;
+                e.SuppressKeyPress = true;
+                OpenReceipt();
+            };
+        }
+
+        private ActivityRow? SelectedTransaction() => dgvTransactions.SelectedRows.Count == 1
+            ? dgvTransactions.SelectedRows[0].Tag as ActivityRow : null;
+
+        private void OpenReceipt()
+        {
+            if (SelectedTransaction() is { } row) ReceiptForm.Open(this, row);
         }
         private void SetRoundedCorners(int radius)
         {
@@ -53,9 +82,7 @@ namespace EMini_Wallet
 
             // clean look
             g.BorderStyle = BorderStyle.None;
-            g.BackgroundColor = Color.White;
             g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            g.GridColor = Color.FromArgb(235, 238, 243);
             g.EnableHeadersVisualStyles = false;
             g.RowHeadersVisible = false;
             g.AllowUserToAddRows = false;
@@ -71,22 +98,14 @@ namespace EMini_Wallet
             g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing; // important
             g.ColumnHeadersHeight = 50;
             g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            g.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
-            g.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(100, 116, 139);
             g.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI Semibold", 10F);
             g.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
             g.ColumnHeadersDefaultCellStyle.Padding = new Padding(12, 0, 12, 0);
-            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
-            g.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(100, 116, 139);
 
             // rows
             g.DefaultCellStyle.Padding = new Padding(12, 0, 12, 0);
             g.RowTemplate.Height = 54;
             g.DefaultCellStyle.Font = new Font("Segoe UI", 10F);
-            g.DefaultCellStyle.ForeColor = Color.FromArgb(30, 41, 59);
-            g.DefaultCellStyle.BackColor = Color.White;
-            g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(241, 245, 249);
-            g.DefaultCellStyle.SelectionForeColor = Color.FromArgb(30, 41, 59);
 
             // columns
             g.Columns.Clear();
@@ -97,8 +116,8 @@ namespace EMini_Wallet
             g.Columns.Add("colAmount", "Amount");
             g.Columns.Add("colStatus", "Status");
 
+            StyleGrid(false);
             g.Columns["colRef"]!.DefaultCellStyle.Font = new Font("Consolas", 8.5F);
-            g.Columns["colRef"]!.DefaultCellStyle.ForeColor = Color.FromArgb(100, 116, 139);
 
             g.Columns["colType"]!.DefaultCellStyle.Font = new Font("Segoe UI Semibold", 10F);
 
@@ -129,17 +148,38 @@ namespace EMini_Wallet
             uiButton5.Click += (_, _) => Export();
             WalletUI.Watch(this, navigation.Store.Preferences, () =>
             {
-                var latest = navigation.Store.Wallets(includeDeleted: true);
-                var history = navigation.Store.History();
-                if (latest.SequenceEqual(wallets) && history.SequenceEqual(rows) && uiComboBox1.Items.Count == wallets.Count + 1) return;
-                loading = true;
-                int index = uiComboBox1.SelectedIndex;
-                wallets = latest;
-                rows = history;
-                WalletUI.Fill(uiComboBox1, wallets.Select(w => w.Caption).Prepend("All Wallets"), index);
-                loading = false;
-                Filter();
-            });
+                DisplayHistory(navigation.Store.Wallets(includeDeleted: true), navigation.Store.History());
+            }, StyleGrid);
+        }
+
+        internal void DisplayHistory(List<Wallet> latest, List<ActivityRow> history)
+        {
+            if (latest.SequenceEqual(wallets) && history.SequenceEqual(rows) && uiComboBox1.Items.Count == wallets.Count + 1) return;
+            loading = true;
+            int index = uiComboBox1.SelectedIndex;
+            wallets = latest;
+            rows = history;
+            WalletUI.Fill(uiComboBox1, wallets.Select(w => w.Caption).Prepend("All Wallets"), index);
+            loading = false;
+            Filter();
+        }
+
+        private void StyleGrid(bool dark)
+        {
+            var g = dgvTransactions;
+            var header = g.ColumnHeadersDefaultCellStyle;
+            var cells = g.DefaultCellStyle;
+            var muted = dark ? WalletTheme.Muted : Color.FromArgb(100, 116, 139);
+            g.GridColor = dark ? WalletTheme.Line : Color.FromArgb(235, 238, 243);
+            g.BackgroundColor = cells.BackColor = dark ? WalletTheme.Surface : Color.White;
+            header.BackColor = header.SelectionBackColor = g.BackgroundColor;
+            header.ForeColor = header.SelectionForeColor = muted;
+            g.Columns["colRef"]!.DefaultCellStyle.ForeColor = muted;
+            cells.ForeColor = cells.SelectionForeColor = dark ? WalletTheme.Text : Color.FromArgb(30, 41, 59);
+            cells.SelectionBackColor = dark ? WalletTheme.Line : Color.FromArgb(241, 245, 249);
+            foreach (DataGridViewRow row in g.Rows)
+                if (row.Cells["colAmount"].HasStyle)
+                    row.Cells["colAmount"].Style.ForeColor = dark ? WalletTheme.Positive : Color.SeaGreen;
         }
 
         private void Filter()
@@ -155,7 +195,8 @@ namespace EMini_Wallet
                 if (!$"{row.Note} {row.Reference} {row.Type} {row.Wallet}".Contains(search, StringComparison.OrdinalIgnoreCase)) continue;
                 var i = dgvTransactions.Rows.Add(row.Date.ToString("yyyy-MM-dd HH:mm"), row.Reference,
                     row.Wallet, row.Type, row.Amount, row.Status, row.Note);
-                if (row.Delta > 0) dgvTransactions.Rows[i].Cells["colAmount"].Style.ForeColor = Color.SeaGreen;
+                dgvTransactions.Rows[i].Tag = row;
+                if (row.Delta > 0) dgvTransactions.Rows[i].Cells["colAmount"].Style.ForeColor = WalletTheme.IsDark(this) ? WalletTheme.Positive : Color.SeaGreen;
             }
             dgvTransactions.ClearSelection();
         }

@@ -45,52 +45,34 @@ internal sealed class Navigation : ApplicationContext
     }
 
 
-    internal void ConnectMenu(UIButton dashboard, UIButton wallet, UIButton history,
-        UIButton cards, Control logout, Action? profileSaved = null, Action? settingsSaved = null)
+    internal static UIButton MenuButton(string title, Rectangle bounds, bool active = false)
     {
         var navy = Color.FromArgb(28, 53, 94);
-        var activePage = new[] { dashboard, wallet, history, cards }
-            .FirstOrDefault(item => item.FillColor.ToArgb() == Color.Gold.ToArgb());
-
-        void Highlight(UIButton? item, bool selected)
+        return new UIButton
         {
-            if (item == null) return;
-            item.FillColor = selected ? Color.Gold : navy;
-            item.ForeColor = selected ? navy : Color.White;
-            item.Refresh();
-        }
+            Name = title.Replace(" ", "") + "Button", Text = title, Bounds = bounds,
+            Font = new Font("Segoe UI Semibold", 12, FontStyle.Bold),
+            FillColor = active ? Color.Gold : navy, ForeColor = active ? navy : Color.White,
+            FillHoverColor = Color.Gold, FillPressColor = Color.Gold,
+            ForeHoverColor = navy, ForePressColor = navy, Radius = 15,
+            RectColor = Color.Transparent, RectHoverColor = Color.Transparent,
+            RectPressColor = Color.Transparent, Cursor = Cursors.Hand
+        };
+    }
 
-        void AddItem(string title, int row, Func<Form> create, Action? saved)
+    internal void ConnectMenu(UIButton dashboard, UIButton wallet, UIButton history,
+        UIButton cards, Control logout)
+    {
+        void AddItem<T>(string title, int row) where T : Form, IPage, new()
         {
-            var button = new UIButton
-            {
-                Name = title + "Button", Text = title, Font = logout.Font,
-                Size = cards.Size, Location = new Point(cards.Left, cards.Top + row * (cards.Top - history.Top)),
-                FillColor = navy, FillHoverColor = Color.Gold, FillPressColor = Color.Gold,
-                ForeHoverColor = navy, ForePressColor = navy, Radius = 15,
-                RectColor = Color.Transparent, RectHoverColor = Color.Transparent,
-                RectPressColor = Color.Transparent, Cursor = Cursors.Hand
-            };
-            button.Click += (_, _) =>
-            {
-                using var dialog = create();
-                try
-                {
-                    Highlight(activePage, false);
-                    Highlight(button, true);
-                    if (DialogHelper.ShowWithDim(button.FindForm()!, dialog, highlight: button) == DialogResult.OK)
-                        saved?.Invoke();
-                }
-                finally
-                {
-                    Highlight(button, false);
-                    Highlight(activePage, true);
-                }
-            };
+            var bounds = cards.Bounds;
+            bounds.Offset(0, row * (cards.Top - history.Top));
+            var button = MenuButton(title, bounds, cards.FindForm() is T);
+            button.Click += (_, _) => Open<T>();
             cards.Parent!.Controls.Add(button);
         }
-        AddItem("Profile", 1, () => new ProfileFrm(Store), profileSaved);
-        AddItem("Settings", 2, () => new SettingsFrm(Store), settingsSaved);
+        AddItem<ProfileFrm>("Profile", 1);
+        AddItem<SettingsFrm>("Settings", 2);
         dashboard.Click += (_, _) => Open<Dashboard>();
         wallet.Click += (_, _) => Open<MyWalletFrm>();
         history.Click += (_, _) => Open<History>();
@@ -127,24 +109,13 @@ public partial class Login : IPage
 
 public partial class Signup : IPage
 {
-    private readonly Sunny.UI.UITextBox email = new()
-    {
-        Name = "stxtemail", Watermark = "Email address", MaxLength = 50, TabIndex = 0
-    };
-
     internal void RegisterAccount() =>
-        WalletStore.Register(stxtname.Text, stxtphonenum.Text, email.Text, stxtpin.Text, stxtconfirmpin.Text);
+        WalletStore.Register(stxtname.Text, stxtphonenum.Text, stxtemail.Text, stxtpin.Text, stxtconfirmpin.Text);
 
     void IPage.Connect(Navigation navigation)
     {
-        uiLabel8.Visible = false;
-        uiLabel7.Top = 5;
-        email.Bounds = new Rectangle(stxtname.Left, uiLabel7.Bottom + 4, stxtname.Width, stxtname.Height);
-        email.Font = stxtname.Font;
-        uiPanel4.Controls.Add(email);
-        email.BringToFront();
         var fields = new AccountFields(this);
-        fields.Add(email, AccountValidation.Email);
+        fields.Add(stxtemail, AccountValidation.Email);
         fields.Add(stxtname, AccountValidation.FullName);
         fields.Add(stxtphonenum, AccountValidation.Phone);
         fields.AddPin(stxtpin, stxtconfirmpin);
